@@ -13,6 +13,12 @@ service cloud.firestore {
       return exists(/databases/$(database)/documents/config/nicks)
         && n in get(/databases/$(database)/documents/config/nicks).data.list;
     }
+    // 🔒 الأسماء المستعارة المحجوزة: لكل اسم مستند واحد في nicks باسم الحساب الذي يملكه،
+    // فلا يأخذ الاسمَ نفسه حسابان (المفتاح: الاسم بحروف صغيرة بلا مسافات، و/ تصبح _).
+    function nk(n) { return n.lower().replace(' ', '').replace('/', '_'); }
+    function claimed(n) {
+      return getAfter(/databases/$(database)/documents/nicks/$(nk(n))).data.uid == request.auth.uid;
+    }
     function validStudentData(d) {
       // score = نقاط الموسم الأسبوعي (يبدأ كل ثلاثاء)، week = رقم الأسبوع، total = المجموع منذ البداية، wk = نقاط كل أسبوع (لقائمة النجوم)
       return d.keys().hasOnly(['nick', 'approved', 'score', 'parts', 'region', 'base', 'week', 'total', 'wk', 'updatedAt'])
@@ -26,6 +32,20 @@ service cloud.firestore {
         && d.parts is map && d.approved is bool;
     }
 
+    // 🔒 حجز الأسماء المستعارة: يقرؤها الجميع (اسم واحد في كل مرة)، ويحجز الطالب اسماً لحسابه فقط،
+    // ولا يأخذ اسماً محجوزاً لغيره، ويحرّر اسمه القديم. المعلم يرتّبها من لوحة التحكم.
+    match /nicks/{k} {
+      allow get: if true;
+      allow list: if isTeacher();
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasOnly(['uid', 'nick'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.nick is string && request.resource.data.nick.size() <= 20
+        && k == nk(request.resource.data.nick);
+      allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+      allow write: if isTeacher();
+    }
+
     match /players/{uid} {
       allow read: if (request.auth != null && request.auth.uid == uid)
         || isTeacher()
@@ -34,6 +54,7 @@ service cloud.firestore {
       // الطالب ينشئ سجله فقط، ولا يستطيع أن يوافق على نفسه
       allow create: if request.auth != null && request.auth.uid == uid
         && validStudentData(request.resource.data) && !('base' in request.resource.data)
+        && claimed(request.resource.data.nick)
         && (request.resource.data.approved == false || suggested(request.resource.data.nick));
 
       // الطالب يحدّث نقاطه؛ وإذا غيّر اسمه يعود إلى انتظار الموافقة
@@ -42,6 +63,8 @@ service cloud.firestore {
         && validStudentData(request.resource.data)
         // النقاط المنقولة من حساب قديم (base) لا يغيّرها إلا المعلم
         && request.resource.data.get('base', 0) == resource.data.get('base', 0)
+        // اسم جديد يجب أن يكون محجوزاً لهذا الحساب
+        && (request.resource.data.nick == resource.data.nick || claimed(request.resource.data.nick))
         && ((request.resource.data.nick == resource.data.nick && request.resource.data.approved == resource.data.approved)
             || request.resource.data.approved == false
             || (request.resource.data.approved == true && suggested(request.resource.data.nick))));

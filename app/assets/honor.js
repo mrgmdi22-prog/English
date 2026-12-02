@@ -391,6 +391,18 @@ export async function allPrivate() {
   return out;
 }
 
+/* 🔒 Reserved nicknames (2 Dec 2026, Ahmed: «لماذا لا يزال بإمكان المستخدم اختيار اسم سبق اختياره… مثل ورد الطائف»).
+   Collection `nicks`: one document per nickname, id = nickId(nick), data {uid, nick}. The database itself refuses a player
+   whose new nickname is not reserved for him (firestore.rules: claimed()), so a weak connection or two students choosing
+   the same name at the same moment can no longer give one name to two accounts. Must match nk() in firestore.rules. */
+export const nickId = s => cleanNick(s).toLowerCase().replace(/ /g, '').replace(/\//g, '_');
+/** Who holds this nickname: {on: rules published and readable, uid: owner or null}. */
+async function nickOwner(fs, D, nick) {
+  try { const s = await fs.getDoc(fs.doc(D, 'nicks', nickId(nick))); return { on: true, uid: s.exists() ? s.data().uid : null }; }
+  catch (e) { return { on: false, uid: null }; }
+}
+const takenErr = () => { const e = new Error('nick-taken'); e.code = 'nick-taken'; return e; };
+
 /** Join (or change nickname). A new or changed nickname waits for the teacher's approval. */
 export async function join(nick, region) {
   const { fs, D } = await load();
@@ -402,23 +414,45 @@ export async function join(nick, region) {
   const snap = await fs.getDoc(ref);
   const base = snap.exists() ? (snap.data().base | 0) : 0;
   // A name another student already uses is refused (new registration or a name change); keeping my own name is fine.
-  if ((!snap.exists() || snap.data().nick !== nick) && await nickTaken(nick, uid)) { const e = new Error('nick-taken'); e.code = 'nick-taken'; throw e; }
+  const changing = !snap.exists() || snap.data().nick !== nick;
+  let own = { on: false, uid: null };
+  if (changing) {
+    own = await nickOwner(fs, D, nick);
+    if (own.uid && own.uid !== uid) throw takenErr();
+    if (await nickTaken(nick, uid)) throw takenErr();
+  }
+  // reserve the name in the same write as the player record (only when the rules are published and it is not mine yet)
+  const claim = changing && own.on && own.uid !== uid;
   const score = local.week <= FOUND_WEEK ? Math.min(10000, local.score + base) : local.score;
   const season = seasonFields(snap.exists() ? snap.data() : {}, local, base);
   const write1 = async (ok, extra) => {
+    const b = fs.writeBatch(D);
+    if (claim) b.set(fs.doc(D, 'nicks', nickId(nick)), { uid, nick });
     if (snap.exists()) {
       const same = snap.data().nick === nick;
-      await fs.updateDoc(ref, same ? { score, parts, ...extra, ...reg, updatedAt: fs.serverTimestamp() }
-                                   : { nick, approved: ok, score, parts, ...extra, ...reg, updatedAt: fs.serverTimestamp() });
+      b.update(ref, same ? { score, parts, ...extra, ...reg, updatedAt: fs.serverTimestamp() }
+                         : { nick, approved: ok, score, parts, ...extra, ...reg, updatedAt: fs.serverTimestamp() });
     } else {
-      await fs.setDoc(ref, { nick, approved: ok, score, parts, ...extra, ...reg, updatedAt: fs.serverTimestamp() });
+      b.set(ref, { nick, approved: ok, score, parts, ...extra, ...reg, updatedAt: fs.serverTimestamp() });
     }
+    await b.commit();
   };
   // Until the new database rules are published, the season fields are refused: then write without them.
   const write = async ok => { try { await write1(ok, season); } catch (e) { if (!/permission/i.test(e && (e.code || e.message) || '')) throw e; await write1(ok, {}); } };
   let auto = isSuggested(nick);
   // If the board's rules do not allow instant approval yet, fall back to waiting for the teacher.
-  try { await write(auto); } catch (e) { if (!auto || !/permission/i.test(e && (e.code || e.message) || '')) throw e; auto = false; await write(false); }
+  try {
+    try { await write(auto); } catch (e) { if (!auto || !/permission/i.test(e && (e.code || e.message) || '')) throw e; auto = false; await write(false); }
+  } catch (e) {
+    // refused: someone may have reserved the same name a moment ago
+    if (claim && /permission/i.test(e && (e.code || e.message) || '')) { const o = await nickOwner(fs, D, nick); if (o.uid && o.uid !== uid) throw takenErr(); }
+    throw e;
+  }
+  // free my old name for other students
+  if (changing && snap.exists() && nickId(snap.data().nick) !== nickId(nick)) {
+    const old = fs.doc(D, 'nicks', nickId(snap.data().nick));
+    fs.getDoc(old).then(o => { if (o.exists() && o.data().uid === uid) return fs.deleteDoc(old); }).catch(() => {});
+  }
   try { localStorage.setItem('club-player', '1'); localStorage.setItem('club-sync', JSON.stringify({ t: Date.now(), s: score })); } catch (e) {}
   const approved = snap.exists() && snap.data().nick === nick ? snap.data().approved : auto;
   // Back up this device's progress and give the student a recovery code (quietly; never blocks joining).
@@ -612,6 +646,7 @@ export async function restore(raw) {
   // 2) Remove this device's temporary account (only if it is a different, code-less one).
   const cur = await currentUser(A);
   if (cur && cur.uid !== target && cur.isAnonymous) {
+    try { const p = await fs.getDoc(fs.doc(D, 'players', cur.uid)); if (p.exists()) { const n = fs.doc(D, 'nicks', nickId(p.data().nick)), o = await fs.getDoc(n); if (o.exists() && o.data().uid === cur.uid) await fs.deleteDoc(n); } } catch (e) {}
     for (const c of ['players', 'private']) { try { await fs.deleteDoc(fs.doc(D, c, cur.uid)); } catch (e) {} }
   }
   // 3) Sign in to the real account and bring its progress here.
@@ -777,8 +812,46 @@ export async function mergeInto(targetId, fromId) {
 }
 export async function setApproved(id, v) { const { fs, TD: D } = await load(); await fs.updateDoc(fs.doc(D, 'players', id), { approved: !!v }); }
 export async function setRegionFor(id, region) { const { fs, TD: D } = await load(); await fs.updateDoc(fs.doc(D, 'players', id), { region: cleanText(region, 30) }); }
-export async function rename(id, nick) { const { fs, TD: D } = await load(); await fs.updateDoc(fs.doc(D, 'players', id), { nick: cleanNick(nick) }); }
-export async function remove(id) { const { fs, TD: D } = await load(); await fs.deleteDoc(fs.doc(D, 'players', id)); try { await fs.deleteDoc(fs.doc(D, 'private', id)); } catch (e) {} }
+/** Teacher: renames a student. Refused (nick-taken) when another account uses or holds the name; moves the reservation. */
+export async function rename(id, nick) {
+  const { fs, TD: D } = await load(); nick = cleanNick(nick);
+  const ref = fs.doc(D, 'players', id), cur = await fs.getDoc(ref), oldNick = cur.exists() ? cur.data().nick : '';
+  const all = await allPlayers();
+  if (all.some(r => r.id !== id && nickId(r.nick) === nickId(nick))) throw takenErr();
+  const own = await nickOwner(fs, D, nick);
+  if (own.uid && own.uid !== id && all.some(r => r.id === own.uid)) throw takenErr();
+  if (!own.on) { await fs.updateDoc(ref, { nick }); return; }   // rules not published yet
+  const b = fs.writeBatch(D);
+  b.set(fs.doc(D, 'nicks', nickId(nick)), { uid: id, nick });
+  b.update(ref, { nick });
+  if (oldNick && nickId(oldNick) !== nickId(nick)) { const o = await fs.getDoc(fs.doc(D, 'nicks', nickId(oldNick))); if (o.exists() && o.data().uid === id) b.delete(o.ref); }
+  await b.commit();
+}
+export async function remove(id) {
+  const { fs, TD: D } = await load();
+  try { const p = await fs.getDoc(fs.doc(D, 'players', id)); if (p.exists()) { const n = fs.doc(D, 'nicks', nickId(p.data().nick)), o = await fs.getDoc(n); if (o.exists() && o.data().uid === id) await fs.deleteDoc(n); } } catch (e) {}
+  await fs.deleteDoc(fs.doc(D, 'players', id)); try { await fs.deleteDoc(fs.doc(D, 'private', id)); } catch (e) {}
+}
+/** Teacher: reserves every current nickname for its account (first: approved, then most points) and frees names whose
+ *  account is gone. Returns {added, freed, clash: [{id, owner}]} — clash = an account whose name is held by another account.
+ *  Throws (permission) while the new rules are not published. */
+export async function syncNicks(rows) {
+  const { fs, TD: D } = await load();
+  const snap = await fs.getDocs(fs.collection(D, 'nicks'));
+  const held = {}; snap.forEach(d => { held[d.id] = d.data().uid; });
+  const ids = new Set(rows.map(r => r.id)), order = [...rows].sort((a, b) => (b.approved === true) - (a.approved === true) || ((b.total || b.score || 0) - (a.total || a.score || 0)));
+  let added = 0, freed = 0; const clash = [], ops = [];
+  Object.keys(held).forEach(k => { if (!ids.has(held[k])) { ops.push(['del', k]); delete held[k]; freed++; } });
+  order.forEach(r => { const k = nickId(r.nick); if (!k || k === '.' || k === '..') return;
+    if (!held[k]) { held[k] = r.id; ops.push(['set', k, { uid: r.id, nick: cleanNick(r.nick) }]); added++; }
+    else if (held[k] !== r.id) clash.push({ id: r.id, owner: held[k] }); });
+  for (let i = 0; i < ops.length; i += 400) {
+    const b = fs.writeBatch(D);
+    ops.slice(i, i + 400).forEach(o => o[0] === 'del' ? b.delete(fs.doc(D, 'nicks', o[1])) : b.set(fs.doc(D, 'nicks', o[1]), o[2]));
+    await b.commit();
+  }
+  return { added, freed, clash };
+}
 
 /* ---------- level check (a before test and an after test): readable only by the student and the teacher ---------- */
 const cleanResult = r => ({ score: r.score | 0, max: r.max | 0, level: cleanText(r.level, 10), v: r.v | 0, g: r.g | 0, r: r.r | 0, l: r.l | 0, at: Math.round(+r.at || Date.now()) });

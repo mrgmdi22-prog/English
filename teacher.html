@@ -167,7 +167,7 @@ details.fold{margin-top:10px}details.fold summary{cursor:pointer;font-weight:800
 <header class="hero"><div class="in"><div><h1>لوحة التحكم</h1><p id="who">للمعلم فقط</p></div><div class="acts" id="authBox"></div></div></header>
 <div class="wrap"><div id="main"></div></div>
 <script type="module">
-import * as H from './assets/honor.js?v=20261118c';
+import * as H from './assets/honor.js?v=20261202a';
 const $ = id => document.getElementById(id);
 const LV_NEW_AT = 1793547780000; // same as NEW_AT in level/index.html: start of the harder level-check version
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -227,7 +227,13 @@ async function reload(note) {
     H.allCodes().then(x => { codes = x || {}; }).catch(e => console.warn('codes', e)),
     Promise.all([H.allLevels(), H.teacherLevelsConfig()]).then(([a, b]) => { lv = a || {}; lvCfg = b || {}; }).catch(e => { console.warn('levels', e); lvErr = (e && (e.code || e.message) || 'error') + ''; })
   ]);
+  // 🔒 reserve every current nickname for its account (needs the published rules); finds names used by two accounts
+  let ns = null, nsErr = ''; try { ns = await H.syncNicks(rows); } catch (e) { console.warn('nicks', e); nsErr = (e && (e.code || e.message) || 'error') + ''; }
   D = derive(rows, priv, codes, lv, lvCfg, lvErr);
+  D.nsErr = nsErr;
+  { const g = {}; D.list.forEach(x => { const k = H.nickId(x.nick); (g[k] = g[k] || []).push(x); });
+    const clash = new Set(((ns || {}).clash || []).map(c => c.id));
+    D.nickDups = Object.values(g).filter(a => a.length > 1).map(a => { const h = ns ? (a.find(x => !clash.has(x.id)) || {}).id : null; return a.map(x => ({ x, holder: x.id === h })); }); }
   render();
   if (note) toast('تم التحديث ✓');
   const m = /^#s-(.+)$/.exec(location.hash); if (m && D.by[m[1]] && !$('pf')) openProfile(m[1], true);
@@ -266,7 +272,7 @@ const pending = () => D.list.filter(x => !x.r.approved);
 const TABS = [['home', '🏠 الملخص'], ['st', '👥 الطلاب'], ['ac', '📊 النشاط'], ['lv', '📈 المستوى'], ['hn', '🌟 التكريم'], ['ad', '⚙️ الإدارة']];
 function render() {
   const A = approved(), today = A.filter(x => x.today > 0).length, wk = A.filter(x => x.status === 'd' || x.status === 'w').length;
-  const wkPts = A.reduce((t, x) => t + x.wk, 0), np = pending().length + D.dups.length;
+  const wkPts = A.reduce((t, x) => t + x.wk, 0), np = pending().length + D.dups.length + D.nickDups.length;
   $('main').innerHTML = `<div class="kpis">
       <button class="kpi c1" data-go="st" data-f="all"><b>${A.length}</b><span>طالباً في النادي</span></button>
       <button class="kpi c2" data-go="st" data-f="d"><b>${today}</b><span>نشطون اليوم</span></button>
@@ -286,6 +292,8 @@ function vHome() {
   const never = A.filter(x => x.status === 'n'), noReal = A.filter(x => !x.hasReal);
   const al = [];
   if (P.length) al.push(['o', '🕓', P.length === 1 ? 'اسم واحد ينتظر موافقتك' : `${P.length} أسماء تنتظر موافقتك`, 'لن يظهر في لوحة الشرف قبل الموافقة', 'ad', '', 'راجِع']);
+  if (D.nickDups.length) al.push(['r', '🏷️', D.nickDups.length === 1 ? 'اسم مستعار واحد يستخدمه أكثر من حساب' : `${D.nickDups.length} أسماء مستعارة يستخدم كلاً منها أكثر من حساب`, D.nickDups.map(g => '«' + esc(g[0].x.nick) + '»').slice(0, 4).join('، ') + ' · غيّر اسم أحدهما', 'ad', '', 'عالِج']);
+  if (D.nsErr) al.push(['b', '🔒', 'حجز الأسماء المستعارة لم يعمل بعد', /permission/i.test(D.nsErr) ? 'انشر قواعد Firebase الجديدة من صفحة نسخ القواعد، ثم حدّث هذه اللوحة' : 'تعذّر الاتصال: ' + esc(D.nsErr), 'rules', '', 'القواعد']);
   if (D.dups.length) al.push(['o', '🔁', D.dups.length === 1 ? 'طالب واحد له أكثر من حساب' : `${D.dups.length} طلاب لكل منهم أكثر من حساب`, 'الاسم الحقيقي نفسه في أكثر من حساب؛ ضمّها ليجتمع رصيده', 'ad', '', 'ضُمّ']);
   if (idle.length) al.push(['r', '😴', idle.length === 1 ? 'طالب واحد انقطع أسبوعاً أو أكثر' : `${idle.length} طلاب انقطعوا أسبوعاً أو أكثر`, idle.slice(0, 4).map(x => esc(x.name)).join('، ') + (idle.length > 4 ? '…' : ''), 'st', 'i', 'اعرض']);
   if (never.length) al.push(['b', '🌱', never.length === 1 ? 'طالب واحد لم يبدأ أي نشاط بعد' : `${never.length} طلاب لم يبدؤوا أي نشاط بعد`, 'سجّلوا ولم يصل منهم نشاط', 'st', 'n', 'اعرض']);
@@ -303,7 +311,7 @@ function vHome() {
   const sk = Object.keys(sec).filter(k => sec[k].p > 0).sort((a, b) => sec[b].n - sec[a].n || sec[b].p - sec[a].p), smx = Math.max(1, ...sk.map(k => sec[k].n));
   const unused = MAIN_SECS.filter(k => !(sec[k] && sec[k].p > 0));
   const top = [...A].filter(x => x.wk > 0).sort((a, b) => b.wk - a.wk).slice(0, 5);
-  return `<div class="card"><h2>🔔 يحتاج انتباهك</h2><div class="alerts">${al.map(a => `<button class="al ${a[0]}" ${a[4] ? `data-go="${a[4]}" data-f="${a[5]}"` : ''}><span class="ic">${a[1]}</span><span class="t">${a[2]}<small>${a[3]}</small></span>${a[6] ? `<span class="go">${a[6]} ←</span>` : ''}</button>`).join('')}</div></div>
+  return `<div class="card"><h2>🔔 يحتاج انتباهك</h2><div class="alerts">${al.map(a => `<button class="al ${a[0]}" ${a[4] === 'rules' ? 'data-rules="1"' : a[4] ? `data-go="${a[4]}" data-f="${a[5]}"` : ''}><span class="ic">${a[1]}</span><span class="t">${a[2]}<small>${a[3]}</small></span>${a[6] ? `<span class="go">${a[6]} ←</span>` : ''}</button>`).join('')}</div></div>
     <div class="card"><h2>📅 نشاط النادي في آخر 14 يوماً</h2><p class="note">ارتفاع العمود = النقاط في ذلك اليوم، والرقم الأخضر = عدد الطلاب النشطين.</p>${chart}</div>
     <div class="grid2">
       <div class="card"><h2>🏃 الأنشط هذا الأسبوع</h2>${top.map((x, i) => `<button class="srow" data-sid="${x.id}"><span class="av" style="background:${['#d99a00','#8aa0bf','#e9772c','#3f7fe8','#3f7fe8'][i]}">${i + 1}</span><span class="who"><b>${esc(x.name)}</b><small>${esc(x.grade || x.nick)}</small></span><span class="pts"><b>${fmt(x.wk)}</b><small>نقطة</small></span></button>`).join('') || '<p class="empty">لا نشاط بعد هذا الأسبوع.</p>'}</div>
@@ -423,6 +431,8 @@ function vAdmin() {
       ${P.length > 1 ? `<p><button class="btn ok sm" id="okAll">✓ وافق على الجميع (${P.length})</button></p>` : ''}
       ${P.map(x => `<div class="item" data-id="${x.id}"><span class="nm">${esc(x.nick)}${realLine(x)}${x.twins.length ? `<small class="miss">🔁 الاسم الحقيقي نفسه في: ${x.twins.map(t => '«' + esc(t.nick) + '»').join('، ')}</small>` : ''}<small>${agoTxt(x.r.updatedAt)}</small></span>
         <span class="acts"><button class="btn ok" data-a="ok">✓ موافقة</button><button class="btn soft" data-a="ren">تعديل الاسم</button><button class="btn soft" data-sid="${x.id}">الملف</button><button class="btn bad" data-a="del">حذف</button></span></div>`).join('') || '<p class="empty">لا توجد أسماء جديدة.</p>'}</div>
+    ${D.nickDups.length ? `<div class="card"><h2>🏷️ اسم مستعار في أكثر من حساب <span class="cnt">${D.nickDups.length}</span></h2><p class="note">الاسم محجوز لصاحبه الأول (المعتمد، ثم الأكثر نقاطاً)، ولا يستطيع غيره اختياره. غيّر اسم الحساب الآخر، أو اجمع الحسابين إن كانا لطالب واحد (من «حسابات مكررة» أدناه).</p>
+      ${D.nickDups.map(g => `<div class="dupg"><b>«${esc(g[0].x.nick)}»</b>${g.map(({ x, holder }) => `<div class="row item" data-id="${x.id}" style="padding:6px 0"><span><span class="lnk" data-sid="${x.id}">${esc(x.name)}</span> · ${esc(x.grade || 'بلا بيانات')} · ${fmt(x.total)} نقطة${holder ? ' <span class="st d">صاحب الاسم</span>' : ''}</span>${holder ? '' : '<button class="btn warn sm" data-a="ren">✏️ غيّر اسمه</button>'}</div>`).join('')}</div>`).join('')}</div>` : ''}
     <div class="card"><h2>🔁 حسابات مكررة <span class="cnt">${D.dups.length}</span></h2><p class="note">الاسم الحقيقي نفسه في أكثر من حساب (غالباً جهاز جديد). اضغط «اجمعها هنا» عند الحساب الذي يستخدمه الآن (الأحدث دخولاً): تنتقل إليه نقاط الآخر ويُحذف الآخر.</p>
       ${D.dups.map(g => { const s = [...g].sort((a, b) => b.seen - a.seen); return `<div class="dupg"><b>👤 ${esc(s[0].p.name)}</b> <span class="note">${esc(s[0].grade)}</span>${s.map((x, i) => `<div class="row"><span>🏷️ <b>${esc(x.nick)}</b> · ${fmt(x.total)} نقطة · ${agoTxt(x.r.updatedAt)}${i === 0 ? ' <span class="st d">الأحدث</span>' : ''}${x.r.approved ? '' : ' <span class="st p">بانتظار الموافقة</span>'}</span>${g.length === 2 ? `<button class="btn warn sm" data-merge="${x.id}" data-from="${s.find(y => y !== x).id}">🔗 اجمعها هنا</button>` : `<button class="btn soft sm" data-sid="${x.id}">الملف</button>`}</div>`).join('')}</div>`; }).join('') || '<p class="empty">لا توجد حسابات مكررة. 👍</p>'}</div>
     <div class="grid2"><div class="card"><h2>🆕 أحدث المسجلين</h2>${newest.map(x => `<button class="srow" data-sid="${x.id}"><span class="av" style="background:${hue(x.name)}">${esc([...x.name][0] || '؟')}</span><span class="who"><b>${esc(x.name)}</b><small>${esc(x.grade)} · 🏷️ ${esc(x.nick)}${x.r.approved ? '' : ' (بانتظار الموافقة)'}</small></span><small class="note">${agoTxt(x.p.updatedAt)}</small></button>`).join('') || '<p class="empty">لا أحد بعد.</p>'}</div>
@@ -553,7 +563,9 @@ async function accountAction(a, x, ds) {
   const r = x.r, id = x.id;
   if (a === 'ok') { await H.setApproved(id, true); toast('ظهر «' + r.nick + '» في لوحة الشرف ✓'); return true; }
   if (a === 'hide') { if (!confirm('إخفاء «' + r.nick + '» من لوحة الشرف؟ (تبقى نقاطه)')) return false; await H.setApproved(id, false); return true; }
-  if (a === 'ren') { const n = prompt('الاسم المستعار:', r.nick); if (n && H.cleanNick(n).length >= 2 && H.cleanNick(n) !== r.nick) { await H.rename(id, n); return true; } return false; }
+  if (a === 'ren') { const n = prompt('الاسم المستعار الجديد لـ «' + x.name + '»:', r.nick); if (!(n && H.cleanNick(n).length >= 2 && H.cleanNick(n) !== r.nick)) return false;
+    try { await H.rename(id, n); } catch (e) { if (e && e.code === 'nick-taken') { alert('«' + H.cleanNick(n) + '» يستخدمه حساب آخر، اختر اسماً غيره.'); return false; } throw e; }
+    toast('تم تغيير الاسم ✓'); return true; }
   if (a === 'reg') { const v = prompt('اكتب رقم المنطقة لـ «' + r.nick + '»:\n\n' + H.REGIONS.map((y, i) => (i + 1) + '. ' + y).join('\n'), ''); const k = parseInt(v, 10);
     if (k >= 1 && k <= H.REGIONS.length) { await H.setRegionFor(id, H.REGIONS[k - 1]); return true; } if (v) alert('رقم غير صحيح.'); return false; }
   if (a === 'mergeid') { const f = D.by[ds.from]; if (!f) return false;
@@ -573,8 +585,9 @@ async function accountAction(a, x, ds) {
 function wire() {
   const m = $('main');
   m.onclick = async e => {
-    const t = e.target.closest('[data-tab],[data-go],[data-sid],[data-f2],[data-ac],[data-a],[data-merge],[data-lr],#okAll,#csv,#lvCsv,#postT');
+    const t = e.target.closest('[data-rules],[data-tab],[data-go],[data-sid],[data-f2],[data-ac],[data-a],[data-merge],[data-lr],#okAll,#csv,#lvCsv,#postT');
     if (!t) return;
+    if (t.dataset.rules) { location.href = 'copy-rules.html'; return; }
     if (t.dataset.tab) return go(t.dataset.tab);
     if (t.dataset.go) return go(t.dataset.go, t.dataset.f || '');
     if (t.dataset.sid) return openProfile(t.dataset.sid);
