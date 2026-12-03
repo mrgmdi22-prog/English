@@ -252,13 +252,13 @@ def page_edits():
         'الكلمات <bdi dir="ltr">1–600</bdi> من أكثر الكلمات شيوعاً،', regex=True)
     # ---- guide: no registration / honor board / install / Kids Club
     g = 'guide.html'
-    sub(g, r'<li><span class="n">1</span><div><b>ادخل باسم مستعار</b>.*?</li>',
+    sub(g, r'<li><span class="n">1</span><div><b>اكتب اسمك وابدأ</b>.*?</li>',
         '<li><span class="n">1</span><div><b>تقدّمك محفوظ على جهازك</b><p>لا تحتاج إلى تسجيل ولا حساب: نقاطك ونجومك ونتائجك تُحفظ على جهازك تلقائياً. إذا مسحت بيانات التطبيق يبدأ تقدّمك من جديد.</p></div></li>', regex=True)
     sub(g, r'\s*<li><span class="n">5</span><div><b>أخيراً: ثبّت أيقونة النادي.*?</li>', '', regex=True)
     sub(g, 'ابدأ من هنا: 5 خطوات', 'ابدأ من هنا: 4 خطوات')
     sub(g, r'<details class="part" style="--c:#c99300;--t:#fff6d8">.*?</details>\s*', '', regex=True)
-    sub(g, 'النقاط ولوحة الشرف', 'النقاط', count=0)
-    sub(g, r'\s*<div class="pt"><div class="big">🌟</div>.*?</div>', '', regex=True)
+    sub(g, 'النقاط ولوحة الشرف', 'النقاط', count=0, need=False)
+    sub(g, r'\s*<div class="pt"><div class="big">🌟</div>.*?</div>', '', regex=True, need=False)
     sub(g, 'Core Quest · NGSL · AWL · Mega Goal', 'NGSL · AWL · ميدان المفردات')
     sub(g, ' (Mega Goal)', '')
     sub(g, r'Mega Goal (\d)\.1', r'ميدان المفردات \1', count=0, regex=True)

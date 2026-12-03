@@ -299,7 +299,10 @@ export function computeScore() {
   return { score, total, week, parts };
 }
 
-export const ready = !!(CONFIG && CONFIG.apiKey);
+// 3 Dec 2026 (Ahmed: «فقط اسم للمخاطبة ونقاط كل شخص له»): the public club has no server any more — every learner's
+// points stay on his own device. Only the teacher pages still open the database (to read the old records).
+const TEACHER_PAGE = typeof location !== 'undefined' && /\/teacher(-classic)?\.html$/.test(location.pathname);
+export const ready = !!(CONFIG && CONFIG.apiKey) && TEACHER_PAGE;
 export const TEACHERS = (CONFIG && CONFIG.teachers) || [];
 
 let fb = null;

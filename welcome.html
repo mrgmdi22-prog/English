@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>تعرّف على النادي · نادي اللغة الإنجليزية</title>
+<title>أهلاً بك · نادي اللغة الإنجليزية</title>
 <meta name="theme-color" content="#f2f8fc">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,6 +37,17 @@ h1{margin:0;font-size:2rem;font-weight:800;line-height:1.35}
 .skip{text-align:center;font-size:1.05rem}
 .skip a{color:#1b5fbf;font-weight:700}
 a:focus-visible,button:focus-visible{outline:3px solid #ffc94d;outline-offset:2px}
+.who{background:#fff;border:2px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.who label{font-weight:800;font-size:1.25rem}
+.who input{width:100%;font:700 1.45rem var(--ar);padding:14px 16px;border:2.5px solid #9cc4f2;border-radius:18px;background:#f7fbff;color:var(--ink);text-align:center}
+.who input:focus{outline:none;border-color:var(--blue)}
+.who .hint{margin:0;color:var(--muted);font-size:1rem}
+.who .err{margin:0;color:#b4380f;font-weight:800;font-size:1.05rem}
+.cp2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cp{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;text-decoration:none;color:var(--ink);background:#fff;border:2.5px solid var(--line);border-radius:20px;padding:14px 8px}
+.cp .i{font-size:2.2rem;line-height:1}.cp b{font-size:1.1rem}.cp small{font-size:.95rem;color:var(--muted)}
+.cp.on{border-color:var(--blue);background:#eef5ff;box-shadow:0 4px 0 var(--blue)}
+@media (max-width:400px){.cp2{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="assets/brand.css?v=5"><script src="assets/brand.js?v=2"></script>
 <link rel="stylesheet" href="assets/vivid.css?v=7">
@@ -44,17 +55,18 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffc94d;outline-offset:2p
 <body class="b-welcome v-soft">
 <main class="wrap">
   <div class="brand"><span data-bi="chat" data-bs="56"></span><div><b>نادي اللغة الإنجليزية</b><small>English Club</small></div></div>
-  <div class="steps" aria-hidden="true"><span>١ التسجيل</span><span class="on">٢ التعريف</span><span>٣ هندسة مساري</span></div>
-  <div><h1 data-bunder="coral" data-bw="220" style="display:inline-block">تعرّف على النادي</h1><p class="lead">تحدٍّ صغير كل يوم، ونقاط ترفعك إلى القمة.</p></div>
-  <div data-bscene style="margin:0 -18px"></div>
+  <div class="steps" aria-hidden="true"><span class="on">١ أهلاً بك</span><span>٢ هندسة مساري</span></div>
+  <div><h1 data-bunder="coral" data-bw="220" style="display:inline-block">أهلاً بك في النادي</h1><p class="lead">تحدٍّ صغير كل يوم، ونقاط ترفعك إلى القمة.</p></div>
+  <div class="cp2"><span class="cp on"><span class="i">🎓</span><b>نادي اللغة الإنجليزية</b><small>للشباب والفتيات والكبار</small></span>
+    <a class="cp" href="kids/index.html"><span class="i">🦁</span><b>نادي البراعم</b><small>للأطفال حتى الصف الرابع</small></a></div>
+  <form class="who" id="wf"><label for="nm">بماذا نناديك؟</label>
+    <input id="nm" type="text" maxlength="20" autocomplete="given-name" placeholder="اسمك الأول أو لقبك">
+    <p class="hint">لا تسجيل ولا كلمة سر. الاسم للترحيب بك فقط، ويبقى في جهازك.</p><p class="err" id="er" hidden></p></form>
   <section class="card">
-    <div class="f"><div class="i" data-bi="trophy" data-bs="56"></div><div><b>نقاطك ولوحة الشرف</b><span>كل تمرين تحله يرفع ترتيبك بين المشاركين.</span></div></div>
+    <div class="f"><div class="i" data-bi="trophy" data-bs="56"></div><div><b>نقاطك وسلسلة حماسك</b><span>كل تمرين تحله يرفع نقاطك، وتقدّمك محفوظ في جهازك.</span></div></div>
     <div class="f"><div class="i" data-bi="gift" data-bs="56"></div><div><b>مفاجأة يومية</b><span>صندوق أسئلة جديد كل يوم بجوائز نقاط.</span></div></div>
     <div class="f"><div class="i" data-bi="path" data-bs="56"></div><div><b>مسار يخصّك</b><span>أنت ترسم طريقك فلا تضيع بين الأقسام.</span></div></div>
   </section>
-  <div class="code" id="codeBox" hidden><b>رمز حسابك</b><div class="cd" id="cd" dir="ltr"></div>
-    <p>به تفتح حسابك ونقاطك من أي جهاز. صوّره أو اكتبه في دفترك، ولا تعطه لأحد.</p>
-    <button class="btn soft" type="button" id="cp">انسخ الرمز</button></div>
   <a class="btn" id="go" href="path/index.html#q">هيّا نصمّم مسارك ←</a>
   <p class="skip"><a id="skip" href="index.html">ادخل الموقع مباشرة</a></p>
 </main>
@@ -62,19 +74,19 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffc94d;outline-offset:2p
 (function(){
   var next = '';
   try { var n = new URLSearchParams(location.search).get('next') || ''; next = /^\/(?!\/)/.test(n) ? n : ''; } catch (e) {}
-  try { sessionStorage.setItem('club-onb', next || 'index.html'); } catch (e) {}
   if (next) document.getElementById('skip').href = next;
-  var c = ''; try { c = localStorage.getItem('club-code') || ''; } catch (e) {}
-  if (c) {
-    document.getElementById('cd').textContent = c;
-    document.getElementById('codeBox').hidden = false;
-    try { localStorage.setItem('club-code-seen', '1'); } catch (e) {}
-    document.getElementById('cp').onclick = function(){
-      var b = this;
-      (navigator.clipboard ? navigator.clipboard.writeText(c) : Promise.reject()).then(function(){ b.textContent = '✓ نُسخ الرمز'; }).catch(function(){ prompt('انسخ رمزك:', c); });
-    };
+  var nm = document.getElementById('nm'), er = document.getElementById('er');
+  try { nm.value = localStorage.getItem('club-name') || localStorage.getItem('club-nick-c') || ''; } catch (e) {}
+  function save(){
+    var v = nm.value.replace(/\s+/g, ' ').trim().slice(0, 20);
+    if (v.length < 2) { er.textContent = 'اكتب اسمك أولاً (حرفان على الأقل).'; er.hidden = false; nm.focus(); return false; }
+    try { localStorage.setItem('club-name', v); localStorage.setItem('club-reg', '1'); } catch (e) {}
+    return true;
   }
-  document.getElementById('skip').onclick = function(){ try { sessionStorage.removeItem('club-onb'); } catch (e) {} };
+  nm.addEventListener('input', function(){ er.hidden = true; });
+  document.getElementById('wf').onsubmit = function(e){ e.preventDefault(); if (save()) location.href = document.getElementById('go').href; };
+  document.getElementById('go').onclick = function(e){ if (!save()) { e.preventDefault(); return; } try { sessionStorage.setItem('club-onb', next || 'index.html'); } catch (x) {} };
+  document.getElementById('skip').onclick = function(e){ if (!save()) { e.preventDefault(); return; } try { sessionStorage.removeItem('club-onb'); } catch (x) {} };
 })();
 </script>
 </body>

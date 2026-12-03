@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/icons/apple-180.png?v=5"><link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png?v=5"><meta name="apple-mobile-web-app-title" content="English Club"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>لوحة الشرف · نادي اللغة الإنجليزية</title>
+<title>نقاطي · نادي اللغة الإنجليزية</title>
 <meta name="theme-color" content="#fff8e6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,370 +11,61 @@
 <link rel="stylesheet" href="assets/club.css">
 <script src="assets/sfx.js?v=12"></script>
 <style>
-/* Honor board: warm light gold page — podium for the top three, a clean ranked list, and the student's own card on top. */
-:root{color-scheme:light;--paper:#fffcf4;--card:#fff;--ink:#2a2a3d;--muted:#666a80;--line:#efe7d3;--gold:#b27a00;--gold-soft:#fff3cf;
-  --violet:#6046e8;--violet-soft:#efebff;--ok:#16825d;--ok-soft:#e3f6ee;--wait:#a35a00;--wait-soft:#fff0dc;
-  --ar:"Tajawal","Segoe UI",Tahoma,sans-serif;--en:"Lexend","Segoe UI",system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
+:root{color-scheme:light;--ink:#1c2b4a;--muted:#4a5d78;--line:#dfe8f3;--blue:#3f7fe8;--ok:#1f8a5b;--violet-soft:#eef5ff}
 *{box-sizing:border-box}
-html{background:var(--paper)}
-body{margin:0;background:radial-gradient(900px 420px at 50% -120px,#fff0c2,transparent 70%),var(--paper);color:var(--ink);font-family:var(--ar);font-size:19px;line-height:1.7;
-  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);overflow-x:hidden}
-.wrap{max-width:820px;margin:0 auto;padding:64px 16px 64px;display:flex;flex-direction:column}
-/* order: board first, then my card and race, last week's stars, rules. A new visitor sees the registration card first. */
-.wrap>header{order:0}#boardSec{order:2}#mePanel{order:3}#fireL{order:3}#race{order:4}#starsP{order:5}#plusP{order:6}#rulesP{order:7}.wrap>footer{order:8}
-body.gate #mePanel{order:1}body.gate #fireL{display:none}
-.firel{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}.firel .fe{font-size:2.2rem}.firel .ft{flex:1}.firel b{display:block;font-size:1.2rem}.firel small{color:var(--muted);font-size:1rem}.firel .fg{font-weight:800;border:2px solid #14233f;border-bottom-width:4px;border-radius:14px;background:#ffc21a;padding:6px 14px;white-space:nowrap}
-header{text-align:center}
-.trophy{font-size:3.4rem;line-height:1;display:inline-block;animation:bob 3.4s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-6px) rotate(-3deg)}}
-h1{font-size:clamp(2.2rem,8vw,3.2rem);font-weight:800;margin:8px 0 4px;line-height:1.2}
-header p{margin:0 auto;color:var(--muted);font-size:1.1rem;max-width:30em;text-wrap:balance}
-
-.panel{background:var(--card);border:1.5px solid var(--line);border-radius:26px;padding:20px;margin-top:22px;box-shadow:0 16px 34px -30px rgba(120,90,0,.5)}
-.panel h2{margin:0 0 10px;font-size:1.3rem;font-weight:800}
-.note{color:var(--muted);font-size:1rem;margin:0}
-label{display:block;font-weight:700;margin-bottom:6px}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-input[type=text]{flex:1;min-width:0;font:inherit;font-size:1.1rem;padding:12px 16px;border:2px solid var(--line);border-radius:16px;background:#fffdf8;color:var(--ink);outline:none;transition:border-color .2s}
-input[type=text]:focus{border-color:var(--gold)}
-.btn{font:inherit;font-weight:800;font-size:1.05rem;border:0;border-radius:999px;padding:12px 22px;cursor:pointer;background:var(--gold);color:#fff;transition:transform .15s,opacity .2s}
-.btn:hover{transform:translateY(-1px)}.btn:disabled{opacity:.55;cursor:default;transform:none}
-.btn.soft{background:var(--gold-soft);color:var(--gold)}
-.btn.link{background:none;color:var(--muted);padding:6px 8px;font-weight:700;text-decoration:underline}
-.msg{margin-top:10px;font-weight:700;font-size:1rem}
-.msg.err{color:#b3261e}.msg.ok{color:var(--ok)}
-.msg.big{background:#fdecea;border:2px solid #f3b7b0;border-radius:16px;padding:12px 16px;font-size:1.12rem;line-height:1.6}
-.msg:empty{display:none}
-.shake{animation:shake .45s}@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
-.fmsg{margin-top:8px;color:#b3261e;font-weight:800;font-size:1.1rem;background:#fdecea;border:2px solid #f3b7b0;border-radius:14px;padding:8px 14px;animation:shake .45s}
-input.bad,select.bad{border-color:#d93025!important;background:#fff5f4!important;box-shadow:0 0 0 4px rgba(217,48,37,.15)}
-
-.me{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.me .av{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font-size:2rem;background:var(--gold-soft);flex:none}
-.me .who{flex:1;min-width:150px}
-.me .who b{font-size:1.4rem;display:block;line-height:1.3}
-.status{display:inline-block;font-size:.92rem;font-weight:800;border-radius:999px;padding:2px 12px;margin-top:4px}
-.status.ok{background:var(--ok-soft);color:var(--ok)}.status.wait{background:var(--wait-soft);color:var(--wait)}
-.me .pts{text-align:center;background:var(--gold-soft);border-radius:20px;padding:8px 18px}
-.me .pts b{display:block;font-size:2rem;font-weight:800;color:var(--gold);line-height:1.2;font-variant-numeric:tabular-nums}
-.me .pts span{font-size:.92rem;color:var(--muted)}
+body{margin:0;background:#f4f8fd;color:var(--ink);font:20px/1.7 Tajawal,"Segoe UI",Tahoma,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 90px}
+.hero{background:linear-gradient(135deg,#3f7fe8,#6cc3e8);color:#fff;border-radius:0 0 30px 30px;margin:0 -16px;padding:18px 20px 70px}
+.hero .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hero a.home{color:#fff;text-decoration:none;font-weight:800;background:rgba(255,255,255,.2);border-radius:999px;padding:6px 14px;font-size:1rem}
+.hero h1{margin:16px 0 0;font-size:1.9rem;line-height:1.35}
+.hero p{margin:4px 0 0;font-size:1.1rem;opacity:.95}
+.hero .nmb{font:inherit;font-size:.95rem;font-weight:700;color:#fff;background:none;border:0;text-decoration:underline;cursor:pointer;padding:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:-50px}
+.st{background:#fff;border-radius:20px;padding:14px 8px;text-align:center;box-shadow:0 6px 18px rgba(63,127,232,.14);text-decoration:none;color:var(--ink)}
+.st b{display:block;font-size:1.7rem;line-height:1.2;color:var(--blue)}
+.st span{font-size:.95rem;color:var(--muted);font-weight:700}
+.card{background:#fff;border-radius:22px;padding:18px 18px;margin-top:16px;box-shadow:0 4px 14px rgba(28,43,74,.07)}
+.card h2{margin:0 0 8px;font-size:1.25rem}
+.lock{margin:0;color:var(--muted);font-size:1.02rem}
+.note{background:#fff8e6;border:1.5px dashed #e8c66a;border-radius:18px;padding:12px 16px;margin-top:16px;font-size:1.02rem}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.chips span{background:#faf7ef;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.95rem}
-/* my progress per section: earned / the section's ceiling */
-.secs{margin-top:16px}.secs h3{margin:0 0 6px;font-size:1.15rem;font-weight:800}
+.chips span{background:#f3f7fd;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.95rem}
+.secs h3{margin:0 0 6px;font-size:1.25rem;font-weight:800}
 .secs .sub{margin:0 0 10px;color:var(--muted);font-size:1rem}
 .sec{display:grid;grid-template-columns:minmax(120px,36%) 1fr;gap:4px 12px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
 .sec:last-of-type{border-bottom:0}.sec .nm{font-weight:700;font-size:1.05rem}
-.sec .bar{height:14px;border-radius:9px;background:#f4efe0;overflow:hidden}.sec .bar i{display:block;height:100%;border-radius:9px;background:#e9b949}
+.sec .bar{height:14px;border-radius:9px;background:#eaf0f8;overflow:hidden}.sec .bar i{display:block;height:100%;border-radius:9px;background:#ffb84d}
 .sec .nu{grid-column:1/-1;display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:1rem}
-.sec.done .bar i{background:#4cbf8b}.sec.done .nu b{color:var(--ok)}
+.sec.done .bar i{background:#34b77e}.sec.done .nu b{color:var(--ok)}
 .secs .todo{margin:10px 0 0;background:var(--violet-soft);border-radius:16px;padding:10px 14px;font-size:1.02rem}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
-
-/* podium */
-.podium{display:grid;grid-template-columns:1fr 1.12fr 1fr;align-items:end;gap:10px;margin-top:30px}
-.pl{text-align:center;opacity:0;transform:translateY(16px);animation:up .7s var(--ease) forwards}
-.pl:nth-child(1){animation-delay:.15s}.pl:nth-child(2){animation-delay:0s}.pl:nth-child(3){animation-delay:.3s}
-@keyframes up{to{opacity:1;transform:none}}
-.pl .medal{font-size:3.4rem;line-height:1}
-.pl .nm{font-weight:800;font-size:1.4rem;margin:4px 0 0;overflow-wrap:anywhere;line-height:1.35}
-.pl .sc{color:var(--gold);font-weight:800;font-size:1.25rem;font-variant-numeric:tabular-nums}
-.pl .block{margin-top:8px;border-radius:20px 20px 10px 10px;display:grid;place-items:center;font-weight:800;font-size:2.2rem;color:#fff}
-.pl.g1 .block{height:140px;background:linear-gradient(180deg,#f7c948,#d99a00)}
-.pl.g2 .block{height:100px;background:linear-gradient(180deg,#c9d3e3,#97a3b8)}
-.pl.g3 .block{height:80px;background:linear-gradient(180deg,#f0b88a,#c97d45)}
-.pl.empty .nm{color:#b9b2a0}
-
-.list{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px}
-.list li{display:flex;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:12px 16px;
-  opacity:0;transform:translateY(8px);animation:up .5s var(--ease) forwards}
-.stars h2{margin:0}.arch{margin-top:16px}.arch summary{cursor:pointer;font-weight:800;font-size:1.1rem;padding:8px 0}
-.arch h3{font-size:1.05rem;margin:16px 0 6px}.arch .wk{line-height:2;font-size:1.02rem}.arch .wk span{display:inline-block;background:#fff8e1;border:1px solid var(--line);border-radius:999px;padding:0 10px;margin:2px}
-.list li.mine{border-color:var(--gold);background:#fffaea}
-.list .rk{width:46px;height:46px;font-size:1.25rem;border-radius:14px;background:#f6f2e7;display:grid;place-items:center;font-weight:800;color:var(--muted);flex:none;font-variant-numeric:tabular-nums}
-.list .nm{flex:1;font-weight:700;font-size:1.3rem;overflow-wrap:anywhere}
-.list .sc{font-weight:800;font-size:1.3rem;color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
-.list li.top10{background:#fffaea;border-color:#f1dfa6}.list li.top10.mine{border-color:var(--gold)}.list li.top10 .rk{background:var(--gold-soft);color:var(--gold)}
-.empty-board{text-align:center;color:var(--muted);padding:24px 10px}
-
-
-/* race: where you stand among the others */
-.race h2{display:flex;align-items:center;gap:8px}
-.race .big{font-size:1.25rem;font-weight:800;line-height:1.5;margin:0}
-.race .big b{color:var(--gold)}
-.track{position:relative;height:64px;margin:22px 6px 6px}
-.track .rail{position:absolute;left:0;right:0;top:30px;height:10px;border-radius:99px;background:linear-gradient(90deg,#f3eee0,#ffe7a6)}
-.track .dot{position:absolute;top:31px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#c9bfa6}
-.track .you{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;transition:left 1s var(--ease)}
-.track .you span{background:var(--gold);color:#fff;font-weight:800;font-size:.85rem;border-radius:999px;padding:1px 10px;white-space:nowrap}
-.track .you i{width:18px;height:18px;border-radius:50%;background:var(--gold);border:3px solid #fff;box-shadow:0 0 0 2px var(--gold);margin-top:5px;animation:pulse 1.6s ease-in-out infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(178,122,0,.18)}}
-.track .ends{position:absolute;left:0;right:0;top:46px;display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);font-weight:700}
-.duel{display:grid;gap:10px;margin-top:14px}
-.duel div{border-radius:18px;padding:12px 16px;font-size:1.05rem;line-height:1.6;border:1.5px solid}
-.duel .up{background:#fff1ec;border-color:#f6c7b6}
-.duel .down{background:#eef5ff;border-color:#c9dcf7}
-.duel .goal{background:#f1fbf5;border-color:#bfe6cf}
-.duel b{font-weight:800}
-.tip2{margin:12px 0 0;color:var(--muted);font-size:.98rem}
-/* Quick entry (3 Dec 2026): the club is public — pick a club, take a ready-made composed nickname, enter. */
-.pk-h{margin:18px 0 10px;font-weight:800;font-size:1.15rem;color:#1c2b4a}
-.cp2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.cp{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font:inherit;cursor:pointer;text-decoration:none;color:var(--ink);background:#fff;border:2.5px solid #d5e6f3;border-radius:20px;padding:16px 10px;transition:transform .15s,border-color .15s,background .15s}
-.cp .i{font-size:2.3rem;line-height:1}
-.cp b{font-size:1.15rem}
-.cp small{font-size:.95rem;color:var(--muted)}
-.cp:hover{transform:translateY(-2px)}
-.cp.on{border-color:#3f7fe8;background:#eef5ff;box-shadow:0 4px 0 #3f7fe8}
-.gnd{display:flex;gap:10px;margin-bottom:12px}
-.gnd button{flex:1;font:inherit;font-weight:800;font-size:1.1rem;cursor:pointer;background:#fff;color:#35516d;border:2px solid #d5e6f3;border-radius:999px;padding:10px}
-.gnd button.on{background:#3f7fe8;border-color:#3f7fe8;color:#fff}
-.nkCard{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#eef6ff,#e9fbf7);border:2.5px solid #9cc4f2;border-radius:22px;padding:16px}
-.nkCard .nm{flex:1;font-weight:800;font-size:1.55rem;color:#1c2b4a;line-height:1.4;text-align:center}
-.nkCard .roll{font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer;background:#ffcf4d;color:#1c2b4a;border:2px solid #1c2b4a;border-radius:16px;padding:10px 14px;box-shadow:0 3px 0 #1c2b4a;white-space:nowrap}
-.nkCard .roll:active{transform:translateY(2px);box-shadow:0 1px 0 #1c2b4a}
-.nkCard.spin .nm{animation:nkIn .35s ease}
-@keyframes nkIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.goBtn{display:block;width:100%;margin-top:14px;font-size:1.3rem;padding:16px 22px}
-.own{margin-top:16px;background:#fffaf0;border:1.5px solid var(--line);border-radius:18px;padding:12px 14px}
-.own summary{cursor:pointer;font-weight:800;font-size:1.05rem;color:#35516d}
-.own input{width:100%;margin-top:10px}
-.own .tip{margin:8px 0 0;color:var(--muted);font-size:1rem}
-@media (max-width:420px){.cp2{grid-template-columns:1fr}.nkCard{flex-direction:column}.nkCard .roll{width:100%}}
-.idbox{background:#faf7ef;border:1.5px dashed #e6d9b4;border-radius:18px;padding:14px}
-.lock{margin:0 0 10px;color:var(--muted);font-size:.95rem}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
-select{width:100%;font:inherit;font-size:1.05rem;padding:11px 12px;border:2px solid var(--line);border-radius:14px;background:#fffdf8;color:var(--ink)}
-select:focus{border-color:var(--gold);outline:none}
-.idbox input[type=text]{width:100%}
-.need{margin-top:14px;background:#fff6ec;border:1.5px solid #f3d3a8;border-radius:18px;padding:14px}
-.need > b{display:block;margin-bottom:10px;color:#a35a00}
-.sugg{margin-top:12px;background:#fffaf0;border:1.5px solid var(--line);border-radius:18px;padding:12px}
-.sugg-h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-weight:800;font-size:1rem;margin-bottom:10px}
-.sugg-h .btn{padding:6px 14px;font-size:.95rem}
-.sugg-list{display:flex;flex-wrap:wrap;gap:8px}
-.sugg-list button{font:inherit;font-weight:700;font-size:1rem;border:1.5px solid #ead9a8;background:#fff;color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;transition:transform .15s,background .15s}
-.sugg-list button:hover{transform:translateY(-1px);background:var(--gold-soft)}
-.sugg-list button.on{background:var(--gold);border-color:var(--gold);color:#fff}
-.sugg-list button[lang=en]{font-family:var(--en);font-size:.95rem}
-.reg{display:block;font-size:.85rem;font-weight:700;color:var(--muted);line-height:1.4}
-.pl .reg{margin-top:2px}
-.ept{display:inline-block;margin-inline-start:6px;font-size:.8rem;font-weight:800;color:#5b3fd6;background:#f1edff;border:1px solid #ddd3ff;border-radius:999px;padding:0 8px;vertical-align:middle;white-space:nowrap}
-.plus{background:linear-gradient(135deg,#f6f3ff,#fff 70%);border-color:#e3dcff}.plus h2{color:#5b3fd6}
-.plus .go{display:inline-block;margin-top:12px;text-decoration:none;background:#6d55e8;color:#fff;font-weight:800;border-radius:999px;padding:9px 18px}
-.rules{width:100%;border-collapse:collapse;font-size:1.02rem}
-.rules td{padding:9px 6px;border-bottom:1px solid var(--line)}
-.rules tr:last-child td{border-bottom:0}
-.rules td:last-child{text-align:left;font-weight:800;color:var(--gold);white-space:nowrap}
-footer{margin-top:36px;text-align:center;color:var(--muted);font-size:.98rem}
-footer a{color:var(--muted)}
-.skeleton{color:var(--muted);text-align:center;padding:18px}
-.restore{background:#eef6ff;border:2px solid #c9dcf7;border-radius:20px;padding:16px;margin:4px 0 18px}
-.restore > b{display:block;font-size:1.15rem;margin-bottom:4px}
-.restore .row input{font-family:var(--en);font-size:1.35rem;letter-spacing:2px;text-transform:uppercase;text-align:center}
-.codebox{margin-top:14px;background:#fff8e3;border:2px dashed #e0b84a;border-radius:18px;padding:14px;text-align:center}
-.codebox .cd{font-family:var(--en);font-size:1.9rem;font-weight:600;letter-spacing:3px;color:#7a5200;margin:4px 0}
-.codebox p{margin:4px 0;font-size:1rem;color:var(--muted)}
-/* Gate mode (first visit): one calm card — only the needed fields, no board, no rules, no long notes. */
-.onb{display:none}
-body.gate .onb{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 0;font-weight:800;font-size:1rem}
-body.gate .onb span{background:#fff;border:1.5px solid #d5e6f3;color:#35516d;border-radius:999px;padding:4px 14px}
-body.gate .onb span.on{background:#1d6fd1;border-color:#1d6fd1;color:#fff}
-body.gate #boardSec,body.gate #race,body.gate #starsP,body.gate #plusP,body.gate #rulesP,body.gate .wrap>footer,body.gate #mePanel .sugg + .note,body.gate #mePanel>.note,body.gate #mePanel #jf .note{display:none}
-body.gate #mePanel{display:flex;flex-direction:column}
-body.gate #mePanel .restore{order:9;background:none;border:0;padding:0;margin:20px 0 0;text-align:center}
-body.gate #mePanel .restore>b{font-size:1rem;font-weight:600;color:#35516d}
-body.gate #mePanel .restore>.note{display:none}
-body.gate .idbox{background:none;border:0;padding:0}
-body.gate .idbox>.lock{font-size:.9rem}
-body.gate #mePanel input[type=text],body.gate #mePanel select{font-size:1.2rem;min-height:54px}
-body.gate #jb{width:100%;min-height:60px;font-size:1.3rem}
-
-/* هدية البطل (19 Nov 2026): a song gift under the first-place card — YouTube player loaded on tap */
-.gift{margin:16px auto 0;max-width:560px;background:linear-gradient(160deg,#fff6d6,#ffe9c7);border:2.5px solid #1c2b4a;border-radius:24px;box-shadow:0 4px 0 #ffcf4d;padding:18px;text-align:center;position:relative}
-.gift .gt{display:inline-block;background:#ff9a4a;color:#fff;font-weight:800;font-size:1.05rem;border:2px solid #1c2b4a;border-radius:999px;padding:3px 16px;margin-top:-34px;position:relative}
-.gift h3{margin:10px 0 2px;font-size:1.45rem;color:#1c2b4a}
-.gift .who{font-size:1.15rem;color:#3f7fe8;font-weight:800}
-.gift .song{font-family:Lexend,Tajawal,sans-serif;direction:ltr;font-size:1.2rem;font-weight:600;margin:10px 0 2px;color:#1c2b4a}
-.gift .by{direction:ltr;color:#5a6b85;font-size:1rem}
-.gift .mean{margin:12px 0;background:#fff;border:2px dashed #ffcf4d;border-radius:18px;padding:12px 14px;font-size:1.12rem;line-height:1.8}
-.gift .mean b{font-family:Lexend,Tajawal,sans-serif;color:#ff7a1a}
-.gift .mus{margin-top:4px;background:linear-gradient(150deg,#3f7fe8,#4fb0ea);border:2.5px solid #1c2b4a;border-radius:22px;padding:16px;color:#fff;box-shadow:0 4px 0 #1c2b4a}
-.gift .mrow{display:flex;align-items:center;gap:14px;justify-content:center}
-.gift .disc{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle,#ffcf4d 0 22%,#1c2b4a 23% 100%);display:grid;place-items:center;font-size:1.5rem;border:3px solid #fff;flex:none}
-.gift .mus.on .disc{animation:spin 4s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-.gift .minfo{text-align:left;direction:ltr}
-.gift .mus .song{font-family:Lexend,Tajawal,sans-serif;font-size:1.45rem;font-weight:600;color:#fff;margin:0}
-.gift .mus .by{color:#e6f2ff;font-size:1.05rem}
-.gift .mctl{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:14px;direction:ltr}
-.gift .mb{width:52px;height:52px;border-radius:50%;border:2.5px solid #1c2b4a;background:#fff;color:#1c2b4a;font-size:1.3rem;cursor:pointer;display:grid;place-items:center}
-.gift .mb.big{width:72px;height:72px;font-size:2rem;background:#ffcf4d;border-bottom-width:5px}
-.gift .mb:active{transform:translateY(2px)}
-.gift .mbar{margin-top:14px;height:8px;border-radius:99px;background:rgba(255,255,255,.35);overflow:hidden;direction:ltr}
-.gift .mbar i{display:block;height:100%;width:0;background:#ffcf4d;border-radius:99px;transition:width .4s linear}
-.gift .mtime{margin-top:6px;font-size:1rem;color:#fff;font-weight:700}
-.gift .yt{width:56px;height:56px;margin:10px auto 0;border-radius:10px;overflow:hidden;border:1.5px solid #1c2b4a;background:#000;opacity:.85}
-.gift .yt iframe,.gift .yt>div{display:block;width:100%;height:100%;border:0}
-.gift .alt{display:inline-block;margin-top:10px;font-weight:800;color:#ff5500;text-decoration:none;font-size:1.05rem}
-.gift .gm{margin-top:8px;font-size:1.02rem;color:#7a4b00;font-weight:700}
-.gift .vic{margin-top:14px;background:#fff;border:2px solid #1c2b4a;border-radius:18px;padding:14px 12px}
-.gift .vic h4{margin:0 0 4px;font-size:1.3rem;text-align:center;color:#1c2b4a}.gift .vic h4.h2{margin-top:22px}
-.gift .vg{margin-top:12px}.gift .vg h5{margin:0 0 8px;font-size:1.08rem;color:#ff7a1a;text-align:start}
-.gift .wg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gift .wc:last-child:nth-child(odd){grid-column:1/-1}
-.gift .wc{position:relative;background:#f2f8ff;border:2px solid #d6e6fb;border-radius:16px;padding:38px 8px 12px;text-align:center;cursor:pointer}
-.gift .wc .en{direction:ltr;font-family:Lexend,Tajawal,sans-serif;font-weight:600;font-size:1.25rem;color:#3f7fe8;display:block;white-space:nowrap}
-.gift .wc .ar{font-size:1.05rem;color:#1c2b4a;display:block;margin-top:2px}
-.gift .say{position:absolute;top:6px;left:50%;margin-left:-15px;width:30px;height:30px;border-radius:50%;border:1.5px solid #1c2b4a;background:#ffcf4d;font-size:.85rem;display:grid;place-items:center;cursor:pointer;padding:0}
-.gift .pl2{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.gift .pl2 li{display:flex;align-items:center;gap:10px;background:#f2f8ff;border-radius:14px;padding:8px 10px;cursor:pointer}
-.gift .pl2 .n{flex:none;width:30px;height:30px;border-radius:50%;background:#3f7fe8;color:#fff;font-weight:800;display:grid;place-items:center;font-size:.95rem}
-.gift .pl2 .tx{flex:1;min-width:0;text-align:start}
-.gift .pl2 .en{direction:ltr;text-align:left;font-family:Lexend,Tajawal,sans-serif;font-weight:600;font-size:1.12rem;color:#3f7fe8;display:block}
-.gift .pl2 .ar{font-size:1.05rem;color:#1c2b4a;display:block}
-.gift .pl2 .say{position:static;flex:none;width:40px;height:40px;font-size:1.05rem}
-.gift .wc.sp,.gift .pl2 li.sp{background:#fff3d6}
-.gift.mine{box-shadow:0 0 0 4px #ffcf4d,0 4px 0 #ff9a4a}
-@media (max-width:520px){.podium{gap:6px}.pl .nm{font-size:1.15rem}.pl .medal{font-size:2.8rem}.me .pts{width:100%}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.pl,.list li{opacity:1;transform:none}}
-small.wct{display:inline-block;margin-inline-start:6px;background:#fff3c4;color:#8a6100;border-radius:999px;padding:0 8px;font-weight:800;font-size:.8rem}
+table{width:100%;border-collapse:collapse;font-size:1rem}
+td{padding:8px 6px;border-bottom:1px dashed var(--line);vertical-align:top}
+td:last-child{white-space:nowrap;color:var(--blue);font-weight:800;text-align:left}
+details summary{cursor:pointer;font-weight:800;font-size:1.15rem}
+@media (max-width:420px){.st b{font-size:1.4rem}.hero h1{font-size:1.6rem}}
 </style>
-<link rel="stylesheet" href="assets/brand.css?v=5"><script src="assets/brand.js?v=2"></script>
-<link rel="stylesheet" href="assets/vivid.css?v=7">
+<script src="assets/club.js?v=36"></script>
 </head>
-<body class="b-honor v-pop">
-<a class="club-home" id="homeLink" href="index.html">🏠 الرئيسية</a>
+<body>
 <div class="wrap">
-  <header>
-    <span class="trophy">🏆</span>
-    <h1 id="hTitle">لوحة الشرف</h1>
-    <p id="hSub">كل نجمة وكل إجابة صحيحة في أدوات النادي تمنحك نقاطاً. تدرّب، واصعد إلى القمة!</p>
-    <div class="onb" aria-hidden="true"><span class="on">١ التسجيل</span><span>٢ التعريف</span><span>٣ هندسة مساري</span></div>
-  </header>
-
-  <section class="panel" id="mePanel"><div class="skeleton">جارٍ التحميل…</div></section>
-
-  <a class="panel firel" id="fireL" href="streak.html"><span class="fe">🔥</span><span class="ft"><b>سلسلة الحماس</b><small id="fireLt">تقويم أيامك وألقابك</small></span><span class="fg">افتح ←</span></a>
-  <section class="panel race" id="race" hidden aria-live="polite"></section>
-
-  <section aria-labelledby="topH" id="boardSec">
-    <h2 id="topH" class="bh2" style="text-align:center;margin:34px 0 0;font-size:1.7rem"><span data-bi="trophy" data-bs="52"></span>أوائل هذا الأسبوع</h2>
-    <p class="note" id="seasonNote" style="text-align:center;margin-top:6px"></p>
-    <div style="text-align:center;margin-top:10px"><button class="btn soft" id="rb" type="button">حدّث الترتيب</button><div class="note" id="rbNote" style="margin-top:6px;font-size:.95rem" aria-live="polite"></div></div>
-    <div class="podium" id="podium"></div>
-    <div class="gift" id="champGift" hidden>
-      <span class="gt">🎁 هدية البطل</span>
-      <h3>أغنية الصدارة 🎵</h3>
-      <div class="who" id="giftWho"></div>
-      <div class="mean"><b>I made it</b> = <strong>لقد وصلتُ! نجحتُ!</strong><br>عبارة يقولها من بلغ القمة بعد تعب. وصاحب المركز الأول قالها هذا الأسبوع بنقاطه 🏆</div>
-      <div class="mus" id="mus">
-        <div class="mrow"><div class="disc" aria-hidden="true">🎵</div><div class="minfo"><div class="song">I Made It</div><div class="by">Kimo Sounds</div></div></div>
-        <div class="mctl">
-          <button type="button" class="mb" id="mRe" aria-label="من البداية">⏮</button>
-          <button type="button" class="mb big" id="mPlay" aria-label="تشغيل">▶</button>
-          <button type="button" class="mb" id="mStop" aria-label="إيقاف">⏹</button>
-        </div>
-        <div class="mbar"><i id="mFill"></i></div>
-        <div class="mtime" id="mTime">اضغط ▶ لتشغيل هدية البطل</div>
-        <div class="yt" id="giftBox" hidden></div>
-      </div>
-      <div class="gm" id="giftMsg" aria-live="polite"></div>
-      <a class="alt" id="giftAlt" href="https://music.youtube.com/watch?v=uhsocBHpuaA" target="_blank" rel="noopener">اسمعها في يوتيوب ميوزك ↗</a>
-      <div class="vic">
-        <h4>🏆 كلمات النصر</h4>
-        <div id="vicW"></div>
-        <h4 class="h2">💬 عبارات النصر</h4>
-        <div id="vicL"></div>
-      </div>
-    </div>
-    <ol class="list" id="list"></ol>
-  </section>
-
-  <section class="panel stars" id="starsP" hidden>
-    <h2 class="bh2"><span data-bi="star" data-bs="46"></span>نجوم الأسبوع الماضي</h2>
-    <p class="note" id="starsSub"></p>
-    <ol class="list" id="starsL"></ol>
-    <details class="arch" id="archD" hidden><summary>📜 سجل النجوم في كل الأسابيع</summary>
-      <div id="archTop"></div><div id="arch"></div></details>
-  </section>
-
-  <section class="panel plus" id="plusP" hidden>
-    <h2 class="bh2"><span data-bi="bolt" data-bs="46"></span>لوحة النخبة+ (تقييم مستقل)</h2>
-    <p class="note">نقاط النخبة+ لا تدخل هذه اللوحة العامة، فلكل مستوى منافسته العادلة. أبطال النخبة+ يتنافسون في لوحتهم الخاصة، ولهم نجوم أسبوع مستقلون، وتظهر بجانب أسمائهم هنا شارة 🚀.</p>
-    <ol class="list" id="plusL"></ol>
-    <a class="go" href="elite/plus/index.html#board">افتح لوحة النخبة+ ←</a>
-  </section>
-
-  <section class="panel" id="rulesP">
-    <h2>كيف تُحسب النقاط؟</h2>
-    <table class="rules" id="rules"></table>
-    <p class="note" style="margin-top:10px">تُحدَّث نقاطك تلقائياً كلما فتحت الموقع، ويمكنك تحديثها الآن من بطاقتك. النقاط محفوظة على جهازك، فاستخدم الجهاز نفسه دائماً.</p>
-  </section>
-
-  <footer>إعداد: أ. أحمد بن سالم — نادي اللغة الإنجليزية<br><a href="teacher.html">لوحة التحكم (للمعلم)</a></footer>
+  <header class="hero"><div class="top"><a class="home" href="index.html">🏠 الرئيسية</a><button class="nmb" id="nmB" type="button">✏️ غيّر اسمك</button></div>
+    <h1 id="hi">نقاطي</h1><p>تقدّمك محفوظ في هذا الجهاز.</p></header>
+  <div class="stats">
+    <div class="st"><b id="sT">0</b><span>كل نقاطك</span></div>
+    <div class="st"><b id="sW">0</b><span>هذا الأسبوع</span></div>
+    <a class="st" href="streak.html"><b id="sF">0</b><span>🔥 أيام الحماس</span></a>
+  </div>
+  <div class="card" id="dayC"></div>
+  <div class="card" id="secsC"></div>
+  <div class="card"><details><summary>⭐ كيف تجمع النقاط؟</summary><table id="rules" style="margin-top:10px"></table></details></div>
+  <p class="note">📱 نقاطك محفوظة في متصفح هذا الجهاز فقط، بلا تسجيل ولا حساب. إذا مسحت بيانات المتصفح أو غيّرت جهازك تبدأ من جديد.</p>
 </div>
-<script src="assets/club.js?v=35"></script>
 <script type="module">
-const demo = /[?&]demo\b/.test(location.search);
-let H;
-if (demo) {
-  const m = await import('./assets/honor.js?v=20261203a').catch(() => null);
-  const fake = ['نسر الصحراء','Falcon7','نجم الشمال','Lion King','القمر المضيء','Speedy','بطل العقيق','Eagle Eye','الشهاب','Rocket'].map((n,i)=>({id:'d'+i,nick:n,score:3200-i*270-(i%3)*35,approved:true}));
-  let me = null, priv = null;
-  H = { ready:true, RULES:m.RULES, DAILY_CAP:m.DAILY_CAP, STARS_N:m.STARS_N, weekNo:m.weekNo, weekLabel:m.weekLabel, FIRST_WEEK:m.FIRST_WEEK, FOUND_WEEK:m.FOUND_WEEK, stars:m.stars, computeScore:m.computeScore, cleanNick:m.cleanNick, nickKey:m.nickKey,
-    GRADES:m.GRADES, SUGGESTED:m.SUGGESTED, composeNick:m.composeNick, isComposed:m.isComposed, EXTERNAL:m.EXTERNAL, REGIONS:m.REGIONS, HOME_REGION:m.HOME_REGION, setRegion: async(r)=>{me.region=r}, cleanText:m.cleanText, myPrivate: async()=>priv, savePrivate: async(p)=>{priv=p}, myEntry: async()=>me, join: async(n,r)=>(me={id:'me',nick:m.cleanNick(n),region:r,approved:false,...m.computeScore()}),
-    sync: async()=>null, myCode:()=>'', cleanCode:m.cleanCode, ensureAccount: async()=>'', board: async()=>fake, watchBoard: async(cb)=>{cb(fake);return ()=>{};} };
-} else {
-  H = await import('./assets/honor.js?v=20261203a');
-}
-
+const H = await import('./assets/honor.js?v=20261203b');
 const $ = id => document.getElementById(id);
-try { const f = (H.fireState ? H : await import('./assets/honor.js?v=20261203a')).fireState(); $('fireLt').textContent = f.cur ? `سلسلتك: ${f.cur} ${f.cur >= 3 && f.cur <= 10 ? 'أيام' : f.cur > 10 ? 'يوماً' : 'يوم'}${f.today ? ' ✅ يومك محسوب' : ' · أكمل يومك اليوم ⏳'}` : 'ابدأ سلسلتك اليوم: 30 نقطة تكفي'; } catch (e) {}
-// Registration gate: new visitors land here from any page (assets/gate.js) and go back after registering.
-const REG_KEY = 'club-reg';
-const isReg = () => { try { return !!(localStorage.getItem(REG_KEY) || localStorage.getItem('club-player')); } catch (e) { return true; } };
-const markReg = () => { try { localStorage.setItem(REG_KEY, '1'); } catch (e) {} };
-const NEXT = (() => { const n = new URLSearchParams(location.search).get('next') || ''; return /^\/(?!\/)/.test(n) ? n : ''; })();
-const HEAD0 = [$('hTitle').textContent, $('hSub').textContent];
-const CUP = `<svg class="cup" viewBox="0 0 220 230" role="img" aria-label="كأس لوحة الشرف">
-<defs>
- <linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#b07d0a"/><stop offset=".25" stop-color="#ffe7a0"/><stop offset=".45" stop-color="#ffd24a"/><stop offset=".72" stop-color="#e2a71b"/><stop offset="1" stop-color="#9a6b06"/></linearGradient>
- <linearGradient id="cg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d2"/><stop offset="1" stop-color="#e0a51c"/></linearGradient>
- <linearGradient id="pb" x1="0" x2="1"><stop offset="0" stop-color="#22355e"/><stop offset=".5" stop-color="#3a5896"/><stop offset="1" stop-color="#1c2b4a"/></linearGradient>
- <radialGradient id="gl" cx=".5" cy=".45" r=".55"><stop offset="0" stop-color="#fff6cf" stop-opacity=".9"/><stop offset="1" stop-color="#fff6cf" stop-opacity="0"/></radialGradient>
- <linearGradient id="rb" x1="0" x2="1"><stop offset="0" stop-color="#e2531f"/><stop offset=".5" stop-color="#ff8a3d"/><stop offset="1" stop-color="#e2531f"/></linearGradient>
-</defs>
-<g class="rays" opacity=".3"><path d="M110 88L64 0h20zM110 88L136 0h20zM110 88L0 36v18zM110 88l110-52v18zM110 88L14 132l-6-14zM110 88l96 44 6-14z" fill="#fff6cf"/></g>
-<circle cx="110" cy="88" r="92" fill="url(#gl)"/>
-<path d="M70 50C44 50 40 70 48 84c6 10 18 16 28 18" fill="none" stroke="#8a5d05" stroke-width="10" stroke-linecap="round"/>
-<path d="M150 50c26 0 30 20 22 34-6 10-18 16-28 18" fill="none" stroke="#8a5d05" stroke-width="10" stroke-linecap="round"/>
-<path d="M70 50C44 50 40 70 48 84c6 10 18 16 28 18" fill="none" stroke="url(#cg)" stroke-width="6" stroke-linecap="round"/>
-<path d="M150 50c26 0 30 20 22 34-6 10-18 16-28 18" fill="none" stroke="url(#cg)" stroke-width="6" stroke-linecap="round"/>
-<path d="M64 36h92v20c0 36-20 66-46 66S64 92 64 56z" fill="url(#cg)" stroke="#8a5d05" stroke-width="2.2"/>
-<ellipse cx="110" cy="36" rx="46" ry="8" fill="url(#cg2)" stroke="#8a5d05" stroke-width="2.2"/>
-<path d="M80 50c2 28 10 46 22 58" fill="none" stroke="#fffbe6" stroke-width="6" stroke-linecap="round" opacity=".7"/>
-<path d="M110 60l7 14 15 2-11 10 3 15-14-7-14 7 3-15-11-10 15-2z" fill="#fff4c2" stroke="#b8860b" stroke-width="1.6"/>
-<path d="M100 121h20l3 10c0 6-5 10-13 10s-13-4-13-10z" fill="url(#cg)" stroke="#8a5d05" stroke-width="2"/>
-<path d="M105 141h10l3 12h-16z" fill="url(#cg)" stroke="#8a5d05" stroke-width="2"/>
-<rect x="82" y="153" width="56" height="9" rx="4" fill="url(#cg)" stroke="#8a5d05" stroke-width="2"/>
-<path d="M74 162h72l6 32H68z" fill="url(#pb)" stroke="#14233f" stroke-width="2"/>
-<path d="M52 176h22l-4 8 4 8H52z" fill="#c84616"/><path d="M168 176h-22l4 8-4 8h22z" fill="#c84616"/>
-<rect x="66" y="172" width="88" height="22" rx="4" fill="url(#rb)" stroke="#a63a10" stroke-width="1.5"/>
-<text x="110" y="188" text-anchor="middle" font-family="Tajawal,system-ui,sans-serif" font-weight="800" font-size="13" fill="#fff">البطل</text>
-<g class="spk" fill="#ffffff"><path d="M40 26l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M184 22l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M196 104l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M22 110l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>
-</svg>`;
-function gateHeader() {
-  const g = !demo && !isReg();
-  $('homeLink').style.display = g ? 'none' : '';
-  $('hTitle').textContent = g ? 'لوحة التسجيل' : HEAD0[0];
-  $('hSub').textContent = g ? 'أهلاً بك 👋 اختر ناديك وخذ اسمك المستعار، وادخل فوراً ⚡' : HEAD0[1];
-  document.body.classList.toggle('gate', g);
-  document.title = (g ? 'لوحة التسجيل' : 'لوحة الشرف') + ' · نادي اللغة الإنجليزية';
-  const tr = document.querySelector('.trophy'); if (tr) { tr.classList.toggle('lux', !g); if (!g) tr.innerHTML = CUP; else if (window.Brand) tr.innerHTML = window.Brand.chip('pen', 88); else tr.textContent = '📝'; }
-}
-gateHeader();
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = n => Number(n||0).toLocaleString('en-US');
-/* «تقدّمك في الأقسام»: each section has a ceiling (its content × the points of an answer). Shows what I earned of it and what is left. */
 const SEC_NAME = { ch:'سلاسل الوحدات 🔗', wq:'Word Quest', ng:'الكلمات العامة', mg:'ميدان المفردات', cq:'Core Quest', caps:'الكبسولات', tb:'محادثات التأسيس', bf:'Breakfast', aw:'الكلمات الأكاديمية', st:'القصص', lab:'مختبر المحادثة', tn:'خارطة الأزمنة', pv:'المبني للمجهول', im:'التعبيرات', ek:'مسار النخبة', et:'في المدينة', wd:'تحدي العوالم', ws:'أختام العوالم' };
 const SEC_ORDER = ['wq','ng','aw','ch','mg','cq','caps','tb','bf','st','lab','tn','pv','im','wd','ws','ek','et'];
 const SEC_EXTRA = ['mb','xb','rt','lv','lvs','sp','ep','ep2','epb','epx','ed'];      // no fixed ceiling worth showing: shown as plain numbers
@@ -395,384 +86,25 @@ function secsHTML(p) {
     ${extra.length ? `<div class="chips">${extra.join('')}</div>` : ''}</div>`;
 }
 
-$('rules').innerHTML = H.RULES.filter(r => !r.hide).map(r => `<tr><td>${r.icon} ${r.label}</td><td>${r.note || (r.per + ' نقاط')}</td></tr>`).join('') + `<tr><td>⏳ حدّ يومي لنقاط التمارين: بعده تواصل التدريب للتعلّم، ولا تُحسب النقاط حتى الغد (يبدأ اليوم في السادسة صباحاً، وSurprise Me ونقاط التحسّن خارج الحد)</td><td>${H.DAILY_CAP || 750} نقطة</td></tr>` + `<tr><td>🗓️ موسم جديد كل ثلاثاء في السادسة صباحاً: يبدأ الجميع من الصفر، وأفضل ${H.STARS_N || 10} في كل أسبوع يدخلون سجل النجوم، ويبقى في السجل من تكررت نجوميته</td><td>أسبوعياً</td></tr>` + `<tr><td>🚀 النخبة+ لها تقييم مستقل: نقاطها في لوحتها الخاصة ونجومها الأسبوعية، ولا تُضاف إلى هذه اللوحة</td><td>لوحة مستقلة</td></tr>`;
-
-let ME = null, ROWS = [], ALL = [], PRIV = null;
-function seasonNote() {
-  const d = new Date((H.weekNo ? H.weekNo() + 1 : 0) * 7 * 864e5 + 5 * 864e5);
-  const ms = Math.max(0, d.getTime() + 3 * 3600e3 - (Date.now() + 3 * 3600e3)), dd = Math.floor(ms / 864e5), hh = Math.floor(ms % 864e5 / 3600e3);
-  if (H.weekNo && H.weekNo() <= H.FOUND_WEEK) { $('topH').textContent = 'أوائل الموسم التأسيسي'; $('seasonNote').textContent = '🏛️ الموسم التأسيسي يضم كل نقاطك منذ البداية، وينتهي الثلاثاء في السادسة صباحاً (بعد ' + (dd ? dd + ' يوم و' : '') + hh + ' ساعة). أفضل ' + H.STARS_N + ' فيه هم أول نجوم النادي 🌟، ثم يبدأ كل ثلاثاء موسم جديد من الصفر.'; return; }
-  $('seasonNote').textContent = H.weekNo ? '🗓️ يبدأ موسم جديد كل ثلاثاء في السادسة صباحاً، فيبدأ الجميع من الصفر. ينتهي هذا الموسم بعد ' + (dd ? dd + ' يوم و' : '') + hh + ' ساعة، وأفضل ' + H.STARS_N + ' يصبحون نجوم الأسبوع 🌟' : '';
-}
-function renderStars() {
-  if (!H.stars || !ALL.length) return;
-  const { weeks, count } = H.stars(ALL), P = $('starsP');
-  if (!weeks.length) { P.hidden = false; $('starsSub').textContent = 'أول نجوم النادي هم أفضل ' + H.STARS_N + ' في الموسم التأسيسي، ويُعلنون الثلاثاء في السادسة صباحاً. اجتهد لتكون منهم!'; $('starsL').innerHTML = ''; return; }
-  const last = weeks[0];
-  P.hidden = false;
-  $('starsSub').textContent = 'أفضل ' + H.STARS_N + ' في ' + (last.w === H.FOUND_WEEK ? 'الموسم التأسيسي (كل النقاط حتى 3/11)' : 'موسم ' + H.weekLabel(last.w)) + '. يبقى اسمهم هنا حتى يُعلن نجوم الأسبوع القادم، ويُحفظ في سجل النجوم.';
-  const medals = window.Brand ? [1, 2, 3].map(n => window.Brand.medal(n)) : ['🥇','🥈','🥉'];
-  $('starsL').innerHTML = last.top.map((r, i) => `<li class="${ME && r.id===ME.id?'mine':''}"><span class="rk">${medals[i] || i + 1}</span><span class="nm">${esc(r.nick)}${regTag(r)}${count[r.id] > 1 ? ` <small style="color:var(--gold)">🌟×${count[r.id]}</small>` : ''}</span><span class="sc">${fmt(r.s)}</span></li>`).join('') || '<li class="empty-board" style="opacity:1;transform:none;border:0;background:none">لم يجمع أحد نقاطاً في ذلك الأسبوع.</li>';
-  const ids = Object.keys(count).sort((a, b) => count[b] - count[a]).slice(0, 10), byId = {}; ALL.forEach(r => { byId[r.id] = r; });
-  $('archD').hidden = false;
-  $('archTop').innerHTML = `<h3>👑 الأكثر نجوميةً</h3><div class="wk">${ids.map(id => `<span>${esc((byId[id] || {}).nick || '—')} · 🌟×${count[id]}</span>`).join('')}</div>`;
-  $('arch').innerHTML = weeks.map(w => `<h3>موسم ${H.weekLabel(w.w)}</h3><div class="wk">${w.top.map((r, i) => `<span>${i + 1}. ${esc(r.nick)}</span>`).join('') || '—'}</div>`).join('');
-}
-
-function renderBoard() {
-  const top = ROWS.slice(0, 3), rest = ROWS.slice(3, 50);
-  const order = [1, 0, 2], medals = window.Brand ? [1, 2, 3].map(n => window.Brand.medal(n)) : ['🥇','🥈','🥉'];
-  $('podium').innerHTML = order.map(i => {
-    const r = top[i];
-    return r ? `<div class="pl g${i+1}"><div class="medal">${medals[i]}</div><div class="nm">${esc(r.nick)}</div>${regTag(r)}<div class="sc">${fmt(r.score)} نقطة</div><div class="block">${i+1}</div></div>`
-             : `<div class="pl g${i+1} empty"><div class="medal" style="opacity:.35">${medals[i]}</div><div class="nm">مكان شاغر</div><div class="sc">&nbsp;</div><div class="block">${i+1}</div></div>`;
-  }).join('');
-  $('list').innerHTML = rest.map((r, i) => `<li class="${ME && r.id===ME.id?'mine':''}${i < 7 ? ' top10' : ''}" style="animation-delay:${Math.min(i,12)*40}ms"><span class="rk">${i+4}</span><span class="nm">${esc(r.nick)}${regTag(r)}</span><span class="sc">${fmt(r.score)}</span></li>`).join('')
-    || (ROWS.length ? '' : `<li class="empty-board" style="opacity:1;transform:none;border:0;background:none">لا أحد في اللوحة بعد — كن أول اسم يظهر هنا!</li>`);
-  renderGift();
-}
-
-
-const VICTORY_W = [
-  ['🥇 الفوز', [['victory', 'نصر، فوز'], ['champion', 'بطل'], ['winner', 'فائز'], ['trophy', 'كأس، جائزة'], ['first place', 'المركز الأول']]],
-  ['💪 الطريق إليه', [['effort', 'جُهد'], ['goal', 'هدف'], ['achieve', 'يُحقّق'], ['succeed', 'ينجح'], ['determined', 'عازم، مُصمّم']]],
-  ['🎉 بعد الفوز', [['proud', 'فخور'], ['celebrate', 'يحتفل']]],
-];
-const VICTORY = [
-  ['🏆 عند الفوز', [['I made it!', 'وصلتُ! نجحتُ!'], ['I did it!', 'فعلتُها!'], ['We won!', 'فُزنا!'], ['All the way to the top.', 'حتى القمة.'],
-    ['I am proud of myself.', 'أنا فخور بنفسي.'], ['Well done, champion!', 'أحسنت يا بطل!'], ['You deserve it.', 'أنت تستحقها.'], ['Champion of the week!', 'بطل الأسبوع!']]],
-  ['🔥 للتحفيز', [['Never give up.', 'لا تستسلم أبداً.'], ['Hard work pays off.', 'التعب يُثمر في النهاية.'], ['Practice makes perfect.', 'التمرين يصنع الإتقان.'],
-    ['Every step counts.', 'كل خطوة لها قيمة.'], ['Dreams come true.', 'الأحلام تتحقّق.'], ['The best is yet to come.', 'الأفضل لم يأتِ بعد.']]],
-];
-function sayEn(t, el) { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'en-US'; u.rate = .9;
-  if (el) { el.classList.add('sp'); u.onend = u.onerror = () => el.classList.remove('sp'); } speechSynthesis.speak(u); } catch (e) {} }
-(function () {
-  const W = $('vicW'), P = $('vicL'); if (!W || !P) return;
-  W.innerHTML = VICTORY_W.map(([h, L]) => `<div class="vg"><h5>${h}</h5><div class="wg">${L.map(v => `<div class="wc" data-t="${v[0]}"><button type="button" class="say" aria-label="استمع">🔊</button><span class="en">${v[0]}</span><span class="ar">${v[1]}</span></div>`).join('')}</div></div>`).join('');
-  let n = 0;
-  P.innerHTML = VICTORY.map(([h, L]) => `<div class="vg"><h5>${h}</h5><ol class="pl2">${L.map(v => `<li data-t="${v[0]}"><span class="n">${++n}</span><span class="tx"><span class="en">${v[0]}</span><span class="ar">${v[1]}</span></span><button type="button" class="say" aria-label="استمع">🔊</button></li>`).join('')}</ol></div>`).join('');
-  [W, P].forEach(x => x.addEventListener('click', e => { const it = e.target.closest('[data-t]'); if (it) sayEn(it.dataset.t, it); }));
-})();
-const GIFT_YT = 'uhsocBHpuaA';
-function renderGift() {
-  const g = $('champGift'), c = ROWS[0];
-  if (!g) return;
-  g.hidden = !c;
-  if (!c) return;
-  const mine = ME && c.id === ME.id;
-  g.classList.toggle('mine', !!mine);
-  $('giftWho').textContent = mine ? 'مبروك يا بطل! هذه هديتك 🎉' : 'لصاحب المركز الأول: ' + c.nick;
-}
-let giftP = null, giftReady = false, giftTick = 0;
-const mmss = x => { x = Math.max(0, Math.floor(x || 0)); return Math.floor(x / 60) + ':' + String(x % 60).padStart(2, '0'); };
-function giftUI(state) {
-  const on = state === 1; $('mus').classList.toggle('on', on);
-  $('mPlay').textContent = on ? '⏸' : '▶'; $('mPlay').setAttribute('aria-label', on ? 'إيقاف مؤقت' : 'تشغيل');
-  clearInterval(giftTick);
-  const upd = () => { try { const t = giftP.getCurrentTime(), d = giftP.getDuration();
-    if (d) { $('mFill').style.width = (t / d * 100) + '%'; $('mTime').textContent = mmss(t) + ' / ' + mmss(d); } } catch (e) {} };
-  upd(); if (on) giftTick = setInterval(upd, 500);
-}
-function giftFail() { $('giftBox').hidden = true; $('mTime').textContent = ''; $('giftMsg').textContent = 'لم تشتغل الأغنية هنا؟ اضغط «اسمعها في يوتيوب ميوزك» بالأسفل.'; }
-function loadGift() {
-  const box = $('giftBox'), msg = $('giftMsg');
-  box.hidden = false; $('mTime').textContent = 'جارٍ تحميل الأغنية…';
-  box.innerHTML = '<div id="giftYT"></div>';
-  const t = setTimeout(() => { if (!giftReady) giftFail(); }, 12000);
-  const make = () => { giftP = new YT.Player('giftYT', { videoId: GIFT_YT, host: 'https://www.youtube-nocookie.com', width: 56, height: 56,
-    playerVars: { autoplay: 1, playsinline: 1, rel: 0, modestbranding: 1, controls: 0 },
-    events: {
-      onReady: e => { giftReady = true; clearTimeout(t); msg.textContent = ''; try { e.target.playVideo(); } catch (x) {} giftUI(-1); },
-      onStateChange: e => { giftUI(e.data); if (e.data === 1) msg.textContent = '🎶 استمتع يا بطل!'; if (e.data === 0) { msg.textContent = ''; $('mFill').style.width = '100%'; } },
-      onError: () => { clearTimeout(t); giftFail(); }
-    } }); };
-  if (window.YT && YT.Player) make();
-  else { const prev = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = () => { prev && prev(); make(); };
-    const sc = document.createElement('script'); sc.src = 'https://www.youtube.com/iframe_api'; sc.onerror = () => { clearTimeout(t); giftFail(); }; document.head.appendChild(sc); }
-}
-document.addEventListener('click', e => {
-  const b = e.target.closest && e.target.closest('#mPlay,#mRe,#mStop'); if (!b) return;
-  if (!giftP) { if (b.id !== 'mStop') loadGift(); return; }
-  if (!giftReady) return;
-  try {
-    if (b.id === 'mPlay') { giftP.getPlayerState() === 1 ? giftP.pauseVideo() : giftP.playVideo(); }
-    else if (b.id === 'mRe') { giftP.seekTo(0, true); giftP.playVideo(); }
-    else { giftP.stopVideo(); giftP.seekTo(0, false); giftP.pauseVideo(); $('mFill').style.width = '0'; giftUI(2); }
-  } catch (x) {}
-});
-
-function rankOf(id, score) {
-  const i = ROWS.findIndex(r => r.id === id);
-  if (i >= 0) return i + 1;
-  return ROWS.filter(r => (r.score||0) > score).length + 1;
-}
-
-
-function renderRace(myScore) {
-  const R = $('race');
-  if (!ME) { R.hidden = true; return; }
-  const others = ROWS.filter(r => r.id !== ME.id);
-  if (!others.length) { R.hidden = true; return; }
-  const all = others.map(r => ({ id: r.id, nick: r.nick, score: r.score || 0 })).concat([{ id: ME.id, nick: ME.nick, score: myScore, me: true }]);
-  all.sort((a, b) => b.score - a.score || (a.me ? -1 : 0));
-  const i = all.findIndex(x => x.me), rank = i + 1, n = all.length;
-  const beat = all.filter(x => !x.me && x.score < myScore).length;
-  const pct = Math.round(beat / (n - 1) * 100);
-  const above = i > 0 ? all[i - 1] : null, below = i < n - 1 ? all[i + 1] : null;
-  const max = Math.max(1, all[0].score);
-  const pos = s => (6 + (s / max) * 88).toFixed(1) + '%';
-  const tests = d => Math.max(1, Math.ceil((d + 1) / 50));
-  const pick = a => a[Math.floor(Math.random() * a.length)];
-  let up = '', down = '', goal = '';
-  if (above) {
-    const d = above.score - myScore;
-    up = d === 0 ? `🤝 أنت متعادل مع <b>«${esc(above.nick)}»</b>! نقطة واحدة تكفي لتتقدّم عليه.` : pick([
-      `⚔️ أمامك <b>«${esc(above.nick)}»</b> بفارق <b>${fmt(d)}</b> نقطة فقط. ${tests(d)===1?'اختبار وحدة واحد':tests(d)+' اختبارات وحدات'} بدرجة كاملة ويصبح خلفك!`,
-      `🎯 هدفك القادم: <b>«${esc(above.nick)}»</b>. يحتاج منك <b>${fmt(d + 1)}</b> نقطة لتتجاوزه… هل تقبل التحدي؟`,
-      `🏃 <b>«${esc(above.nick)}»</b> يسبقك بـ <b>${fmt(d)}</b> نقطة. هو يتدرّب الآن… وأنت؟`
-    ]);
-  } else {
-    up = '👑 <b>أنت في القمة!</b> كل الأنظار عليك الآن.';
-  }
-  if (below) {
-    const d = myScore - below.score;
-    down = d <= 60
-      ? `👀 احذر! <b>«${esc(below.nick)}»</b> خلفك بـ <b>${fmt(d)}</b> نقطة فقط، وقد يتجاوزك اليوم.`
-      : `🛡️ أقرب مطارد لك <b>«${esc(below.nick)}»</b> خلفك بـ <b>${fmt(d)}</b> نقطة. حافظ على الفارق.`;
-  }
-  const at = k => all[k - 1] ? all[k - 1].score - myScore + 1 : 0;
-  if (rank > 10 && n >= 10) goal = `🔟 تحتاج <b>${fmt(at(10))}</b> نقطة لتدخل <b>العشرة الأوائل</b>.`;
-  else if (rank > 3 && n >= 3) goal = `🥉 تحتاج <b>${fmt(at(3))}</b> نقطة لتصعد إلى <b>منصة التتويج</b>.`;
-  else if (rank > 1) goal = `🥇 تحتاج <b>${fmt(at(1))}</b> نقطة لتصبح <b>الأول</b>.`;
-  const dots = all.filter(x => !x.me).map(x => `<span class="dot" style="left:${pos(x.score)}" title="${esc(x.nick)}"></span>`).join('');
-  R.innerHTML = `<h2>🔥 سباقك</h2>
-    <p class="big">أنت في المركز <b>${rank}</b> من <b>${n}</b>${n > 2 ? ` · أفضل من <b>${pct}%</b> من المشاركين` : ''}${ME.approved ? '' : ' <span class="status wait" style="font-size:.85rem">ترتيب تقديري حتى يراجع المشرف اسمك</span>'}</p>
-    <div class="track" dir="ltr" aria-hidden="true"><div class="rail"></div>${dots}
-      <div class="you" style="left:${pos(myScore)}"><span>أنت</span><i></i></div>
-      <div class="ends"><span>البداية</span><span>👑 ${fmt(all[0].score)}</span></div></div>
-    <div class="duel">${up ? `<div class="up">${up}</div>` : ''}${down ? `<div class="down">${down}</div>` : ''}${goal ? `<div class="goal">${goal}</div>` : ''}</div>
-    <p class="tip2">💡 الإجابات الصحيحة المتتالية تضاعف نقاطك 🔥: الثالثة والرابعة ×1.5، والخامسة فما بعدها ×2. اختبار وحدة بلا خطأ في Word Quest يمنحك 85 نقطة بدل 50.</p>`;
-  R.hidden = false;
-}
-
-
-function regionOpts(sel) { return H.REGIONS.map(x => `<option${sel===x?' selected':''}>${x}</option>`).join(''); }
-function regTag(r) { return (r && r.region ? `<small class="reg">📍 ${esc(r.region)}</small>` : '') + (r && r.parts && (r.parts.epp | 0) > 0 ? '<small class="ept" title="من أبطال النخبة+">🚀 النخبة+</small>' : '')
-  + (r && r.parts && H && H.weekNo && (r.parts.wcw | 0) === H.weekNo() ? '<small class="wct" title="أنجز تحدي الأسبوع">🏅 تحدي الأسبوع</small>' : ''); }
-/* Elite+ has its own board: show its top 5 here (all-time), separate from the main board. */
-function renderPlus() {
-  const rows = ALL.filter(r => r.parts && (r.parts.epp | 0) > 0).sort((a, b) => (b.parts.epp | 0) - (a.parts.epp | 0)).slice(0, 5);
-  const P = $('plusP'); if (!P) return;
-  P.hidden = false; const medals = window.Brand ? [1, 2, 3].map(n => window.Brand.medal(n)) : ['🥇','🥈','🥉'];
-  $('plusL').innerHTML = rows.map((r, i) => `<li class="${ME && r.id===ME.id?'mine':''}"><span class="rk">${medals[i] || i + 1}</span><span class="nm">${esc(r.nick)}</span><span class="sc">${fmt(r.parts.epp | 0)}</span></li>`).join('')
-    || '<li class="empty-board" style="opacity:1;transform:none;border:0;background:none">لا أبطال في النخبة+ بعد.</li>';
-}
-/* A clear reason for a Firebase failure (the code stays visible so the teacher can tell what happened). */
-function whyFail(err) {
-  const c = String((err && (err.code || err.message)) || '');
-  if (/too-many-requests|quota|resource-exhausted/i.test(c)) return 'سجّل مشاركون كثيرون من الشبكة نفسها في وقت قصير، فأوقف الخادم التسجيل الجديد مؤقتاً. جرّب بعد ساعة، أو سجّل من بيانات الجوال بدل الشبكة الحالية.';
-  if (/operation-not-allowed|admin-restricted/i.test(c)) return 'التسجيل مغلق مؤقتاً، جرّب لاحقاً.';
-  if (/timeout|deadline/i.test(c)) return 'الاتصال بطيء أو متقطع فلم يكتمل الحفظ. جرّب شبكة أخرى (بيانات الجوال مثلاً) ثم اضغط «ادخل» مرة أخرى.';
-  if (/network|unavailable|offline|failed to fetch/i.test(c)) return 'تأكد من اتصالك بالإنترنت ثم حاول مرة أخرى.';
-  if (/permission/i.test(c)) return 'قواعد اللوحة رفضت الحفظ، جرّب لاحقاً.';
-  return 'حدث خطأ غير متوقع. حاول مرة أخرى، وإن تكرر فجرّب لاحقاً.';
-}
-function showMsg(t, ok, field) {
-  const m = document.querySelector('#mePanel .msg'); if (!m) return;
-  m.className = 'msg ' + (ok ? 'ok' : 'err big'); m.textContent = (ok ? '' : '⚠️ ') + t;
-  document.querySelectorAll('#mePanel .bad').forEach(x => x.classList.remove('bad'));
-  const f = field && $(field);
-  if (f) { const d = f.closest('details'); if (d) d.open = true; }
-  document.querySelectorAll('#mePanel .fmsg').forEach(x => x.remove());
-  if (f) { const fm = document.createElement('div'); fm.className = 'fmsg'; fm.setAttribute('role', 'alert'); fm.textContent = '⚠️ ' + t;
-    const host = f.closest('.row2') || f.closest('.row') || f; host.insertAdjacentElement('afterend', fm);
-    const clear = () => { f.classList.remove('bad'); fm.remove(); }; f.addEventListener('input', clear, { once: true }); f.addEventListener('change', clear, { once: true }); }
-  if (f) { f.classList.add('bad'); f.addEventListener('input', () => f.classList.remove('bad'), { once: true }); f.addEventListener('change', () => f.classList.remove('bad'), { once: true }); }
-  if (!ok) { m.classList.remove('shake'); void m.offsetWidth; m.classList.add('shake'); }
-  (f || m).scrollIntoView({ block: 'center', behavior: 'smooth' });
-  if (f && f.focus) setTimeout(() => f.focus({ preventScroll: true }), 350);
-}
-/* A save that never answers (weak or blocked connection) must not leave the button stuck on «جارٍ الحفظ…». */
-const timed = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(Object.assign(new Error('timeout'), { code: 'timeout' })), ms))]);
-
-/* Quick entry (3 Dec 2026, Ahmed: «بلا مدرسة ولا اسم ثلاثي… فقط الاسم المستعار»): a composed nickname
-   (first word + second word + ordinal; separate lists for girls), shown big with a 🎲 button; the student may write his own instead. */
-const nkey = s => H.cleanNick(s).toLowerCase().replace(/\s+/g, '');
-// Used nicknames = every approved player (ALL), not only this season's board rows: a student who has not played since Tuesday still owns their name.
-const isTaken = n => ALL.concat(ROWS).some(r => r.id !== (ME && ME.id) && nkey(r.nick) === nkey(n));
-let GEN = '', FEM = (() => { try { return localStorage.getItem('club-g') === 'f'; } catch (e) { return false; } })();
-function rollNick() {
-  let n = '';
-  for (let i = 0; i < 30; i++) { n = H.composeNick(FEM); if (!isTaken(n)) break; }
-  GEN = n;
-  const c = $('nkCard'); if (!c) return;
-  $('nkShow').textContent = n; c.classList.remove('spin'); void c.offsetWidth; c.classList.add('spin');
-}
-
-const restoreBox = (open) => `<div class="restore" id="rsBox">
-      <b>📱 سجّلت من قبل في جهاز أو متصفح آخر؟</b>
-      <p class="note" style="margin:0 0 10px">اكتب رمز حسابك لتعود إليك نقاطك كاملة${ME ? '، ويُضمّ إليها ما جمعته على هذا الجهاز' : ''}.</p>
-      ${open ? '' : '<button class="btn soft" type="button" id="rsOpen">🔑 لدي رمز حساب</button>'}
-      <form id="rsF" ${open ? '' : 'hidden'}><div class="row"><input id="rsC" type="text" dir="ltr" maxlength="9" placeholder="ABCD-2345" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
-      <button class="btn" id="rsB">استرجع حسابي</button></div>
-      <p class="note" style="margin-top:6px;font-size:.95rem">نسيت الرمز؟ اطلبه من مشرف النادي، فعنده نسخة منه.</p><div class="msg" id="rsM"></div></form></div>`;
-function wireRestore() {
-  if (!$('rsF')) return;
-  if ($('rsOpen')) $('rsOpen').onclick = () => { $('rsOpen').hidden = true; $('rsF').hidden = false; $('rsC').focus(); };
-  $('rsF').onsubmit = async e => {
-    e.preventDefault();
-    const m = $('rsM'), b = $('rsB'), code = H.cleanCode($('rsC').value);
-    if (!code) { m.className = 'msg err'; m.textContent = 'الرمز 8 خانات (حروف وأرقام)، مثل ABCD-2345.'; return; }
-    if (ME && !confirm('سيُفتح حسابك الأصلي على هذا الجهاز، وتُضمّ إليه نقاط هذا الجهاز، ويُحذف حساب «' + ME.nick + '» المؤقت. هل تتابع؟')) return;
-    b.disabled = true; b.textContent = '⏳ جارٍ الاسترجاع…'; m.textContent = '';
-    try {
-      ME = await H.restore(code); markReg(); gateHeader();
-      PRIV = await H.myPrivate().catch(() => null); ROWS = await H.board();
-      renderBoard();
-      renderMe({ t: ME ? 'أهلاً بعودتك يا «' + ME.nick + '»! عادت إليك نقاطك كاملة 🎉' + (NEXT ? ' جارٍ فتح الصفحة التي طلبتها…' : '') : 'تم فتح حسابك.' });
-      if (NEXT) setTimeout(() => location.replace(NEXT), 1800);
-    } catch (err) {
-      console.error(err);
-      const c = (err && err.code) || '';
-      m.className = 'msg err';
-      m.textContent = c === 'bad-code' ? 'هذا الرمز غير صحيح. تأكد منه واكتبه كما هو، أو اطلبه من مشرف النادي.'
-                    : c === 'network' ? 'تأكد من اتصالك بالإنترنت ثم حاول مرة أخرى.'
-                    : 'تعذّر الاسترجاع، حاول مرة أخرى. (' + (err.code || err.message) + ')';
-      b.disabled = false; b.textContent = 'استرجع حسابي';
-    }
-  };
-}
-function codeCard() {
-  const c = H.myCode && H.myCode();
-  if (!c) return '';
-  try { localStorage.setItem('club-code-seen', '1'); } catch (e) {}
-  return `<div class="codebox"><b>🔑 رمز حسابك</b><div class="cd" dir="ltr">${esc(c)}</div>
-    <p>به تفتح حسابك ونقاطك من أي جهاز أو متصفح. صوّره أو اكتبه في دفترك، ولا تعطه لأحد.</p>
-    <button class="btn soft" type="button" id="cpC">📋 انسخ الرمز</button></div>`;
-}
-
-function renderMe(msg) {
-  const P = $('mePanel');
-  const local = H.computeScore();
-  if (!ME) {
-    const first = !isReg();
-    P.innerHTML = `${demo ? '' : restoreBox(false)}<h2>${first ? '📝 ادخل النادي (أول مرة)' : 'انضم إلى لوحة الشرف'}</h2>
-      ${first ? `<p class="pk-h">١ · اختر ناديك</p>
-      <div class="cp2"><button type="button" class="cp on" id="cpEn"><span class="i">🎓</span><b>نادي اللغة الإنجليزية</b><small>للشباب والفتيات والكبار</small></button>
-      <a class="cp" href="kids/"><span class="i">🦁</span><b>نادي البراعم</b><small>للأطفال حتى الصف الرابع · بلا تسجيل</small></a></div>` : `<p class="note">نقاطك الآن على هذا الجهاز: <b style="color:var(--gold)">${fmt(local.score)}</b> نقطة.</p>`}
-      <form id="jf"><p class="pk-h">${first ? '٢ · ' : ''}اسمك المستعار (يظهر للجميع في لوحة الشرف)</p>
-      <div class="gnd" role="group" aria-label="شاب أم فتاة"><button type="button" data-g="m" class="${FEM ? '' : 'on'}">👦 شاب</button><button type="button" data-g="f" class="${FEM ? 'on' : ''}">👧 فتاة</button></div>
-      <div class="nkCard" id="nkCard"><span class="nm" id="nkShow"></span><button type="button" class="roll" id="nkRoll">🎲 غيّر</button></div>
-      <button class="btn goBtn" id="jb">ادخل بهذا الاسم ⚡</button>
-      <div class="msg ${msg&&msg.err?'err big':'ok'}" role="alert" aria-live="assertive">${msg?esc(msg.t):''}</div>
-      <details class="own" id="own"><summary>✏️ أفضّل أن أكتب اسمي المستعار بنفسي</summary>
-        <input id="nk" type="text" maxlength="30" minlength="2" placeholder="اسم مستعار لا يدل عليك" autocomplete="off">
-        <p class="tip">لا تكتب اسمك الحقيقي. الاسم الذي تكتبه بنفسك يظهر في اللوحة بعد مراجعة المشرف، والاسم الجاهز يظهر فوراً.</p></details></form>`;
-    wireRestore(); rollNick();
-    $('nkRoll').onclick = rollNick;
-    P.querySelectorAll('.gnd button').forEach(b => b.onclick = () => {
-      FEM = b.dataset.g === 'f'; try { localStorage.setItem('club-g', FEM ? 'f' : 'm'); } catch (e) {}
-      P.querySelectorAll('.gnd button').forEach(x => x.classList.toggle('on', x === b)); rollNick();
-    });
-    $('nk').addEventListener('input', () => { $('jb').textContent = H.cleanNick($('nk').value).length >= 2 ? 'ادخل باسمي ⚡' : 'ادخل بهذا الاسم ⚡'; });
-    const reset = () => { $('jb').disabled = false; $('jb').textContent = H.cleanNick($('nk').value).length >= 2 ? 'ادخل باسمي ⚡' : 'ادخل بهذا الاسم ⚡'; };
-    $('jf').onsubmit = async e => {
-      e.preventDefault();
-      const own = H.cleanNick($('nk').value), mine = own.length >= 2;
-      if ($('nk').value.trim() && !mine) { showMsg('اكتب اسماً مستعاراً من حرفين على الأقل، أو امسحه وادخل بالاسم الجاهز.', false, 'nk'); return; }
-      $('jb').disabled = true; $('jb').textContent = '⏳ لحظة…'; showMsg('⏳ جارٍ دخولك، انتظر قليلاً…', true);
-      if (H.boardAll) { try { ALL = await timed(H.boardAll(), 8000); } catch (e) {} }
-      if (mine && isTaken(own)) { showMsg('هذا الاسم المستعار يستخدمه غيرك، اختر اسماً آخر.', false, 'nk'); reset(); return; }
-      if (!mine && isTaken(GEN)) rollNick();
-      try {
-        let n = mine ? own : GEN;
-        for (let t = 0; ; t++) {
-          try { ME = await timed(H.join(n), 25000); break; }
-          catch (err) { if (mine || t >= 2 || !/nick-taken/.test((err && (err.code || err.message)) || '')) throw err; rollNick(); n = GEN; }
-        }
-        markReg(); gateHeader();
-        await timed(H.ensureAccount(), 15000).catch(() => {});
-        renderMe({t: first ? 'أهلاً يا «' + ME.nick + '»! ننتقل إلى التعريف بالنادي…' : NEXT ? 'تم! جارٍ فتح الصفحة التي طلبتها…' : (ME.approved ? 'تم! اسمك ظاهر الآن في لوحة الشرف 🎉' : 'تم! سيظهر اسمك في اللوحة بعد مراجعة المشرف.')});
-        if (first) setTimeout(() => location.replace('welcome.html' + (NEXT ? '?next=' + encodeURIComponent(NEXT) : '')), 900);
-        else if (NEXT) setTimeout(() => location.replace(NEXT), H.myCode() ? 6000 : 1400);
-        else { const a = document.createElement('a'); a.href = 'index.html'; a.className = 'btn'; a.style.cssText = 'display:inline-block;margin-top:12px;text-decoration:none'; a.textContent = 'ابدأ الآن ← الصفحة الرئيسية'; $('mePanel').appendChild(a); }
-      } catch (err) {
-        console.error(err);
-        const code = (err && (err.code || err.message) || '').toString();
-        if (/nick-taken/.test(code)) { showMsg('هذا الاسم المستعار يستخدمه غيرك، اختر اسماً آخر.', false, mine ? 'nk' : null); if (!mine) rollNick(); reset(); return; }
-        showMsg('تعذّر الدخول. ' + whyFail(err) + ' (' + code + ')'); reset();
-      }
-    };
-    return;
-  }
-  const rk = rankOf(ME.id, ME.score);
-  const p = local.parts;
-  P.innerHTML = `<div class="me"><span class="av" aria-hidden="true">${window.Brand ? window.Brand.chip("medal", 56) : "🏅"}</span>
-      <div class="who"><b>${esc(ME.nick)}</b>
-        <span class="status ${ME.approved?'ok':'wait'}">${ME.approved?'✓ ظاهر في اللوحة · المركز '+rk:'⏳ بانتظار مراجعة المشرف'}</span></div>
-      <div class="pts"><b>${fmt(local.score)}</b><span>نقطة هذا الأسبوع</span></div></div>
-    ${(() => { const c = H.stars && ALL.length ? (H.stars(ALL).count[ME.id] || 0) : 0; return c ? `<p class="lock" style="margin-top:12px">🌟 كنت من نجوم الأسبوع <b>${c === 1 ? 'مرة واحدة' : c === 2 ? 'مرتين' : c + ' مرات'}</b>. واصل لتكون من الأكثر نجوميةً!</p>` : ''; })()}
-    ${p.dl ? `<p class="lock" style="margin-top:12px">${p.dl.t >= p.dl.cap ? '✅ أكملت حدّ اليوم من نقاط التمارين (' + fmt(p.dl.cap) + '). واصل التدريب لتتعلّم، ونقاط جديدة تنتظرك بعد السادسة صباحاً 🌅' : '⏳ نقاط التمارين اليوم: <b>' + fmt(p.dl.t) + '</b> من ' + fmt(p.dl.cap)}</p>` : ''}
-    ${secsHTML(p)}
-    ${ME.region ? `<p class="lock" style="margin-top:12px">📍 منطقتك في اللوحة: <b>${esc(ME.region)}</b></p>` : ''}
-    ${codeCard()}
-    <div class="actions"><button class="btn soft" id="ub">🔄 حدّث نقاطي</button><button class="btn link" id="cn">تغيير الاسم المستعار</button>${demo || H.myCode() ? '' : '<button class="btn link" id="rsL">🔑 لدي حساب آخر برمز</button>'}</div>
-    <div id="rsSlot"></div>
-    <div class="msg ${msg&&msg.err?'err':'ok'}">${msg?esc(msg.t):''}</div>`;
-  if ($('cpC')) $('cpC').onclick = () => { const c = H.myCode(); (navigator.clipboard ? navigator.clipboard.writeText(c) : Promise.reject()).then(() => { $('cpC').textContent = '✓ نُسخ الرمز'; }).catch(() => prompt('انسخ رمزك:', c)); };
-  if ($('rsL')) $('rsL').onclick = () => { $('rsL').hidden = true; $('rsSlot').innerHTML = restoreBox(true); wireRestore(); $('rsC').focus(); };
-  renderRace(local.score);
-  $('ub').onclick = async () => {
-    $('ub').disabled = true;
-    try { await H.sync(true); ME = await H.myEntry(); ROWS = await H.board(); renderBoard(); renderMe({t:'تم تحديث نقاطك.'}); }
-    catch (err) { console.error(err); renderMe({err:1,t:'تعذّر التحديث، حاول لاحقاً.'}); }
-  };
-  $('cn').onclick = () => {
-    let sug = ''; for (let i = 0; i < 30; i++) { sug = H.composeNick(FEM); if (!isTaken(sug)) break; }
-    const n = prompt('اسم جاهز جديد لك (يظهر فوراً)، أو امسحه واكتب اسمك (يظهر بعد مراجعة المشرف):', sug);
-    if (n == null) return;
-    const c = H.cleanNick(n); if (c.length < 2 || c === ME.nick) return;
-    H.join(c).then(async r => { ME = await H.myEntry() || r; ROWS = await H.board(); renderBoard(); renderMe({t: ME.approved ? 'تم تغيير الاسم، وهو ظاهر الآن في اللوحة.' : 'تم تغيير الاسم، وهو بانتظار مراجعة المشرف.'}); })
-      .catch(err => renderMe({err:1,t: err && err.code === 'nick-taken' ? 'هذا الاسم المستعار يستخدمه غيرك، اختر اسماً غيره.' : 'تعذّر الحفظ.'}));
-  };
-}
-
-$('rb').onclick = async () => {
-  const b = $('rb'), n = $('rbNote');
-  if (!H.ready) return;
-  b.disabled = true; b.textContent = '⏳ جارٍ التحديث…'; n.textContent = '';
-  try {
-    if (ME) { await H.sync(true).catch(() => {}); ME = await H.myEntry() || ME; }
-    ROWS = await H.board(); renderBoard();
-    if (ME) renderRace(H.computeScore().score);
-    n.textContent = '✓ تم التحديث الساعة ' + new Date().toLocaleTimeString('ar-SA-u-nu-latn', { hour: 'numeric', minute: '2-digit' });
-  } catch (err) { console.error(err); n.textContent = 'تعذّر التحديث، تأكد من الاتصال بالإنترنت.'; }
-  b.disabled = false; b.textContent = 'حدّث الترتيب';
+const name = () => { try { return localStorage.getItem('club-name') || localStorage.getItem('club-nick-c') || ''; } catch (e) { return ''; } };
+function hello() { const n = name(); $('hi').textContent = n ? (/^ال/.test(n) ? 'نقاطك أيها ' : 'نقاطك يا ') + n : 'نقاطي'; }
+$('nmB').onclick = () => {
+  const v = prompt('بماذا نناديك؟', name()); if (v == null) return;
+  const c = v.replace(/\s+/g, ' ').trim().slice(0, 20); if (c.length < 2) return;
+  try { localStorage.setItem('club-name', c); } catch (e) {} hello();
 };
-
-if (!H.ready) {
-  $('mePanel').innerHTML = `<h2>لوحة الشرف قيد الإعداد ⏳</h2><p class="note">ستفتح اللوحة قريباً. واصل جمع النقاط الآن، فكل ما تجمعه محفوظ وسيُحسب لك. نقاطك الحالية: <b style="color:var(--gold)">${fmt(H.computeScore().score)}</b></p>`;
-  renderBoard();
-} else {
-  try {
-    await H.sync(false).catch(() => {});
-    [ME, ROWS] = await Promise.all([H.myEntry(), H.board()]);
-    if (H.boardAll) ALL = await H.boardAll().catch(() => []);
-    if (ME) { await H.ensureAccount().catch(() => {}); PRIV = await H.myPrivate().catch(() => null); if (!isReg()) { markReg(); gateHeader(); if (NEXT) { location.replace(NEXT); } } }
-    renderMe(); renderBoard(); seasonNote();
-    // Keep the ranking live: any student's new points appear without reloading the page.
-    H.watchBoard((rows, all) => {
-      ROWS = rows; if (all) { ALL = all; renderStars(); renderPlus(); } renderBoard();
-      if (ME) { const mine = rows.find(r => r.id === ME.id); if (mine) ME.score = mine.score; renderRace(H.computeScore().score); }
-    }).catch(err => console.warn(err));
-    // And send my own new points every 30 seconds while this page is open.
-    setInterval(() => { if (document.visibilityState === 'visible' && ME) H.sync(false).catch(() => {}); }, 30000);
-  } catch (err) {
-    console.error(err);
-    $('mePanel').innerHTML = `<h2>تعذّر الاتصال</h2><p class="note">${esc(whyFail(err))}</p><p class="note" style="margin-top:8px;font-size:.95rem" dir="ltr">(${esc((err && (err.code || err.message)) || 'unknown')})</p><p style="margin-top:12px"><button class="btn" type="button" onclick="location.reload()">🔄 حاول مرة أخرى</button></p>`;
-    renderBoard();
-  }
+function render() {
+  const L = H.computeScore(), p = L.parts;
+  $('sT').textContent = fmt(L.total); $('sW').textContent = fmt(L.score);
+  try { $('sF').textContent = H.fireState().cur; } catch (e) {}
+  $('dayC').innerHTML = '<h2>📅 اليوم</h2>' + (p.dl ? `<p class="lock">${p.dl.t >= p.dl.cap ? '✅ أكملت حدّ اليوم من نقاط التمارين (' + fmt(p.dl.cap) + '). واصل التدريب لتتعلّم، ونقاط جديدة تنتظرك بعد السادسة صباحاً 🌅' : '⏳ نقاط التمارين اليوم: <b>' + fmt(p.dl.t) + '</b> من ' + fmt(p.dl.cap) + '. وصندوق المفاجآت خارج هذا الحد.'}</p>` : '<p class="lock">ابدأ أي تمرين لتجمع نقاط اليوم.</p>');
+  $('secsC').innerHTML = secsHTML(p);
+  $('rules').innerHTML = H.RULES.filter(r => !r.hide && !/لوحة النخبة\+/.test(r.label)).map(r => `<tr><td>${r.icon} ${r.label}</td><td>${r.note || (r.per + ' نقاط')}</td></tr>`).join('')
+    + `<tr><td>⏳ حدّ يومي لنقاط التمارين، يبدأ اليوم في السادسة صباحاً (صندوق المفاجآت ونقاط التحسّن خارج الحد)</td><td>${fmt(H.DAILY_CAP)} نقطة</td></tr>`
+    + `<tr><td>🗓️ «هذا الأسبوع» يبدأ كل ثلاثاء في السادسة صباحاً</td><td>أسبوعياً</td></tr>`;
 }
+hello(); render();
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') render(); });
 </script>
 </body>
 </html>

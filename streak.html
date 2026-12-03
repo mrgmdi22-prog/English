@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/icons/apple-180.png?v=5"><link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png?v=5"><meta name="apple-mobile-web-app-title" content="English Club"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<script src="assets/gate.js?v=12"></script>
+<script src="assets/gate.js?v=13"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>سلسلة الحماس · نادي اللغة الإنجليزية</title>
 <meta name="theme-color" content="#f8fbff">
@@ -119,7 +119,7 @@ footer{text-align:center;color:var(--muted);margin-top:30px;font-size:1rem}
   <footer>إعداد: <b>أ. أحمد بن سالم</b> — معلم اللغة الإنجليزية</footer>
 </main>
 <script type="module">
-const H = await import('./assets/honor.js?v=20261203a');
+const H = await import('./assets/honor.js?v=20261203b');
 H.computeScore();                       // records today's points in the dated log
 const F = H.fireState(), $ = id => document.getElementById(id), D = F.d, today = F.day;
 const unit = n => n >= 3 && n <= 10 ? 'أيام' : n > 10 ? 'يوماً' : 'يوم';
@@ -161,6 +161,6 @@ function draw() {
 $('prev').onclick = () => { off++; draw(); }; $('nxt').onclick = () => { if (off) { off--; draw(); } };
 draw();
 </script>
-<script src="assets/club.js?v=35"></script>
+<script src="assets/club.js?v=36"></script>
 </body>
 </html>

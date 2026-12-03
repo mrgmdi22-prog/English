@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
-<script src="../assets/gate.js?v=12"></script>
+<script src="../assets/gate.js?v=13"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>هندسة مساري · نادي اللغة الإنجليزية</title>
 <meta name="theme-color" content="#f5f8ff">
@@ -590,7 +590,7 @@ function fireworks(){
 
 /* ================= start ================= */
 function load(){
-  return import('../assets/honor.js?v=20261203a').then(function(H){
+  return import('../assets/honor.js?v=20261203b').then(function(H){
     PC.setParts(H.computeScore().parts || {});
     var p = J('my-path', null);
     if (p && (!p.base || !Object.keys(p.base).length)) { p.base = snap(); S('my-path', p); }   // map drawn before the points loaded
@@ -600,6 +600,6 @@ vRoute();
 load().then(function(){ if (location.hash !== '#q') vRoute(); });
 })();
 </script>
-<script src="../assets/club.js?v=35"></script>
+<script src="../assets/club.js?v=36"></script>
 </body>
 </html>
