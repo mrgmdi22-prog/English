@@ -395,7 +395,7 @@ function secsHTML(p) {
     ${extra.length ? `<div class="chips">${extra.join('')}</div>` : ''}</div>`;
 }
 
-$('rules').innerHTML = H.RULES.filter(r => !r.hide).map(r => `<tr><td>${r.icon} ${r.label}</td><td>${r.note || (r.per + ' نقاط')}</td></tr>`).join('') + `<tr><td>⏳ حدّ يومي لنقاط التمارين: بعده تواصل التدريب للتعلّم، ولا تُحسب النقاط حتى الغد (يبدأ اليوم في السادسة صباحاً، وSurprise Me ونقاط التحسّن خارج الحد)</td><td>${H.DAILY_CAP || 750} نقطة</td></tr>` + `<tr><td>🗓️ موسم جديد كل ثلاثاء في السادسة صباحاً: يبدأ الجميع من الصفر، وأفضل ${H.STARS_N || 10} في كل أسبوع يدخلون سجل النجوم، ويُكرَّم في نهاية العام من تكررت نجوميته</td><td>أسبوعياً</td></tr>` + `<tr><td>🚀 النخبة+ لها تقييم مستقل: نقاطها في لوحتها الخاصة ونجومها الأسبوعية، ولا تُضاف إلى هذه اللوحة</td><td>لوحة مستقلة</td></tr>`;
+$('rules').innerHTML = H.RULES.filter(r => !r.hide).map(r => `<tr><td>${r.icon} ${r.label}</td><td>${r.note || (r.per + ' نقاط')}</td></tr>`).join('') + `<tr><td>⏳ حدّ يومي لنقاط التمارين: بعده تواصل التدريب للتعلّم، ولا تُحسب النقاط حتى الغد (يبدأ اليوم في السادسة صباحاً، وSurprise Me ونقاط التحسّن خارج الحد)</td><td>${H.DAILY_CAP || 750} نقطة</td></tr>` + `<tr><td>🗓️ موسم جديد كل ثلاثاء في السادسة صباحاً: يبدأ الجميع من الصفر، وأفضل ${H.STARS_N || 10} في كل أسبوع يدخلون سجل النجوم، ويبقى في السجل من تكررت نجوميته</td><td>أسبوعياً</td></tr>` + `<tr><td>🚀 النخبة+ لها تقييم مستقل: نقاطها في لوحتها الخاصة ونجومها الأسبوعية، ولا تُضاف إلى هذه اللوحة</td><td>لوحة مستقلة</td></tr>`;
 
 let ME = null, ROWS = [], ALL = [], PRIV = null;
 function seasonNote() {
@@ -546,7 +546,7 @@ function renderRace(myScore) {
   else if (rank > 1) goal = `🥇 تحتاج <b>${fmt(at(1))}</b> نقطة لتصبح <b>الأول</b>.`;
   const dots = all.filter(x => !x.me).map(x => `<span class="dot" style="left:${pos(x.score)}" title="${esc(x.nick)}"></span>`).join('');
   R.innerHTML = `<h2>🔥 سباقك</h2>
-    <p class="big">أنت في المركز <b>${rank}</b> من <b>${n}</b>${n > 2 ? ` · أفضل من <b>${pct}%</b> من زملائك` : ''}${ME.approved ? '' : ' <span class="status wait" style="font-size:.85rem">ترتيب تقديري حتى يوافق المعلم</span>'}</p>
+    <p class="big">أنت في المركز <b>${rank}</b> من <b>${n}</b>${n > 2 ? ` · أفضل من <b>${pct}%</b> من المشاركين` : ''}${ME.approved ? '' : ' <span class="status wait" style="font-size:.85rem">ترتيب تقديري حتى يراجع المشرف اسمك</span>'}</p>
     <div class="track" dir="ltr" aria-hidden="true"><div class="rail"></div>${dots}
       <div class="you" style="left:${pos(myScore)}"><span>أنت</span><i></i></div>
       <div class="ends"><span>البداية</span><span>👑 ${fmt(all[0].score)}</span></div></div>
@@ -570,12 +570,12 @@ function renderPlus() {
 /* A clear reason for a Firebase failure (the code stays visible so the teacher can tell what happened). */
 function whyFail(err) {
   const c = String((err && (err.code || err.message)) || '');
-  if (/too-many-requests|quota|resource-exhausted/i.test(c)) return 'سجّل طلاب كثيرون من الشبكة نفسها في وقت قصير، فأوقف الخادم التسجيل الجديد مؤقتاً. جرّب بعد ساعة، أو سجّل من بيانات الجوال بدل شبكة المدرسة.';
-  if (/operation-not-allowed|admin-restricted/i.test(c)) return 'التسجيل مغلق في إعدادات الموقع الآن. أخبر معلمك.';
-  if (/timeout|deadline/i.test(c)) return 'الاتصال بطيء أو متقطع فلم يكتمل الحفظ. جرّب شبكة أخرى (بيانات الجوال مثلاً) ثم اضغط «انضم» مرة أخرى.';
+  if (/too-many-requests|quota|resource-exhausted/i.test(c)) return 'سجّل مشاركون كثيرون من الشبكة نفسها في وقت قصير، فأوقف الخادم التسجيل الجديد مؤقتاً. جرّب بعد ساعة، أو سجّل من بيانات الجوال بدل الشبكة الحالية.';
+  if (/operation-not-allowed|admin-restricted/i.test(c)) return 'التسجيل مغلق مؤقتاً، جرّب لاحقاً.';
+  if (/timeout|deadline/i.test(c)) return 'الاتصال بطيء أو متقطع فلم يكتمل الحفظ. جرّب شبكة أخرى (بيانات الجوال مثلاً) ثم اضغط «ادخل» مرة أخرى.';
   if (/network|unavailable|offline|failed to fetch/i.test(c)) return 'تأكد من اتصالك بالإنترنت ثم حاول مرة أخرى.';
-  if (/permission/i.test(c)) return 'قواعد اللوحة رفضت الحفظ. أخبر معلمك.';
-  return 'حدث خطأ غير متوقع. حاول مرة أخرى، وإن تكرر فصوّر هذه الرسالة لمعلمك.';
+  if (/permission/i.test(c)) return 'قواعد اللوحة رفضت الحفظ، جرّب لاحقاً.';
+  return 'حدث خطأ غير متوقع. حاول مرة أخرى، وإن تكرر فجرّب لاحقاً.';
 }
 function showMsg(t, ok, field) {
   const m = document.querySelector('#mePanel .msg'); if (!m) return;
@@ -615,7 +615,7 @@ const restoreBox = (open) => `<div class="restore" id="rsBox">
       ${open ? '' : '<button class="btn soft" type="button" id="rsOpen">🔑 لدي رمز حساب</button>'}
       <form id="rsF" ${open ? '' : 'hidden'}><div class="row"><input id="rsC" type="text" dir="ltr" maxlength="9" placeholder="ABCD-2345" autocomplete="off" autocapitalize="characters" spellcheck="false" required>
       <button class="btn" id="rsB">استرجع حسابي</button></div>
-      <p class="note" style="margin-top:6px;font-size:.95rem">نسيت الرمز؟ اطلبه من معلمك، فعنده نسخة منه.</p><div class="msg" id="rsM"></div></form></div>`;
+      <p class="note" style="margin-top:6px;font-size:.95rem">نسيت الرمز؟ اطلبه من مشرف النادي، فعنده نسخة منه.</p><div class="msg" id="rsM"></div></form></div>`;
 function wireRestore() {
   if (!$('rsF')) return;
   if ($('rsOpen')) $('rsOpen').onclick = () => { $('rsOpen').hidden = true; $('rsF').hidden = false; $('rsC').focus(); };
@@ -635,7 +635,7 @@ function wireRestore() {
       console.error(err);
       const c = (err && err.code) || '';
       m.className = 'msg err';
-      m.textContent = c === 'bad-code' ? 'هذا الرمز غير صحيح. تأكد منه واكتبه كما هو، أو اطلبه من معلمك.'
+      m.textContent = c === 'bad-code' ? 'هذا الرمز غير صحيح. تأكد منه واكتبه كما هو، أو اطلبه من مشرف النادي.'
                     : c === 'network' ? 'تأكد من اتصالك بالإنترنت ثم حاول مرة أخرى.'
                     : 'تعذّر الاسترجاع، حاول مرة أخرى. (' + (err.code || err.message) + ')';
       b.disabled = false; b.textContent = 'استرجع حسابي';
@@ -667,7 +667,7 @@ function renderMe(msg) {
       <div class="msg ${msg&&msg.err?'err big':'ok'}" role="alert" aria-live="assertive">${msg?esc(msg.t):''}</div>
       <details class="own" id="own"><summary>✏️ أفضّل أن أكتب اسمي المستعار بنفسي</summary>
         <input id="nk" type="text" maxlength="30" minlength="2" placeholder="اسم مستعار لا يدل عليك" autocomplete="off">
-        <p class="tip">لا تكتب اسمك الحقيقي. الاسم الذي تكتبه بنفسك يظهر في اللوحة بعد موافقة المعلم، والاسم الجاهز يظهر فوراً.</p></details></form>`;
+        <p class="tip">لا تكتب اسمك الحقيقي. الاسم الذي تكتبه بنفسك يظهر في اللوحة بعد مراجعة المشرف، والاسم الجاهز يظهر فوراً.</p></details></form>`;
     wireRestore(); rollNick();
     $('nkRoll').onclick = rollNick;
     P.querySelectorAll('.gnd button').forEach(b => b.onclick = () => {
@@ -692,7 +692,7 @@ function renderMe(msg) {
         }
         markReg(); gateHeader();
         await timed(H.ensureAccount(), 15000).catch(() => {});
-        renderMe({t: first ? 'أهلاً يا «' + ME.nick + '»! ننتقل إلى التعريف بالنادي…' : NEXT ? 'تم! جارٍ فتح الصفحة التي طلبتها…' : (ME.approved ? 'تم! اسمك ظاهر الآن في لوحة الشرف 🎉' : 'تم! سيظهر اسمك في اللوحة بعد موافقة المعلم.')});
+        renderMe({t: first ? 'أهلاً يا «' + ME.nick + '»! ننتقل إلى التعريف بالنادي…' : NEXT ? 'تم! جارٍ فتح الصفحة التي طلبتها…' : (ME.approved ? 'تم! اسمك ظاهر الآن في لوحة الشرف 🎉' : 'تم! سيظهر اسمك في اللوحة بعد مراجعة المشرف.')});
         if (first) setTimeout(() => location.replace('welcome.html' + (NEXT ? '?next=' + encodeURIComponent(NEXT) : '')), 900);
         else if (NEXT) setTimeout(() => location.replace(NEXT), H.myCode() ? 6000 : 1400);
         else { const a = document.createElement('a'); a.href = 'index.html'; a.className = 'btn'; a.style.cssText = 'display:inline-block;margin-top:12px;text-decoration:none'; a.textContent = 'ابدأ الآن ← الصفحة الرئيسية'; $('mePanel').appendChild(a); }
@@ -709,9 +709,9 @@ function renderMe(msg) {
   const p = local.parts;
   P.innerHTML = `<div class="me"><span class="av" aria-hidden="true">${window.Brand ? window.Brand.chip("medal", 56) : "🏅"}</span>
       <div class="who"><b>${esc(ME.nick)}</b>
-        <span class="status ${ME.approved?'ok':'wait'}">${ME.approved?'✓ ظاهر في اللوحة · المركز '+rk:'⏳ بانتظار موافقة المعلم'}</span></div>
+        <span class="status ${ME.approved?'ok':'wait'}">${ME.approved?'✓ ظاهر في اللوحة · المركز '+rk:'⏳ بانتظار مراجعة المشرف'}</span></div>
       <div class="pts"><b>${fmt(local.score)}</b><span>نقطة هذا الأسبوع</span></div></div>
-    ${(() => { const c = H.stars && ALL.length ? (H.stars(ALL).count[ME.id] || 0) : 0; return c ? `<p class="lock" style="margin-top:12px">🌟 كنت من نجوم الأسبوع <b>${c === 1 ? 'مرة واحدة' : c === 2 ? 'مرتين' : c + ' مرات'}</b>. واصل، فالتكريم في نهاية العام لمن تكررت نجوميته!</p>` : ''; })()}
+    ${(() => { const c = H.stars && ALL.length ? (H.stars(ALL).count[ME.id] || 0) : 0; return c ? `<p class="lock" style="margin-top:12px">🌟 كنت من نجوم الأسبوع <b>${c === 1 ? 'مرة واحدة' : c === 2 ? 'مرتين' : c + ' مرات'}</b>. واصل لتكون من الأكثر نجوميةً!</p>` : ''; })()}
     ${p.dl ? `<p class="lock" style="margin-top:12px">${p.dl.t >= p.dl.cap ? '✅ أكملت حدّ اليوم من نقاط التمارين (' + fmt(p.dl.cap) + '). واصل التدريب لتتعلّم، ونقاط جديدة تنتظرك بعد السادسة صباحاً 🌅' : '⏳ نقاط التمارين اليوم: <b>' + fmt(p.dl.t) + '</b> من ' + fmt(p.dl.cap)}</p>` : ''}
     ${secsHTML(p)}
     ${ME.region ? `<p class="lock" style="margin-top:12px">📍 منطقتك في اللوحة: <b>${esc(ME.region)}</b></p>` : ''}
@@ -729,11 +729,11 @@ function renderMe(msg) {
   };
   $('cn').onclick = () => {
     let sug = ''; for (let i = 0; i < 30; i++) { sug = H.composeNick(FEM); if (!isTaken(sug)) break; }
-    const n = prompt('اسم جاهز جديد لك (يظهر فوراً)، أو امسحه واكتب اسمك (يظهر بعد موافقة المعلم):', sug);
+    const n = prompt('اسم جاهز جديد لك (يظهر فوراً)، أو امسحه واكتب اسمك (يظهر بعد مراجعة المشرف):', sug);
     if (n == null) return;
     const c = H.cleanNick(n); if (c.length < 2 || c === ME.nick) return;
-    H.join(c).then(async r => { ME = await H.myEntry() || r; ROWS = await H.board(); renderBoard(); renderMe({t: ME.approved ? 'تم تغيير الاسم، وهو ظاهر الآن في اللوحة.' : 'تم تغيير الاسم، وهو بانتظار موافقة المعلم.'}); })
-      .catch(err => renderMe({err:1,t: err && err.code === 'nick-taken' ? 'هذا الاسم المستعار يستخدمه طالب آخر، اختر اسماً غيره.' : 'تعذّر الحفظ.'}));
+    H.join(c).then(async r => { ME = await H.myEntry() || r; ROWS = await H.board(); renderBoard(); renderMe({t: ME.approved ? 'تم تغيير الاسم، وهو ظاهر الآن في اللوحة.' : 'تم تغيير الاسم، وهو بانتظار مراجعة المشرف.'}); })
+      .catch(err => renderMe({err:1,t: err && err.code === 'nick-taken' ? 'هذا الاسم المستعار يستخدمه غيرك، اختر اسماً غيره.' : 'تعذّر الحفظ.'}));
   };
 }
 
