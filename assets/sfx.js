@@ -8,6 +8,11 @@
     s.textContent = 'html{text-wrap:pretty}h1,h2,h3,h4,h5,figcaption,label,button,small{text-wrap:balance}';
     (document.head || document.documentElement).appendChild(s); } catch (e) {}
 })();
+// Pictures for new emoji that old devices cannot show (assets/emoji.js, 3 Dec 2026).
+(function(){
+  try { var me = document.currentScript && document.currentScript.src;
+    if (me) { var e = document.createElement('script'); e.src = new URL('emoji.js?v=1', me).href; (document.head || document.documentElement).appendChild(e); } } catch (x) {}
+})();
 // Register the app's service worker (assets/../sw.js) so the site can be installed and opened offline.
 (function(){
   try {
