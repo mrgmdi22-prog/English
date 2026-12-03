@@ -5,6 +5,9 @@
   // Load the site-wide sound effects on every page (assets/sfx.js).
   try { var me0 = document.currentScript && document.currentScript.src;
     if (me0) { var sx = document.createElement('script'); sx.src = new URL('sfx.js?v=13', me0).href; document.head.appendChild(sx); } } catch (e) {}
+  // Visitor statistics (assets/stats.js: inactive until the Cloudflare token is set).
+  try { var me00 = document.currentScript && document.currentScript.src;
+    if (me00) { var sy = document.createElement('script'); sy.src = new URL('stats.js?v=1', me00).href; document.head.appendChild(sy); } } catch (e) {}
   // Kids Club way back (3 Dec 2026, Ahmed: «ضع أيقونة شبل صغيرة في موقع الكبار لتساعد الطفل للعودة إلى نادي البراعم»):
   // a round lion-cub icon (the Kids Club app icon) floating on the left edge → kids/.
   // ONLY on the club home page (3 Dec 2026, Ahmed: «فقط في الصفحة الرئيسية… بمجرد ما يدخل الشاب إلى صفحات الكبار تختفي»).
