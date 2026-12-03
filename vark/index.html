@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختبار أسلوب التعلم VARK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ودود، مشجّع، واضح لطالب المرحلة الثانوية
+   IDEA: رحلة قصيرة من بطاقات المواقف تنتهي بـ«بطاقة هوية» المتعلم ودليل عملي
+   PICTURE: أربعة رموز (عين، أذن، كتاب، يد) في البداية، وبطاقة النتيجة الملوّنة في النهاية
+   COLOUR and TYPE: أرضية فاتحة، أزرق هادئ رئيسي، لون لكل أسلوب؛ خط Cairo بأحجام كبيرة
+   LAYOUT: عمود واحد مركزي، سؤال في كل شاشة، تبويبات للنتائج المفصّلة */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f7fc,#111821);--card:light-dark(#fff,#1a2330);--ink:light-dark(#1c2733,#e9eef5);
+--mute:light-dark(#566577,#a7b4c3);--line:light-dark(#d9e3ee,#2b3746);--main:light-dark(#2d6cdf,#82b1ff);
+--soft:light-dark(#e9f1fd,#1f2e45);
+--V:light-dark(#2d6cdf,#82b1ff);--A:light-dark(#0c8c78,#5cd4bf);--R:light-dark(#c0651c,#f2aa6b);--K:light-dark(#7b4cc0,#c6a2f2);
+--Vs:light-dark(#e8f0fd,#1d2c45);--As:light-dark(#e2f6f2,#173430);--Rs:light-dark(#fcefe3,#3a2a1c);--Ks:light-dark(#f1eafb,#2c2340)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.85 Cairo,Tahoma,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:clamp(18px,4vw,44px) max(4vw,12px) 50px}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.35;margin:0 0 4px;font-weight:800;text-wrap:balance}
+.sub{color:var(--mute);margin:0 0 20px;font-size:19px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,38px);box-shadow:0 12px 34px light-dark(#1d3a6612,#0006)}
+svg.ic{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:4px 0 22px}
+.four div{background:var(--s);color:var(--c);border-radius:18px;padding:16px 8px 10px;text-align:center;font-weight:700;font-size:16px;line-height:1.5}
+.four span{display:block;width:54px;height:54px;margin:0 auto 6px}
+.four small{display:block;color:var(--mute);font-weight:600;font-size:14px}
+.intro ul{margin:0 0 18px;padding-inline-start:22px}
+label.nm{display:block;font-weight:700;margin:6px 0}
+input{font:18px Cairo,sans-serif;width:100%;max-width:420px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);min-height:52px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.chip{background:var(--soft);color:var(--main);font-weight:700;font-size:15px;border-radius:99px;padding:3px 14px}
+.cnt{margin-inline-start:auto;color:var(--mute);font-weight:700}
+.dots{display:flex;gap:5px;margin:0 0 20px}
+.dots i{flex:1;height:8px;border-radius:99px;background:var(--line);transition:background .3s}
+.dots i.d{background:var(--main)}.dots i.c{background:light-dark(#9dbcf0,#40618f)}
+.q{font-size:clamp(22px,3.6vw,27px);font-weight:800;line-height:1.6;margin:0 0 4px;text-wrap:balance}
+.hint{color:var(--mute);font-size:16px;margin:0 0 16px}
+.opt{display:flex;gap:14px;align-items:center;width:100%;text-align:start;font:600 18px/1.7 Cairo,sans-serif;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 12px;cursor:pointer;min-height:62px;transition:transform .15s,border-color .15s}
+.opt:hover{border-color:var(--main)}.opt:active{transform:scale(.98)}
+.opt .lt{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--soft);color:var(--main);font-weight:800}
+.opt[aria-pressed=true]{border-color:var(--main);background:var(--soft)}
+.opt[aria-pressed=true] .lt{background:var(--main);color:light-dark(#fff,#0f1722)}
+:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+.cheer{min-height:1.9em;color:var(--A);font-weight:700;text-align:center;margin:4px 0 0}
+.nav{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;margin-top:14px}
+.btn{font:700 18px Cairo,sans-serif;border-radius:14px;padding:10px 28px;min-height:52px;cursor:pointer;border:2px solid var(--main);background:var(--main);color:light-dark(#fff,#0f1722)}
+.btn.ghost{background:transparent;color:var(--main)}
+.hero{background:var(--s);border-radius:20px;padding:clamp(18px,3vw,28px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.hero .big{width:clamp(70px,12vw,104px);height:clamp(70px,12vw,104px);color:var(--c);background:var(--card);border-radius:50%;padding:16px;animation:pop .6s ease-out}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.hero h2{font-size:clamp(24px,4.4vw,34px);line-height:1.4;margin:0;color:var(--c)}
+.hero p{margin:4px 0 0}
+.who{color:var(--mute);font-weight:700;font-size:16px}
+h3.sec{font-size:24px;margin:30px 0 12px}
+.row{display:grid;grid-template-columns:2.2em 9em minmax(0,1fr) 3.4em;gap:10px;align-items:center;margin-bottom:10px;font-weight:700}
+.row .mi{width:32px;height:32px;color:var(--c)}
+.row .t{height:24px;background:var(--soft);border-radius:99px;overflow:hidden}
+.row .t i{display:block;height:100%;border-radius:99px;background:var(--c);transition:width 1s}
+.row .n{text-align:left;font-variant-numeric:tabular-nums}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.pill{font:700 17px Cairo,sans-serif;border-radius:99px;padding:6px 18px;min-height:46px;border:2px solid var(--c);background:transparent;color:var(--c);cursor:pointer}
+.pill[aria-selected=true]{background:var(--c);color:light-dark(#fff,#111821)}
+.box{background:var(--s);border-radius:18px;padding:18px 20px;margin:0 0 14px}
+.box h4{margin:0 0 6px;font-size:20px;color:var(--c)}
+.box p{margin:0}
+.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.sk{background:var(--bg);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:16px;padding:14px 16px}
+.sk h5{margin:0 0 6px;font-size:19px}
+.sk h5 small{color:var(--mute);font-weight:600;font-size:14px}
+.sk ul,.box ul{margin:0;padding-inline-start:20px}
+.sk li,.box li{margin-bottom:6px}
+ol.plan{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+ol.plan li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;align-items:start;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+ol.plan b{color:var(--c);white-space:nowrap}
+ol.steps{margin:0;padding-inline-start:24px}ol.steps li{margin-bottom:8px}
+.note{font-size:16px;color:var(--mute);background:var(--soft);border-radius:14px;padding:14px 18px;margin-top:22px}
+.msg{color:var(--main);font-weight:700;min-height:1.8em;text-align:center}
+.foot{font-size:14px;color:var(--mute);margin-top:20px;text-align:center}
+@media(max-width:600px){body{font-size:17px}.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hero{grid-template-columns:minmax(0,1fr);text-align:center}.hero .big{margin:0 auto}
+.row{grid-template-columns:1.8em 6.6em minmax(0,1fr) 3em;font-size:15px}.btn{flex:1}
+ol.plan li{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<h1>ما أسلوبك في التعلّم؟</h1>
+<p class="sub">اكتشف نمطك، ثم اعرف كيف تستثمره في تعلّم اللغة الإنجليزية</p>
+<div class="card" id="app"></div>
+<p class="foot">أسئلة مؤلفة على نموذج VARK لأساليب التعلم (نيل فلمنغ) · إعداد: أحمد بن سالم</p>
+</main>
+<script>
+{
+const IC={
+V:'<circle cx="12" cy="12" r="3.2"/><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7S2 12 2 12z"/>',
+A:'<path d="M6.5 9a5.5 5.5 0 1 1 11 0c0 3.8-3.6 4.6-3.6 8.4a2.9 2.9 0 0 1-5.8 0"/><path d="M9.3 9a2.7 2.7 0 0 1 5.4 0c0 1.8-1.8 2-1.8 3.8"/>',
+R:'<path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H19v15H5.5A1.5 1.5 0 0 0 4 19.5z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H19v-3"/><path d="M8 7.5h7M8 11h7M8 14.5h4"/>',
+K:'<path d="M8 12.5V5.2a1.4 1.4 0 0 1 2.8 0V11M10.8 10V3.9a1.4 1.4 0 0 1 2.8 0V11M13.6 10.2V5.2a1.4 1.4 0 0 1 2.8 0v7.3c0 4.4-2.7 8.5-6.8 8.5-2.7 0-4.4-1.6-5.4-3.6l-1.9-3.9a1.4 1.4 0 0 1 2.4-1.4L8 14"/>'};
+const svg=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
+const SKN={voc:['المفردات','Vocabulary'],gram:['القواعد','Grammar'],lis:['الاستماع','Listening'],spk:['المحادثة','Speaking'],rd:['القراءة','Reading'],wr:['الكتابة','Writing']};
+const S={
+V:{n:'البصري',e:'Visual',d:'تفهم أفضل حين ترى المعلومة: الصور، والمخططات، والألوان، والخرائط الذهنية، والرسوم التي تكشف العلاقات بين الأفكار.',
+str:'تلتقط الأشكال والأنماط بسرعة، وتتذكر الصور والألوان ومواضع الأشياء في الصفحة، وتحب أن ترى الصورة الكاملة قبل التفاصيل.',
+sk:{voc:['ارسم رمزاً صغيراً أو صورة بجانب كل كلمة جديدة.','صنّف كلماتك في خرائط ذهنية بحسب الموضوع: الطعام، السفر، المدرسة.','علّق في غرفتك بطاقات مصوّرة وغيّرها كل أسبوع.'],
+gram:['حوّل كل زمن إلى خط زمني (Timeline) يوضّح متى وقع الحدث.','لوّن أجزاء الجملة: الفاعل بلون، والفعل بلون، والمفعول به بلون ثالث.','ارسم القاعدة في جدول بأسهم بدلاً من حفظها نصاً.'],
+lis:['انظر إلى صور الموضوع قبل الاستماع، وتوقّع ما ستسمعه.','شاهد مقاطع قصيرة مع ترجمة إنجليزية، ثم أعد المشاهدة دونها.','ارسم ما تسمعه في شكل مخطط سريع.'],
+spk:['صِف صورة بالإنجليزية دقيقة واحدة كل يوم.','جهّز بطاقات صور تذكّرك بأفكارك قبل أي حوار أو عرض.','تخيّل الموقف (المطار، المطعم) كصورة، ثم تحدّث عمّا تراه.'],
+rd:['استعرض العناوين والصور قبل أن تبدأ القراءة.','ظلّل الكلمات الجديدة بلون، والأفكار الرئيسة بلون آخر.','حوّل النص بعد قراءته إلى مخطط أو خريطة.'],
+wr:['خطّط بخريطة ذهنية قبل أن تكتب أي فقرة.','استعمل منظّماً بصرياً للفقرة: جملة افتتاحية، ثم تفاصيل، ثم خاتمة.','لوّن أدوات الربط (and, but, because) لتتأكد من تنوّعها.']},
+plan:['خريطة ذهنية لعشر كلمات من موضوع واحد، مع رمز لكل كلمة.','خط زمني لقاعدة الأسبوع مع خمسة أمثلة ملوّنة.','مقطع قصير بترجمة إنجليزية، ودوّن منه خمس كلمات جديدة.','صِف صورتين بالإنجليزية بصوتك، دقيقة لكل صورة.','راجع خرائطك، ثم اكتب فقرة قصيرة بمنظّم بصري.'],
+tools:['قاموس مصوّر (Visual Dictionary).','تطبيقات البطاقات المصوّرة مثل Quizlet.','أقلام تظليل ودفتر رسم للخرائط الذهنية.','مقاطع تعليمية قصيرة مع ترجمة إنجليزية.'],
+warn:'لا تكتفِ بالمشاهدة؛ انطق الكلمات واستعملها في جمل، حتى لا تبقى صورتها في ذهنك دون أن تقدر على قولها.'},
+A:{n:'السمعي',e:'Aural',d:'تتعلم أفضل حين تسمع وتتحدث: الشرح الشفهي، والنقاش، والقصص، والترديد، والتسجيلات الصوتية.',
+str:'تلتقط النطق والتنغيم بسرعة، وتتذكر ما سمعته أو ناقشته، وتفهم أكثر حين تشرح الفكرة بصوتك.',
+sk:{voc:['انطق كل كلمة جديدة ثلاث مرات، واستمع إلى نطقها في معجم ناطق.','سجّل قائمة كلماتك بصوتك مع معانيها، واستمع إليها في الطريق.','اصنع لكل كلمة جملة طريفة يسهل تذكّر إيقاعها.'],
+gram:['اقرأ أمثلة القاعدة بصوت مسموع حتى تألف إيقاعها.','اشرح القاعدة لزميلك أو لنفسك بصوت مسموع.','احفظ جملة نموذجية لكل زمن وردّدها: I have lived here for two years.'],
+lis:['استمع يومياً عشر دقائق إلى مادة تناسب مستواك.','استمع مرتين: الأولى للفكرة العامة، والثانية للتفاصيل.','لخّص ما سمعته بصوتك بعد الاستماع مباشرة.'],
+spk:['تدرّب بأسلوب الظل (Shadowing): كرّر الجملة خلف المتحدث مباشرة.','ابحث عن شريك محادثة، أو أرسل رسائل صوتية بالإنجليزية لزميل.','سجّل حديثك دقيقتين ثم استمع إليه وصحّح.'],
+rd:['اقرأ النص بصوت مسموع، أو استمع إلى تسجيله وأنت تتابع.','ناقش ما قرأته مع زميل أو أفراد أسرتك.','استمع إلى الكتب المسموعة المبسطة مع النسخة المكتوبة.'],
+wr:['قل الفكرة بصوتك قبل أن تكتبها.','اقرأ ما كتبته بصوت مسموع؛ فالأذن تكشف الجملة الناقصة.','حوّل حديثك المسجّل إلى فقرة مكتوبة.']},
+plan:['استمع إلى كلمات الموضوع وردّدها، ثم سجّلها بصوتك.','اشرح قاعدة الأسبوع بصوتك لزميل أو لنفسك، مع خمسة أمثلة.','مقطع صوتي مدته عشر دقائق، تستمع إليه مرتين.','خمس دقائق من أسلوب الظل، ثم محادثة قصيرة.','اكتب فقرة قصيرة، واقرأها بصوت مسموع وصحّحها.'],
+tools:['معاجم ناطقة مثل Cambridge وOxford.','بودكاست تعليمي موجّه لمتعلمي الإنجليزية.','كتب مسموعة مبسطة متدرجة.','مسجّل الصوت في هاتفك.'],
+warn:'انتبه إلى الإملاء؛ فالأذن وحدها لا تضبط كتابة الكلمة. راجع شكلها المكتوب بعد أن تسمعها.'},
+R:{n:'القرائي الكتابي',e:'Read/Write',d:'تتعلم أفضل من خلال الكلمة المكتوبة: القراءة، وتدوين الملاحظات، والقوائم، والتعريفات، والكتابة.',
+str:'تنظّم المعلومات بالكلمات، وتحب الدقة والتعريفات، وتتذكر ما كتبته بيدك ورتّبته في نقاط.',
+sk:{voc:['خصّص دفتراً للمفردات بأعمدة: الكلمة، النطق، المعنى، جملة.','اكتب كل كلمة جديدة في ثلاث جمل من إنشائك.','راجع قوائمك بانتظام، وأعد كتابة الكلمات التي نسيتها.'],
+gram:['اكتب القاعدة بعبارتك المختصرة، ومعها ثلاثة أمثلة.','اجمع أخطاءك الشائعة في قائمة: «لا تقل… بل قل…».','حلّ تمارين كتابية، وصحّحها من مفتاح الإجابة.'],
+lis:['دوّن الكلمات المفتاحية أثناء الاستماع.','اقرأ النص المكتوب (Transcript) بعد الاستماع الأول، ثم استمع مرة أخرى.','اكتب ملخصاً من ثلاث جمل لما سمعته.'],
+spk:['اكتب العبارات المفيدة قبل أي محادثة وراجعها.','اكتب حواراً قصيراً، ثم أدّه مع زميل.','جهّز بطاقات فيها كلمات مفتاحية، لا جملاً كاملة.'],
+rd:['اقرأ قصصاً مبسطة متدرجة (Graded Readers) بانتظام.','لخّص كل فقرة في سطر واحد.','استعمل معجماً إنجليزياً-إنجليزياً للمتعلمين.'],
+wr:['اكتب يوميات قصيرة بالإنجليزية ولو بخمس جمل.','اكتب، ثم راجع، ثم صحّح بنفسك قبل أن تسلّم.','قلّد فقرات نموذجية في بنائها وأدوات ربطها.']},
+plan:['أضف عشر كلمات إلى دفترك، لكل كلمة جملة.','اكتب قاعدة الأسبوع بعبارتك مع ثلاثة أمثلة.','اقرأ قصة قصيرة ولخّصها في خمسة أسطر.','اكتب حواراً قصيراً، ثم اقرأه بصوت مسموع.','يوميات من خمس جمل، ثم راجعها وصحّحها.'],
+tools:['قصص متدرجة (Graded Readers).','معاجم إنجليزية-إنجليزية للمتعلمين.','دفتر مفردات منظّم.','تطبيقات تدوين الملاحظات.'],
+warn:'لا تكتفِ بالقراءة الصامتة؛ انطق الكلمات واستمع إليها، فاللغة تُسمع وتُقال كما تُقرأ وتُكتب.'},
+K:{n:'الحركي العملي',e:'Kinesthetic',d:'تتعلم أفضل بالتجربة والممارسة: المواقف الحقيقية، ولعب الأدوار، والحركة، والأمثلة الواقعية.',
+str:'تتعلم بالتجربة، وتتذكر ما فعلته بنفسك أكثر مما سمعته أو قرأته، وتفهم الفكرة حين تراها تعمل في الواقع.',
+sk:{voc:['ألصق أسماء الأشياء عليها في بيتك وغرفتك.','اربط كل كلمة بحركة أو إشارة تؤديها وأنت تنطقها.','العب بالبطاقات ألعاب المطابقة والسباق مع زملائك.'],
+gram:['طبّق القاعدة فوراً في جمل عن يومك وتجاربك.','رتّب بطاقات الكلمات بيدك لتكوين جمل صحيحة.','مثّل الزمن بحركة: خطوة إلى الخلف للماضي، وخطوة إلى الأمام للمستقبل.'],
+lis:['نفّذ تعليمات مسموعة: وصفة طبخ، أو تمارين رياضية بالإنجليزية.','امشِ أو تحرّك وأنت تستمع.','رتّب صوراً أو بطاقات بحسب ما تسمعه.'],
+spk:['مثّل مواقف حقيقية: المطار، والمطعم، والمتجر، وإرشاد سائح.','شارك في أنشطة النادي اللغوي والمسابقات.','تحدّث وأنت تؤدي عملاً: صِف ما تفعله خطوة خطوة.'],
+rd:['اقرأ نصوصاً عملية: وصفات، وتعليمات ألعاب، وأدلة استخدام.','نفّذ ما قرأته، فالتنفيذ يثبّت الفهم.','اقرأ في جلسات قصيرة تتخللها استراحات حركة.'],
+wr:['اكتب عن تجارب حقيقية عشتها.','اكتب نصوصاً لها هدف عملي: رسالة، أو دعوة، أو تعليمات.','اكتب على بطاقات ثم رتّبها لتبني الفقرة.']},
+plan:['ألصق عشر بطاقات بأسماء الأشياء من حولك، وانطقها وأنت تلمسها.','رتّب بطاقات لتكوين جمل على قاعدة الأسبوع.','نفّذ تعليمات مسموعة: وصفة أو تمريناً رياضياً.','لعب أدوار في موقف حقيقي، كطلب الطعام في مطعم.','اكتب فقرة عن نشاط قمت به اليوم.'],
+tools:['ألعاب لغوية تفاعلية.','بطاقات ورقية تصنعها بنفسك.','مقاطع طبخ ورياضة وأعمال يدوية بالإنجليزية.','أنشطة النادي اللغوي والرحلات.'],
+warn:'لا تؤجل القواعد بحجة الممارسة؛ حوّلها إلى نشاط عملي. وخذ استراحات حركة قصيرة كل عشرين دقيقة.'}};
+const Q=[
+['الحياة اليومية','ضيف يريد الوصول إلى بيتك ولا يعرف الطريق. كيف تدلّه؟',{V:'أرسل له الموقع على الخريطة أو أرسم له خريطة.',A:'أتصل به وأشرح له الطريق بالكلام.',R:'أكتب له الاتجاهات خطوة خطوة في رسالة.',K:'أنتظره عند مكان معروف وأرافقه بنفسي.'}],
+['التقنية','اشتريت جهازاً جديداً. كيف تتعلّم استخدامه؟',{V:'أتأمل الرسوم التوضيحية والمخططات في الدليل.',A:'أطلب من شخص يعرفه أن يشرحه لي.',R:'أقرأ دليل الاستخدام المكتوب.',K:'أجرّب الأزرار بنفسي حتى أفهمه.'}],
+['المدرسة','تذاكر درساً في الأحياء عن أجهزة الجسم. ماذا تفعل؟',{V:'أتأمل الرسوم والمخططات الملوّنة.',A:'أشرح الدرس لنفسي بصوت مسموع أو أناقشه مع زميل.',R:'ألخّصه في نقاط مكتوبة.',K:'أصنع نموذجاً أو أربطه بما يحدث في جسمي فعلاً.'}],
+['المطبخ','تريد أن تتعلّم إعداد طبق جديد. ما الطريقة التي تفضّلها؟',{V:'صور توضّح شكل كل خطوة.',A:'شخص يشرح لي الطريقة بالكلام.',R:'وصفة مكتوبة بمقادير دقيقة.',K:'أطبخ مع شخص وأجرّب بيدي.'}],
+['التسوّق','تريد شراء هاتف جديد. كيف تختار؟',{V:'أنظر إلى تصميمه وأقارن الرسوم البيانية للمزايا.',A:'أسأل من جرّبه وأستمع إلى رأيه.',R:'أقرأ المواصفات والمراجعات المكتوبة.',K:'أذهب إلى المتجر وأمسكه وأجرّبه.'}],
+['المدرسة','معلّم يشرح درساً جديداً. ما الذي يجعلك تفهم أكثر؟',{V:'سبورة فيها رسوم ومخططات.',A:'شرح واضح يتبعه نقاش وأسئلة.',R:'ملخّص مكتوب أو مذكرة أرجع إليها.',K:'تجربة عملية أو مثال من الواقع.'}],
+['الذاكرة','تحتاج إلى تذكّر رقم أو معلومة مهمة. كيف تحفظها؟',{V:'أتخيّل شكلها مكتوبة أو موضعها في الصفحة.',A:'أردّدها بصوتي أو أضعها في نغمة.',R:'أكتبها مرات عدة.',K:'أربطها بحركة أو بموقف عشته.'}],
+['الألعاب','لعبة جماعية جديدة لا تعرف قواعدها. كيف تتعلّمها؟',{V:'أشاهد الآخرين يلعبون أولاً.',A:'يشرح لي أحدهم القواعد.',R:'أقرأ ورقة القواعد.',K:'أبدأ اللعب مباشرة وأتعلّم من أخطائي.'}],
+['العرض','ستقدّم عرضاً أمام زملائك. كيف تستعد؟',{V:'أصمّم شرائح فيها صور ومخططات.',A:'أتدرّب على الإلقاء بصوت مسموع.',R:'أكتب النص كاملاً أو في بطاقات.',K:'أتدرّب واقفاً متحركاً كأنني أمام الجمهور.'}],
+['المدرسة','تذاكر درساً في التاريخ مليئاً بالأحداث والتواريخ. ماذا تفعل؟',{V:'أرسم خطاً زمنياً وخرائط للأحداث.',A:'أستمع إلى شرح أو أحكي الأحداث كأنها قصة.',R:'أكتب ملخصات وقوائم بالتواريخ.',K:'أزور مكاناً تاريخياً أو أمثّل الحدث.'}],
+['الأخبار','وقع حدث مهم وتريد معرفة تفاصيله. ما الذي تختاره؟',{V:'صور وإنفوجرافيك يلخّص الحدث.',A:'تقرير إذاعي أو حديث شخص يرويه.',R:'مقال أو خبر مكتوب.',K:'أن أذهب إلى المكان وأرى بنفسي.'}],
+['المدرسة','أمامك مسألة رياضيات صعبة. كيف تبدأ؟',{V:'أرسم شكلاً أو مخططاً للمسألة.',A:'أقرؤها بصوت مسموع وأفكّر بصوت عالٍ.',R:'أعيد كتابة المعطيات والمطلوب.',K:'أجرّب أرقاماً أو أستعين بأشياء ملموسة حتى أصل.'}],
+['الرياضة','تتعلّم مهارة رياضية جديدة كالسباحة. ما الذي يفيدك أكثر؟',{V:'مشاهدة عرض للحركة الصحيحة.',A:'الاستماع إلى توجيهات المدرب.',R:'قراءة خطوات الحركة مكتوبة.',K:'النزول إلى الماء والتجربة مباشرة.'}],
+['الحياة اليومية','تحتاج إلى تذكّر قائمة مشتريات. كيف تتذكّرها؟',{V:'أتخيّل الأشياء مرتبة في صورة واحدة.',A:'أردّدها في نفسي.',R:'أكتبها في ورقة أو في هاتفي.',K:'أتذكّرها بأماكنها وأنا أتجوّل في المتجر.'}],
+['الاختبارات','اقترب الاختبار النهائي. كيف تراجع؟',{V:'ببطاقات ملوّنة ومخططات.',A:'في مجموعة مذاكرة ونقاش.',R:'بإعادة قراءة الملخصات وكتابتها.',K:'بحل نماذج اختبارات وتطبيقات عملية.'}],
+['المعلّم','أي معلّم تستفيد منه أكثر؟',{V:'من يستخدم الصور والرسوم والألوان.',A:'من يحاور الطلاب ويروي القصص.',R:'من يقدّم مذكرات ومراجع مكتوبة.',K:'من يربط الدرس بالواقع ويكلّف بأنشطة عملية.'}]];
+const ORD=['VARK','ARKV','RKVA','KVAR','AVKR','KRAV','VRAK','RAVK','ARVK','KVRA','RVKA','VKAR','KARV','AKVR','RKAV','VKRA'];
+const LT=['أ','ب','ج','د'];
+const CHEER={4:'بداية موفقة، واصل!',8:'أحسنت! قطعت نصف الطريق.',12:'رائع! بقيت أربعة أسئلة فقط.',15:'السؤال الأخير، ثم تظهر نتيجتك.'};
+const app=document.getElementById('app');
+let ans=Q.map(()=>new Set()),cur=-1,name='',sel='',tab='sk';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cv=k=>`--c:var(--${k});--s:var(--${k}s)`;
+function intro(){app.innerHTML=`<div class="intro">
+<div class="four">${'VARK'.split('').map(k=>`<div style="${cv(k)}"><span>${svg(k)}</span>${S[k].n}<small>${S[k].e}</small></div>`).join('')}</div>
+<p>لكلٍّ منا طريقة يفضّلها في التعلّم: بالنظر، أو بالسمع، أو بالقراءة والكتابة، أو بالتجربة والحركة. أجب عن ستة عشر موقفاً من حياتك، وستعرف نمطك ودليلاً عملياً لتعلّم الإنجليزية به.</p>
+<div class="box" style="${cv('A')}"><h4>قبل أن تبدأ</h4><ul><li>لا توجد إجابة صحيحة وأخرى خاطئة، ولا إجابة ممتازة وأخرى ضعيفة.</li><li>الناس يختلفون في طرق تعلّمهم، فاختر ما تفعله أنت فعلاً.</li><li>يمكنك اختيار أكثر من إجابة في السؤال الواحد، وتخطّي ما لا ينطبق عليك.</li><li>المدة: خمس دقائق تقريباً.</li></ul></div>
+<label class="nm" for="nm">اسمك (اختياري)</label><input id="nm" autocomplete="name" value="${esc(name)}">
+<div class="nav"><button class="btn" id="go">ابدأ الرحلة</button></div></div>`;
+document.getElementById('go').onclick=()=>{name=document.getElementById('nm').value.trim();cur=0;ques()}}
+function ques(){const [tg,q,o]=Q[cur],a=ans[cur];
+app.innerHTML=`<div class="top"><span class="chip">${tg}</span><span class="cnt">${cur+1} / ${Q.length}</span></div>
+<div class="dots">${Q.map((_,i)=>`<i class="${i==cur?'c':ans[i].size?'d':''}"></i>`).join('')}</div>
+<p class="q">${q}</p><p class="hint">اختر إجابة أو أكثر؛ لا توجد إجابة خاطئة.</p>
+${[...ORD[cur]].map((k,i)=>`<button class="opt" data-k="${k}" aria-pressed="${a.has(k)}"><span class="lt">${a.has(k)?'✓':LT[i]}</span><span>${o[k]}</span></button>`).join('')}
+<p class="cheer" aria-live="polite">${CHEER[cur]||''}</p>
+<div class="nav"><button class="btn ghost" id="pv">السابق</button><button class="btn" id="nx">${cur==Q.length-1?'اعرض نتيجتي':(a.size?'التالي':'تخطَّ')}</button></div>`;
+app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=b.dataset.k;a.has(k)?a.delete(k):a.add(k);ques();app.querySelector(`[data-k=${k}]`).focus()});
+document.getElementById('pv').onclick=()=>{cur--;cur<0?intro():ques()};
+document.getElementById('nx').onclick=()=>{if(cur<Q.length-1){cur++;ques();app.scrollIntoView({block:'start',behavior:'smooth'})}else result()}}
+let R0;
+function calc(){const c={V:0,A:0,R:0,K:0};ans.forEach(s=>s.forEach(k=>c[k]++));
+const tot=c.V+c.A+c.R+c.K,step=tot<=16?1:tot<=22?2:tot<=27?3:4;
+const srt=Object.keys(c).sort((x,y)=>c[y]-c[x]);const top=[srt[0]];
+for(let i=1;i<4;i++){if(c[srt[i-1]]-c[srt[i]]<=step)top.push(srt[i]);else break}
+const pct=k=>Math.round(c[k]/tot*100);
+let title,line;
+if(top.length==1){title=`أنت متعلّم ${S[top[0]].n}`;line=S[top[0]].d}
+else if(top.length==4){title='أنت متعلّم متعدد الأساليب';line='تستفيد من الأساليب الأربعة بدرجات متقاربة. ميزتك المرونة: نوّع أنشطتك، وتعلّم الدرس الواحد بأكثر من طريقة.'}
+else{title='أنت متعلّم '+top.map(k=>S[k].n).join(' و');line='تجمع بين أكثر من أسلوب بدرجات متقاربة. اجمع بينها في الدرس الواحد، فالجمع يثبّت ما تتعلّمه.'}
+return {c,srt,top,pct,title,line}}
+function result(){const done=ans.filter(s=>s.size).length;
+if(done<12){app.innerHTML=`<p class="q">أجبت عن ${done} من ستة عشر سؤالاً</p><p>لتكون النتيجة دقيقة، أجب عن اثني عشر سؤالاً على الأقل.</p><div class="nav"><button class="btn" id="bk">أكمل الإجابات</button></div>`;
+document.getElementById('bk').onclick=()=>{cur=ans.findIndex(s=>!s.size);ques()};return}
+R0=calc();sel=R0.top[0];tab='sk';draw(true)}
+function detail(k){const s=S[k];
+if(tab=='sk')return `<div class="box"><h4>نقاط قوتك</h4><p>${s.str}</p></div>
+<div class="skills">${Object.keys(SKN).map(x=>`<div class="sk"><h5>${SKN[x][0]} <small>${SKN[x][1]}</small></h5><ul>${s.sk[x].map(t=>`<li>${t}</li>`).join('')}</ul></div>`).join('')}</div>`;
+if(tab=='pl')return `<p class="hint">عشرون دقيقة يومياً في أيام الدراسة. اختر موضوعاً واحداً للأسبوع (مثل: السفر) وقاعدة واحدة.</p>
+<ol class="plan">${s.plan.map((t,i)=>`<li><b>${['اليوم الأول','اليوم الثاني','اليوم الثالث','اليوم الرابع','اليوم الخامس'][i]}</b><span>${t}</span></li>`).join('')}</ol>`;
+return `<div class="box"><h4>أدوات تناسبك</h4><ul>${s.tools.map(t=>`<li>${t}</li>`).join('')}</ul></div>
+<div class="box"><h4>انتبه</h4><p>${s.warn}</p></div>`}
+function draw(first){const {srt,top,pct,title,line}=R0,m=top[0];
+app.innerHTML=`<div class="res">
+<div class="hero" style="${cv(top.length==1?m:m)}"><div class="big">${svg(m)}</div><div><span class="who">${name?esc(name):'نتيجتك'}</span><h2>${title}</h2><p>${line}</p></div></div>
+<h3 class="sec">توزيع أساليبك</h3>
+${srt.map(k=>`<div class="row" style="${cv(k)}"><span class="mi">${svg(k)}</span><span>${S[k].n}</span><span class="t"><i style="width:${first?0:pct(k)}%" data-w="${pct(k)}"></i></span><span class="n">${pct(k)}٪</span></div>`).join('')}
+<h3 class="sec">كيف تتعلّم الإنجليزية بأسلوبك؟</h3>
+${top.length>1?`<div class="pills" role="tablist">${top.map(k=>`<button class="pill" role="tab" data-s="${k}" style="${cv(k)}" aria-selected="${k==sel}">${S[k].n}</button>`).join('')}</div>`:''}
+<div class="pills" role="tablist" style="${cv(sel)}">${[['sk','المهارات الست'],['pl','خطة أسبوعك'],['tl','أدوات وتنبيهات']].map(([v,l])=>`<button class="pill" role="tab" data-t="${v}" aria-selected="${v==tab}">${l}</button>`).join('')}</div>
+<div style="${cv(sel)}">${detail(sel)}</div>
+<h3 class="sec">خطواتك العملية من اليوم</h3>
+<div class="box" style="${cv(sel)}"><ol class="steps">
+<li>اقرأ وصف نمطك وتأكّد أنه يشبهك؛ فالنتيجة دليل لا حكم نهائي.</li>
+<li>اختر مهارة واحدة تحتاجها أكثر الآن: المفردات أو المحادثة مثلاً.</li>
+<li>طبّق خطوتين من خطوات تلك المهارة يومياً، من خمس عشرة إلى عشرين دقيقة.</li>
+<li>اتّبع خطة الأسبوع المقترحة أسبوعين متتاليين.</li>
+<li>أضف كل أسبوع نشاطاً واحداً من أسلوب آخر، فالتنويع يقوّي الحفظ.</li>
+<li>بعد أسبوعين قيّم نفسك: ما الذي تحسّن؟ وما الذي يحتاج إلى طريقة أخرى؟ ثم عدّل خطتك.</li></ol></div>
+<div class="note"><b>تنبيه مهم:</b> تصف النتيجة ما تفضّله، لا حدود قدرتك. وتشير الدراسات التربوية إلى أن تنويع طرق التعلّم أنفع من الاقتصار على أسلوب واحد؛ فاتخذ نتيجتك نقطة انطلاق لا قيداً.</div>
+<p class="msg" id="msg" aria-live="polite"></p>
+<div class="nav"><button class="btn ghost" id="re">أعد الاختبار</button><button class="btn" id="cp">انسخ النتيجة والخطة</button></div></div>`;
+if(first){requestAnimationFrame(()=>requestAnimationFrame(()=>app.querySelectorAll('[data-w]').forEach(i=>i.style.width=i.dataset.w+'%')));app.scrollIntoView({block:'start'})}
+app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{sel=b.dataset.s;draw()});
+app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;draw()});
+document.getElementById('re').onclick=()=>{ans=Q.map(()=>new Set());cur=-1;intro();app.scrollIntoView({block:'start'})};
+document.getElementById('cp').onclick=async()=>{const s=S[sel];
+const txt=`${name?name+' — ':''}${title}\n`+srt.map(k=>`${S[k].n} (${S[k].e}): ${pct(k)}٪`).join('\n')+
+`\n\nكيف أتعلم الإنجليزية بأسلوبي (${s.n}):\n`+Object.keys(SKN).map(x=>`${SKN[x][0]}:\n- `+s.sk[x].join('\n- ')).join('\n')+
+'\n\nخطة الأسبوع:\n'+s.plan.map((t,i)=>`${i+1}. ${t}`).join('\n');
+const m=document.getElementById('msg');try{await navigator.clipboard.writeText(txt);m.textContent='نُسخت النتيجة والخطة.'}catch(e){m.textContent='تعذّر النسخ، يمكنك تصوير الشاشة.'}}}
+intro();
+}
+</script>
+</body>
+</html>
