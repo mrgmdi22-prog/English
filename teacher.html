@@ -167,7 +167,7 @@ details.fold{margin-top:10px}details.fold summary{cursor:pointer;font-weight:800
 <header class="hero"><div class="in"><div><h1>لوحة التحكم</h1><p id="who">للمعلم فقط</p></div><div class="acts" id="authBox"></div></div></header>
 <div class="wrap"><div id="main"></div></div>
 <script type="module">
-import * as H from './assets/honor.js?v=20261202a';
+import * as H from './assets/honor.js?v=20261203a';
 const $ = id => document.getElementById(id);
 const LV_NEW_AT = 1793547780000; // same as NEW_AT in level/index.html: start of the harder level-check version
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -297,7 +297,7 @@ function vHome() {
   if (D.dups.length) al.push(['o', '🔁', D.dups.length === 1 ? 'طالب واحد له أكثر من حساب' : `${D.dups.length} طلاب لكل منهم أكثر من حساب`, 'الاسم الحقيقي نفسه في أكثر من حساب؛ ضمّها ليجتمع رصيده', 'ad', '', 'ضُمّ']);
   if (idle.length) al.push(['r', '😴', idle.length === 1 ? 'طالب واحد انقطع أسبوعاً أو أكثر' : `${idle.length} طلاب انقطعوا أسبوعاً أو أكثر`, idle.slice(0, 4).map(x => esc(x.name)).join('، ') + (idle.length > 4 ? '…' : ''), 'st', 'i', 'اعرض']);
   if (never.length) al.push(['b', '🌱', never.length === 1 ? 'طالب واحد لم يبدأ أي نشاط بعد' : `${never.length} طلاب لم يبدؤوا أي نشاط بعد`, 'سجّلوا ولم يصل منهم نشاط', 'st', 'n', 'اعرض']);
-  if (noReal.length) al.push(['b', '👤', noReal.length === 1 ? 'حساب واحد بلا اسم حقيقي' : `${noReal.length} حسابات بلا اسم حقيقي`, 'لم يكتبوا بياناتهم (الاسم والصف والشعبة)', 'ad', '', 'اعرض']);
+  if (false && noReal.length) al.push(['b', '👤', noReal.length === 1 ? 'حساب واحد بلا اسم حقيقي' : `${noReal.length} حسابات بلا اسم حقيقي`, 'لم يكتبوا بياناتهم (الاسم والصف والشعبة)', 'ad', '', 'اعرض']);
   if (!D.lvCfg.postOpen) { const due = Object.values(D.lv).filter(L => L.pre && !L.post && Date.now() - (+L.pre.at || 0) > 28 * 864e5).length;
     if (due) al.push(['b', '📈', due === 1 ? 'طالب واحد مرّ على اختباره القبلي 4 أسابيع' : `${due} طلاب مرّت 4 أسابيع على اختبارهم القبلي`, 'الاختبار البعدي يُفتح لهم تلقائياً', 'lv', '', 'اعرض']); }
   if (!al.length) al.push(['g', '✅', 'لا شيء ينتظرك الآن', 'كل الأسماء معتمدة ولا حسابات مكررة', '', '', '']);
@@ -436,7 +436,7 @@ function vAdmin() {
     <div class="card"><h2>🔁 حسابات مكررة <span class="cnt">${D.dups.length}</span></h2><p class="note">الاسم الحقيقي نفسه في أكثر من حساب (غالباً جهاز جديد). اضغط «اجمعها هنا» عند الحساب الذي يستخدمه الآن (الأحدث دخولاً): تنتقل إليه نقاط الآخر ويُحذف الآخر.</p>
       ${D.dups.map(g => { const s = [...g].sort((a, b) => b.seen - a.seen); return `<div class="dupg"><b>👤 ${esc(s[0].p.name)}</b> <span class="note">${esc(s[0].grade)}</span>${s.map((x, i) => `<div class="row"><span>🏷️ <b>${esc(x.nick)}</b> · ${fmt(x.total)} نقطة · ${agoTxt(x.r.updatedAt)}${i === 0 ? ' <span class="st d">الأحدث</span>' : ''}${x.r.approved ? '' : ' <span class="st p">بانتظار الموافقة</span>'}</span>${g.length === 2 ? `<button class="btn warn sm" data-merge="${x.id}" data-from="${s.find(y => y !== x).id}">🔗 اجمعها هنا</button>` : `<button class="btn soft sm" data-sid="${x.id}">الملف</button>`}</div>`).join('')}</div>`; }).join('') || '<p class="empty">لا توجد حسابات مكررة. 👍</p>'}</div>
     <div class="grid2"><div class="card"><h2>🆕 أحدث المسجلين</h2>${newest.map(x => `<button class="srow" data-sid="${x.id}"><span class="av" style="background:${hue(x.name)}">${esc([...x.name][0] || '؟')}</span><span class="who"><b>${esc(x.name)}</b><small>${esc(x.grade)} · 🏷️ ${esc(x.nick)}${x.r.approved ? '' : ' (بانتظار الموافقة)'}</small></span><small class="note">${agoTxt(x.p.updatedAt)}</small></button>`).join('') || '<p class="empty">لا أحد بعد.</p>'}</div>
-      <div class="card"><h2>👤 بلا بيانات حقيقية <span class="cnt">${noReal.length}</span></h2><p class="note">ظاهرون في اللوحة ولم يكتبوا الاسم والصف والشعبة. تُطلب منهم عند دخولهم.</p>${noReal.map(x => `<button class="srow" data-sid="${x.id}"><span class="av" style="background:#8aa0bf">؟</span><span class="who"><b>${esc(x.nick)}</b><small>${fmt(x.total)} نقطة · ${agoTxt(x.r.updatedAt)}</small></span></button>`).join('') || '<p class="empty">الجميع كتبوا بياناتهم. 👍</p>'}</div></div>`;
+</div>`;
 }
 const VIEWS = { home: vHome, st: vStudents, ac: vActivity, lv: vLevel, hn: vHonor, ad: vAdmin };
 

@@ -117,6 +117,30 @@ input.bad,select.bad{border-color:#d93025!important;background:#fff5f4!important
 .duel .goal{background:#f1fbf5;border-color:#bfe6cf}
 .duel b{font-weight:800}
 .tip2{margin:12px 0 0;color:var(--muted);font-size:.98rem}
+/* Quick entry (3 Dec 2026): the club is public — pick a club, take a ready-made composed nickname, enter. */
+.pk-h{margin:18px 0 10px;font-weight:800;font-size:1.15rem;color:#1c2b4a}
+.cp2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cp{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font:inherit;cursor:pointer;text-decoration:none;color:var(--ink);background:#fff;border:2.5px solid #d5e6f3;border-radius:20px;padding:16px 10px;transition:transform .15s,border-color .15s,background .15s}
+.cp .i{font-size:2.3rem;line-height:1}
+.cp b{font-size:1.15rem}
+.cp small{font-size:.95rem;color:var(--muted)}
+.cp:hover{transform:translateY(-2px)}
+.cp.on{border-color:#3f7fe8;background:#eef5ff;box-shadow:0 4px 0 #3f7fe8}
+.gnd{display:flex;gap:10px;margin-bottom:12px}
+.gnd button{flex:1;font:inherit;font-weight:800;font-size:1.1rem;cursor:pointer;background:#fff;color:#35516d;border:2px solid #d5e6f3;border-radius:999px;padding:10px}
+.gnd button.on{background:#3f7fe8;border-color:#3f7fe8;color:#fff}
+.nkCard{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#eef6ff,#e9fbf7);border:2.5px solid #9cc4f2;border-radius:22px;padding:16px}
+.nkCard .nm{flex:1;font-weight:800;font-size:1.55rem;color:#1c2b4a;line-height:1.4;text-align:center}
+.nkCard .roll{font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer;background:#ffcf4d;color:#1c2b4a;border:2px solid #1c2b4a;border-radius:16px;padding:10px 14px;box-shadow:0 3px 0 #1c2b4a;white-space:nowrap}
+.nkCard .roll:active{transform:translateY(2px);box-shadow:0 1px 0 #1c2b4a}
+.nkCard.spin .nm{animation:nkIn .35s ease}
+@keyframes nkIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.goBtn{display:block;width:100%;margin-top:14px;font-size:1.3rem;padding:16px 22px}
+.own{margin-top:16px;background:#fffaf0;border:1.5px solid var(--line);border-radius:18px;padding:12px 14px}
+.own summary{cursor:pointer;font-weight:800;font-size:1.05rem;color:#35516d}
+.own input{width:100%;margin-top:10px}
+.own .tip{margin:8px 0 0;color:var(--muted);font-size:1rem}
+@media (max-width:420px){.cp2{grid-template-columns:1fr}.nkCard{flex-direction:column}.nkCard .roll{width:100%}}
 .idbox{background:#faf7ef;border:1.5px dashed #e6d9b4;border-radius:18px;padding:14px}
 .lock{margin:0 0 10px;color:var(--muted);font-size:.95rem}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
@@ -288,23 +312,23 @@ small.wct{display:inline-block;margin-inline-start:6px;background:#fff3c4;color:
 
   <footer>إعداد: أ. أحمد بن سالم — نادي اللغة الإنجليزية<br><a href="teacher.html">لوحة التحكم (للمعلم)</a></footer>
 </div>
-<script src="assets/club.js?v=34"></script>
+<script src="assets/club.js?v=35"></script>
 <script type="module">
 const demo = /[?&]demo\b/.test(location.search);
 let H;
 if (demo) {
-  const m = await import('./assets/honor.js?v=20261202a').catch(() => null);
+  const m = await import('./assets/honor.js?v=20261203a').catch(() => null);
   const fake = ['نسر الصحراء','Falcon7','نجم الشمال','Lion King','القمر المضيء','Speedy','بطل العقيق','Eagle Eye','الشهاب','Rocket'].map((n,i)=>({id:'d'+i,nick:n,score:3200-i*270-(i%3)*35,approved:true}));
   let me = null, priv = null;
   H = { ready:true, RULES:m.RULES, DAILY_CAP:m.DAILY_CAP, STARS_N:m.STARS_N, weekNo:m.weekNo, weekLabel:m.weekLabel, FIRST_WEEK:m.FIRST_WEEK, FOUND_WEEK:m.FOUND_WEEK, stars:m.stars, computeScore:m.computeScore, cleanNick:m.cleanNick, nickKey:m.nickKey,
-    GRADES:m.GRADES, SUGGESTED:m.SUGGESTED, EXTERNAL:m.EXTERNAL, REGIONS:m.REGIONS, HOME_REGION:m.HOME_REGION, setRegion: async(r)=>{me.region=r}, cleanText:m.cleanText, myPrivate: async()=>priv, savePrivate: async(p)=>{priv=p}, myEntry: async()=>me, join: async(n,r)=>(me={id:'me',nick:m.cleanNick(n),region:r,approved:false,...m.computeScore()}),
+    GRADES:m.GRADES, SUGGESTED:m.SUGGESTED, composeNick:m.composeNick, isComposed:m.isComposed, EXTERNAL:m.EXTERNAL, REGIONS:m.REGIONS, HOME_REGION:m.HOME_REGION, setRegion: async(r)=>{me.region=r}, cleanText:m.cleanText, myPrivate: async()=>priv, savePrivate: async(p)=>{priv=p}, myEntry: async()=>me, join: async(n,r)=>(me={id:'me',nick:m.cleanNick(n),region:r,approved:false,...m.computeScore()}),
     sync: async()=>null, myCode:()=>'', cleanCode:m.cleanCode, ensureAccount: async()=>'', board: async()=>fake, watchBoard: async(cb)=>{cb(fake);return ()=>{};} };
 } else {
-  H = await import('./assets/honor.js?v=20261202a');
+  H = await import('./assets/honor.js?v=20261203a');
 }
 
 const $ = id => document.getElementById(id);
-try { const f = (H.fireState ? H : await import('./assets/honor.js?v=20261202a')).fireState(); $('fireLt').textContent = f.cur ? `سلسلتك: ${f.cur} ${f.cur >= 3 && f.cur <= 10 ? 'أيام' : f.cur > 10 ? 'يوماً' : 'يوم'}${f.today ? ' ✅ يومك محسوب' : ' · أكمل يومك اليوم ⏳'}` : 'ابدأ سلسلتك اليوم: 30 نقطة تكفي'; } catch (e) {}
+try { const f = (H.fireState ? H : await import('./assets/honor.js?v=20261203a')).fireState(); $('fireLt').textContent = f.cur ? `سلسلتك: ${f.cur} ${f.cur >= 3 && f.cur <= 10 ? 'أيام' : f.cur > 10 ? 'يوماً' : 'يوم'}${f.today ? ' ✅ يومك محسوب' : ' · أكمل يومك اليوم ⏳'}` : 'ابدأ سلسلتك اليوم: 30 نقطة تكفي'; } catch (e) {}
 // Registration gate: new visitors land here from any page (assets/gate.js) and go back after registering.
 const REG_KEY = 'club-reg';
 const isReg = () => { try { return !!(localStorage.getItem(REG_KEY) || localStorage.getItem('club-player')); } catch (e) { return true; } };
@@ -342,7 +366,7 @@ function gateHeader() {
   const g = !demo && !isReg();
   $('homeLink').style.display = g ? 'none' : '';
   $('hTitle').textContent = g ? 'لوحة التسجيل' : HEAD0[0];
-  $('hSub').textContent = g ? 'أهلاً بك في نادي اللغة الإنجليزية 👋 سجّل مرة واحدة فقط.' : HEAD0[1];
+  $('hSub').textContent = g ? 'أهلاً بك 👋 اختر ناديك وخذ اسمك المستعار، وادخل فوراً ⚡' : HEAD0[1];
   document.body.classList.toggle('gate', g);
   document.title = (g ? 'لوحة التسجيل' : 'لوحة الشرف') + ' · نادي اللغة الإنجليزية';
   const tr = document.querySelector('.trophy'); if (tr) { tr.classList.toggle('lux', !g); if (!g) tr.innerHTML = CUP; else if (window.Brand) tr.innerHTML = window.Brand.chip('pen', 88); else tr.textContent = '📝'; }
@@ -558,6 +582,7 @@ function showMsg(t, ok, field) {
   m.className = 'msg ' + (ok ? 'ok' : 'err big'); m.textContent = (ok ? '' : '⚠️ ') + t;
   document.querySelectorAll('#mePanel .bad').forEach(x => x.classList.remove('bad'));
   const f = field && $(field);
+  if (f) { const d = f.closest('details'); if (d) d.open = true; }
   document.querySelectorAll('#mePanel .fmsg').forEach(x => x.remove());
   if (f) { const fm = document.createElement('div'); fm.className = 'fmsg'; fm.setAttribute('role', 'alert'); fm.textContent = '⚠️ ' + t;
     const host = f.closest('.row2') || f.closest('.row') || f; host.insertAdjacentElement('afterend', fm);
@@ -570,60 +595,18 @@ function showMsg(t, ok, field) {
 /* A save that never answers (weak or blocked connection) must not leave the button stuck on «جارٍ الحفظ…». */
 const timed = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(Object.assign(new Error('timeout'), { code: 'timeout' })), ms))]);
 
-function idFields(p) {
-  p = p || {};
-  const g = H.GRADES.concat([H.EXTERNAL]).map(x => `<option value="${x}"${p.grade===x?' selected':''}>${x === H.EXTERNAL ? 'مشارك من خارج المدرسة' : x}</option>`).join('');
-  const sec = Array.from({length:5}, (_, i) => String(i+1)).map(x => `<option${p.section===x?' selected':''}>${x}</option>`).join('');
-  return `<div class="idbox"><p class="lock">🔒 هذه البيانات لا يراها إلا المعلم، وتُستخدم للتكريم في نهاية العام فقط.</p>
-    <label for="rn">اسمك الثلاثي</label><input id="rn" type="text" maxlength="60" placeholder="مثل: أحمد حمد الأحمد" autocomplete="name" value="${esc(p.name||'')}">
-    <div class="row2"><div><label for="gr">الصف</label><select id="gr"><option value="">اختر</option>${g}</select></div>
-    <div id="scBox"><label for="sc">الشعبة</label><select id="sc"><option value="">اختر</option>${sec}</select></div></div>
-    <div id="exBox" hidden style="margin-top:10px"><label for="ex">اسم مدرستك أو جهتك ومدينتك</label><input id="ex" type="text" maxlength="60" placeholder="مثل: ثانوية الملك فهد · الباحة" value="${esc(p.school||'')}">
-      <label for="rg" style="margin-top:10px">مدينتك أو منطقتك (تظهر للجميع بجانب اسمك المستعار)</label><select id="rg"><option value="">اختر</option>${regionOpts('')}</select></div></div>`;
-}
-function wireId() {
-  const gr = $('gr'), box = $('scBox'); if (!gr || !box) return;
-  const ex = $('exBox');
-  const f = () => { const e = gr.value === H.EXTERNAL; box.style.visibility = e ? 'hidden' : 'visible'; if (ex) ex.hidden = !e; };
-  gr.onchange = f; f();
-}
-function readId() {
-  const name = H.cleanText($('rn').value, 60), grade = $('gr').value, ext = grade === H.EXTERNAL, section = ext ? '—' : $('sc').value;
-  if (name.split(' ').filter(Boolean).length < 3) return { err: 'اكتب اسمك الثلاثي كاملاً (اسمك واسم أبيك واسم العائلة).', f: 'rn' };
-  if (!grade) return { err: 'اختر صفك.', f: 'gr' };
-  if (!section) return { err: 'اختر شعبتك.', f: 'sc' };
-  const school = ext ? H.cleanText($('ex').value, 60) : '';
-  if (ext && school.length < 3) return { err: 'اكتب اسم مدرستك أو جهتك ومدينتك.', f: 'ex' };
-  const region = ext ? $('rg').value : H.HOME_REGION;
-  if (ext && !region) return { err: 'اختر منطقتك.', f: 'rg' };
-  return ext ? { name, grade, section, school, region } : { name, grade, section, region };
-}
-
-/* Suggested nicknames: a big pool, 16 shown at a time; names already on the board are hidden. */
-const NICKS = H.SUGGESTED || [];
+/* Quick entry (3 Dec 2026, Ahmed: «بلا مدرسة ولا اسم ثلاثي… فقط الاسم المستعار»): a composed nickname
+   (first word + second word + ordinal; separate lists for girls), shown big with a 🎲 button; the student may write his own instead. */
 const nkey = s => H.cleanNick(s).toLowerCase().replace(/\s+/g, '');
 // Used nicknames = every approved player (ALL), not only this season's board rows: a student who has not played since Tuesday still owns their name.
 const isTaken = n => ALL.concat(ROWS).some(r => r.id !== (ME && ME.id) && nkey(r.nick) === nkey(n));
-let sgShown = [];
-function drawSugg(fresh) {
-  const box = $('sgList'); if (!box) return;
-  const free = NICKS.filter(n => !isTaken(n));
-  if (fresh || !sgShown.length) {
-    const pool = free.filter(n => !sgShown.includes(n)), pick = [];
-    while (pick.length < 16 && pool.length) pick.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
-    sgShown = pick.length ? pick : free.slice(0, 16);
-  }
-  sgShown = sgShown.filter(n => !isTaken(n));
-  const cur = $('nk') ? nkey($('nk').value) : '';
-  box.innerHTML = sgShown.map(n => `<button type="button" ${/[a-z]/i.test(n) ? 'lang="en" dir="ltr"' : ''} class="${nkey(n) === cur ? 'on' : ''}">${esc(n)}</button>`).join('')
-    || '<span class="note">اكتب اسمك المستعار بنفسك.</span>';
-  box.querySelectorAll('button').forEach(b => b.onclick = () => { $('nk').value = b.textContent; drawSugg(false); $('nk').focus(); });
-}
-function wireSugg() {
-  if (!$('sgList')) return;
-  $('sgMore').onclick = () => drawSugg(true);
-  $('nk').addEventListener('input', () => drawSugg(false));
-  drawSugg(true);
+let GEN = '', FEM = (() => { try { return localStorage.getItem('club-g') === 'f'; } catch (e) { return false; } })();
+function rollNick() {
+  let n = '';
+  for (let i = 0; i < 30; i++) { n = H.composeNick(FEM); if (!isTaken(n)) break; }
+  GEN = n;
+  const c = $('nkCard'); if (!c) return;
+  $('nkShow').textContent = n; c.classList.remove('spin'); void c.offsetWidth; c.classList.add('spin');
 }
 
 const restoreBox = (open) => `<div class="restore" id="rsBox">
@@ -672,41 +655,52 @@ function renderMe(msg) {
   const P = $('mePanel');
   const local = H.computeScore();
   if (!ME) {
-    P.innerHTML = `${demo ? '' : restoreBox(false)}<h2>${isReg() ? 'انضم إلى لوحة الشرف' : '📝 سجّل لتبدأ (أول مرة)'}</h2>
-      <p class="note">نقاطك الآن على هذا الجهاز: <b style="color:var(--gold)">${fmt(local.score)}</b> نقطة. اختر اسماً مستعاراً يظهر في اللوحة، ولا تكتب اسمك الحقيقي.</p>
-      <form id="jf" style="margin-top:14px">${idFields(PRIV)}<label for="nk" style="margin-top:14px">اسمك المستعار (يظهر للجميع)</label>
-      <div class="row"><input id="nk" type="text" maxlength="20" minlength="2" placeholder="مثل: نسر العقيق" autocomplete="off" required>
-      <button class="btn" id="jb">انضم 🚀</button></div>
+    const first = !isReg();
+    P.innerHTML = `${demo ? '' : restoreBox(false)}<h2>${first ? '📝 ادخل النادي (أول مرة)' : 'انضم إلى لوحة الشرف'}</h2>
+      ${first ? `<p class="pk-h">١ · اختر ناديك</p>
+      <div class="cp2"><button type="button" class="cp on" id="cpEn"><span class="i">🎓</span><b>نادي اللغة الإنجليزية</b><small>للشباب والفتيات والكبار</small></button>
+      <a class="cp" href="kids/"><span class="i">🦁</span><b>نادي البراعم</b><small>للأطفال حتى الصف الرابع · بلا تسجيل</small></a></div>` : `<p class="note">نقاطك الآن على هذا الجهاز: <b style="color:var(--gold)">${fmt(local.score)}</b> نقطة.</p>`}
+      <form id="jf"><p class="pk-h">${first ? '٢ · ' : ''}اسمك المستعار (يظهر للجميع في لوحة الشرف)</p>
+      <div class="gnd" role="group" aria-label="شاب أم فتاة"><button type="button" data-g="m" class="${FEM ? '' : 'on'}">👦 شاب</button><button type="button" data-g="f" class="${FEM ? 'on' : ''}">👧 فتاة</button></div>
+      <div class="nkCard" id="nkCard"><span class="nm" id="nkShow"></span><button type="button" class="roll" id="nkRoll">🎲 غيّر</button></div>
+      <button class="btn goBtn" id="jb">ادخل بهذا الاسم ⚡</button>
       <div class="msg ${msg&&msg.err?'err big':'ok'}" role="alert" aria-live="assertive">${msg?esc(msg.t):''}</div>
-      <div class="sugg"><div class="sugg-h"><span>💡 اختر اسماً جاهزاً وادخل اللوحة فوراً ⚡</span><button class="btn soft" type="button" id="sgMore">🎲 أسماء أخرى</button></div><div class="sugg-list" id="sgList"></div></div>
-      <p class="note" style="margin-top:8px;font-size:.95rem">تُفتح لك الأدوات فوراً. الاسم المختار من الاقتراحات يظهر في اللوحة مباشرة، والاسم الذي تكتبه بنفسك يظهر بعد موافقة المعلم.</p></form>`;
-    wireId(); wireSugg(); wireRestore();
+      <details class="own" id="own"><summary>✏️ أفضّل أن أكتب اسمي المستعار بنفسي</summary>
+        <input id="nk" type="text" maxlength="30" minlength="2" placeholder="اسم مستعار لا يدل عليك" autocomplete="off">
+        <p class="tip">لا تكتب اسمك الحقيقي. الاسم الذي تكتبه بنفسك يظهر في اللوحة بعد موافقة المعلم، والاسم الجاهز يظهر فوراً.</p></details></form>`;
+    wireRestore(); rollNick();
+    $('nkRoll').onclick = rollNick;
+    P.querySelectorAll('.gnd button').forEach(b => b.onclick = () => {
+      FEM = b.dataset.g === 'f'; try { localStorage.setItem('club-g', FEM ? 'f' : 'm'); } catch (e) {}
+      P.querySelectorAll('.gnd button').forEach(x => x.classList.toggle('on', x === b)); rollNick();
+    });
+    $('nk').addEventListener('input', () => { $('jb').textContent = H.cleanNick($('nk').value).length >= 2 ? 'ادخل باسمي ⚡' : 'ادخل بهذا الاسم ⚡'; });
+    const reset = () => { $('jb').disabled = false; $('jb').textContent = H.cleanNick($('nk').value).length >= 2 ? 'ادخل باسمي ⚡' : 'ادخل بهذا الاسم ⚡'; };
     $('jf').onsubmit = async e => {
       e.preventDefault();
-      const first = !isReg();
-      const n = H.cleanNick($('nk').value);
-      const id = readId();
-      if (id.err) { showMsg(id.err, false, id.f); return; }
-      if (n.length < 2) { showMsg('اكتب اسماً مستعاراً من حرفين على الأقل، أو اختر واحداً من الأسماء الجاهزة تحته.', false, 'nk'); return; }
+      const own = H.cleanNick($('nk').value), mine = own.length >= 2;
+      if ($('nk').value.trim() && !mine) { showMsg('اكتب اسماً مستعاراً من حرفين على الأقل، أو امسحه وادخل بالاسم الجاهز.', false, 'nk'); return; }
+      $('jb').disabled = true; $('jb').textContent = '⏳ لحظة…'; showMsg('⏳ جارٍ دخولك، انتظر قليلاً…', true);
       if (H.boardAll) { try { ALL = await timed(H.boardAll(), 8000); } catch (e) {} }
-      if (isTaken(n)) { drawSugg(false); showMsg('هذا الاسم المستعار يستخدمه طالب آخر، اختر اسماً غيره.', false, 'nk'); return; }
-      if (n.replace(/\s/g,'') === id.name.replace(/\s/g,'') || id.name.split(' ').some(w => w.length > 2 && n.includes(w))) { showMsg('اختر اسماً مستعاراً لا يحتوي على اسمك الحقيقي.', false, 'nk'); return; }
-      $('jb').disabled = true; $('jb').textContent = 'جارٍ الحفظ…'; showMsg('⏳ جارٍ حفظ تسجيلك، انتظر قليلاً…', true);
-      let step = 'private';
-      const region = id.region; delete id.region;
-      try { await timed(H.savePrivate(id), 25000); PRIV = id; step = 'player'; ME = await timed(H.join(n, region), 25000); markReg(); gateHeader();
+      if (mine && isTaken(own)) { showMsg('هذا الاسم المستعار يستخدمه غيرك، اختر اسماً آخر.', false, 'nk'); reset(); return; }
+      if (!mine && isTaken(GEN)) rollNick();
+      try {
+        let n = mine ? own : GEN;
+        for (let t = 0; ; t++) {
+          try { ME = await timed(H.join(n), 25000); break; }
+          catch (err) { if (mine || t >= 2 || !/nick-taken/.test((err && (err.code || err.message)) || '')) throw err; rollNick(); n = GEN; }
+        }
+        markReg(); gateHeader();
         await timed(H.ensureAccount(), 15000).catch(() => {});
-        renderMe({t: first ? 'تم التسجيل! ننتقل إلى التعريف بالنادي…' : NEXT ? 'تم التسجيل! جارٍ فتح الصفحة التي طلبتها…' : (ME.approved ? 'تم التسجيل! فُتحت لك جميع الأدوات، واسمك ظاهر الآن في لوحة الشرف 🎉' : 'تم التسجيل! فُتحت لك جميع الأدوات، وسيظهر اسمك في اللوحة بعد موافقة المعلم.')});
+        renderMe({t: first ? 'أهلاً يا «' + ME.nick + '»! ننتقل إلى التعريف بالنادي…' : NEXT ? 'تم! جارٍ فتح الصفحة التي طلبتها…' : (ME.approved ? 'تم! اسمك ظاهر الآن في لوحة الشرف 🎉' : 'تم! سيظهر اسمك في اللوحة بعد موافقة المعلم.')});
         if (first) setTimeout(() => location.replace('welcome.html' + (NEXT ? '?next=' + encodeURIComponent(NEXT) : '')), 900);
         else if (NEXT) setTimeout(() => location.replace(NEXT), H.myCode() ? 6000 : 1400);
-        else { const a = document.createElement('a'); a.href = 'index.html'; a.className = 'btn'; a.style.cssText = 'display:inline-block;margin-top:12px;text-decoration:none'; a.textContent = 'ابدأ الآن ← الصفحة الرئيسية'; $('mePanel').appendChild(a); } }
-      catch (err) {
+        else { const a = document.createElement('a'); a.href = 'index.html'; a.className = 'btn'; a.style.cssText = 'display:inline-block;margin-top:12px;text-decoration:none'; a.textContent = 'ابدأ الآن ← الصفحة الرئيسية'; $('mePanel').appendChild(a); }
+      } catch (err) {
         console.error(err);
         const code = (err && (err.code || err.message) || '').toString();
-        const denied = /permission/i.test(code);
-        if (/nick-taken/.test(code)) { if (H.boardAll) { try { ALL = await timed(H.boardAll(), 8000); } catch (e) {} } drawSugg(false); showMsg('هذا الاسم المستعار يستخدمه طالب آخر، اختر اسماً غيره.', false, 'nk'); $('jb').disabled = false; $('jb').textContent = 'انضم 🚀'; return; }
-        showMsg((denied ? 'تعذّر الحفظ: قواعد اللوحة لا تسمح بعد بحفظ بيانات التكريم. أخبر معلمك.' : 'تعذّر الحفظ. ' + whyFail(err)) + ' (' + step + ' · ' + code + ')');
-        $('jb').disabled = false; $('jb').textContent = 'انضم 🚀';
+        if (/nick-taken/.test(code)) { showMsg('هذا الاسم المستعار يستخدمه غيرك، اختر اسماً آخر.', false, mine ? 'nk' : null); if (!mine) rollNick(); reset(); return; }
+        showMsg('تعذّر الدخول. ' + whyFail(err) + ' (' + code + ')'); reset();
       }
     };
     return;
@@ -720,9 +714,7 @@ function renderMe(msg) {
     ${(() => { const c = H.stars && ALL.length ? (H.stars(ALL).count[ME.id] || 0) : 0; return c ? `<p class="lock" style="margin-top:12px">🌟 كنت من نجوم الأسبوع <b>${c === 1 ? 'مرة واحدة' : c === 2 ? 'مرتين' : c + ' مرات'}</b>. واصل، فالتكريم في نهاية العام لمن تكررت نجوميته!</p>` : ''; })()}
     ${p.dl ? `<p class="lock" style="margin-top:12px">${p.dl.t >= p.dl.cap ? '✅ أكملت حدّ اليوم من نقاط التمارين (' + fmt(p.dl.cap) + '). واصل التدريب لتتعلّم، ونقاط جديدة تنتظرك بعد السادسة صباحاً 🌅' : '⏳ نقاط التمارين اليوم: <b>' + fmt(p.dl.t) + '</b> من ' + fmt(p.dl.cap)}</p>` : ''}
     ${secsHTML(p)}
-    ${ME.region ? `<p class="lock" style="margin-top:12px">📍 منطقتك في اللوحة: <b>${esc(ME.region)}</b></p>` : (!(PRIV && PRIV.grade === H.EXTERNAL) ? '' : `<form id="rf" class="need"><b>📍 اختر مدينتك أو منطقتك لتظهر بجانب اسمك</b><select id="rg2"><option value="">اختر</option>${regionOpts('')}</select><button class="btn" style="margin-top:10px">حفظ</button></form>`)}
-    ${PRIV ? `<p class="lock" style="margin-top:12px">🔒 بيانات التكريم: <b>${esc(PRIV.name)}</b> · ${PRIV.grade === H.EXTERNAL ? 'مشارك من خارج المدرسة' + (PRIV.school ? ' (' + esc(PRIV.school) + ')' : '') : esc(PRIV.grade) + ' · الشعبة ' + esc(PRIV.section)}. لا يراها إلا المعلم.</p>`
-           : `<form id="pf" class="need"><b>⚠️ أكمل بياناتك ليُحسب لك التكريم في نهاية العام</b>${idFields(null)}<button class="btn" id="pb" style="margin-top:12px">حفظ بياناتي</button></form>`}
+    ${ME.region ? `<p class="lock" style="margin-top:12px">📍 منطقتك في اللوحة: <b>${esc(ME.region)}</b></p>` : ''}
     ${codeCard()}
     <div class="actions"><button class="btn soft" id="ub">🔄 حدّث نقاطي</button><button class="btn link" id="cn">تغيير الاسم المستعار</button>${demo || H.myCode() ? '' : '<button class="btn link" id="rsL">🔑 لدي حساب آخر برمز</button>'}</div>
     <div id="rsSlot"></div>
@@ -730,27 +722,14 @@ function renderMe(msg) {
   if ($('cpC')) $('cpC').onclick = () => { const c = H.myCode(); (navigator.clipboard ? navigator.clipboard.writeText(c) : Promise.reject()).then(() => { $('cpC').textContent = '✓ نُسخ الرمز'; }).catch(() => prompt('انسخ رمزك:', c)); };
   if ($('rsL')) $('rsL').onclick = () => { $('rsL').hidden = true; $('rsSlot').innerHTML = restoreBox(true); wireRestore(); $('rsC').focus(); };
   renderRace(local.score);
-  if (ME && !ME.region && PRIV && PRIV.grade !== H.EXTERNAL) { H.setRegion(H.HOME_REGION).then(() => { ME.region = H.HOME_REGION; }).catch(() => {}); }
-  if ($('rf')) $('rf').onsubmit = async e => {
-    e.preventDefault(); const r = $('rg2').value; if (!r) { showMsg('اختر منطقتك.'); return; }
-    try { await H.setRegion(r); ME.region = r; ROWS = await H.board(); renderBoard(); renderMe({t:'تم حفظ منطقتك.'}); } catch (err) { console.error(err); showMsg('تعذّر الحفظ. (' + (err.code || err.message) + ')'); }
-  };
-  wireId();
-  if ($('pf')) $('pf').onsubmit = async e => {
-    e.preventDefault();
-    const id = readId(); if (id.err) { showMsg(id.err); return; }
-    $('pb').disabled = true;
-    const region = id.region; delete id.region;
-    try { await H.savePrivate(id); PRIV = id; if (region) { await H.setRegion(region).catch(() => {}); ME.region = region; } renderMe({t:'تم حفظ بياناتك. شكراً!'}); }
-    catch (err) { console.error(err); showMsg('تعذّر الحفظ، حاول مرة أخرى.'); $('pb').disabled = false; }
-  };
   $('ub').onclick = async () => {
     $('ub').disabled = true;
     try { await H.sync(true); ME = await H.myEntry(); ROWS = await H.board(); renderBoard(); renderMe({t:'تم تحديث نقاطك.'}); }
     catch (err) { console.error(err); renderMe({err:1,t:'تعذّر التحديث، حاول لاحقاً.'}); }
   };
   $('cn').onclick = () => {
-    const n = prompt('اكتب الاسم المستعار الجديد (الأسماء المقترحة تظهر فوراً، وغيرها يحتاج موافقة المعلم):', ME.nick);
+    let sug = ''; for (let i = 0; i < 30; i++) { sug = H.composeNick(FEM); if (!isTaken(sug)) break; }
+    const n = prompt('اسم جاهز جديد لك (يظهر فوراً)، أو امسحه واكتب اسمك (يظهر بعد موافقة المعلم):', sug);
     if (n == null) return;
     const c = H.cleanNick(n); if (c.length < 2 || c === ME.nick) return;
     H.join(c).then(async r => { ME = await H.myEntry() || r; ROWS = await H.board(); renderBoard(); renderMe({t: ME.approved ? 'تم تغيير الاسم، وهو ظاهر الآن في اللوحة.' : 'تم تغيير الاسم، وهو بانتظار موافقة المعلم.'}); })
@@ -783,7 +762,7 @@ if (!H.ready) {
     renderMe(); renderBoard(); seasonNote();
     // Keep the ranking live: any student's new points appear without reloading the page.
     H.watchBoard((rows, all) => {
-      ROWS = rows; if (all) { ALL = all; renderStars(); renderPlus(); } renderBoard(); drawSugg(false);
+      ROWS = rows; if (all) { ALL = all; renderStars(); renderPlus(); } renderBoard();
       if (ME) { const mine = rows.find(r => r.id === ME.id); if (mine) ME.score = mine.score; renderRace(H.computeScore().score); }
     }).catch(err => console.warn(err));
     // And send my own new points every 30 seconds while this page is open.

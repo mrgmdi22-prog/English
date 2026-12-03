@@ -333,7 +333,7 @@ export async function studentUid() {
   return u.uid;
 }
 
-export function cleanNick(s) { return String(s || '').replace(/\s+/g, ' ').trim().slice(0, 20); }
+export function cleanNick(s) { return String(s || '').replace(/\s+/g, ' ').trim().slice(0, 30); }
 /** A nickname compared without case or spaces ("Sky Hunter" = "skyhunter"). */
 export const nickKey = s => cleanNick(s).toLowerCase().replace(/\s+/g, '');
 /** Is this nickname already used by another approved player? Looks at EVERY approved player, not only this season's rows
@@ -362,7 +362,27 @@ export const REGIONS = ['العقيق', 'الباحة', 'بلجرشي', 'الم�
 /** Ready-made nicknames. One of these is shown on the board at once, without the teacher's approval
  *  (the teacher page copies this list to config/nicks, where firestore.rules reads it). */
 export const SUGGESTED = ["نسر العقيق", "صقر الباحة", "ذئب الجبال", "فهد الصحراء", "شبح الليل", "برق الشمال", "إعصار الجنوب", "ملك الكلمات", "سيد المفردات", "قناص النقاط", "صياد النجوم", "محارب الحروف", "فارس اللغة", "عاصفة رملية", "نجم الثانوية", "الرقم الصعب", "بطل التحدي", "الأسطورة", "الظل الصامت", "الذئب الأبيض", "النمر الأسود", "الصقر الذهبي", "الشهاب", "المذنّب", "الكوكب الأزرق", "نيزك", "بركان", "زلزال", "إعصار", "الرعد", "سهم النار", "درع الفولاذ", "القائد", "الجنرال", "الكابتن", "المحترف", "الخبير", "العبقري", "المخطط", "الداهية", "المستكشف", "الرحّالة", "البحّار", "الطيار", "رائد الفضاء", "حارس المجرة", "سيد الوقت", "صانع الأرقام", "الماسة", "الياقوتة السوداء", "الورقة الرابحة", "اللاعب رقم 1", "الهداف", "صانع الألعاب", "حارس المرمى", "الجناح الطائر", "المهاجم", "الفريق الأخضر", "السرعة القصوى", "التوربو", "النيترو", "محرك V8", "صقر الشفا", "سيد الطريق", "المستوى الأخير", "الزعيم الأخير", "ضربة قاضية", "كومبو", "الفوز الكبير", "أبو النقاط", "جبل السودة", "غيمة الباحة", "ضباب الجبال", "شلال العقيق", "نخلة الوادي", "ورد الطائف", "سدر الوادي", "عرعر الجبل", "قمة الشفا", "ريح الشمال", "ليل البادية", "سهيل", "الثريا", "الجوزاء", "نجم القطب", "القمر المكتمل", "شمس الظهيرة", "موج البحر", "المرجان", "اللؤلؤ", "العنقاء", "التنين", "الغريفين", "الأسد الجبلي", "الوشق", "الصقر الحر", "الشاهين", "العقاب", "الحصان الأصيل", "الخيل العربية", "Sky Hunter", "Night Falcon", "Desert Wolf", "Storm Rider", "Ghost Ninja", "Shadow Fox", "Iron Eagle", "Thunder Bolt", "Fire Hawk", "Ice Tiger", "Star Chaser", "Word Master", "Vocab King", "Grammar Boss", "Brain Storm", "Smart Shark", "Speedy Falcon", "Turbo Ace", "Nitro Boost", "Pixel Hero", "Code Breaker", "Level Up", "Final Boss", "Combo King", "Pro Player", "Top Scorer", "MVP Player", "Rocket Boy", "Space Ranger", "Galaxy Rider", "Moon Walker", "Comet Blaze", "Meteor Strike", "Solar Flare", "Night Rider", "Silver Arrow", "Red Dragon", "Blue Phoenix", "Black Jaguar", "White Wolf", "Alpha Leader", "Captain Alpha", "The Legend", "The Champion", "Victory Ace", "Quiz Ninja", "Lucky Star", "Quick Mind", "Sharp Eye", "Iron Will", "Steel Heart", "Brave Lion", "Wild Falcon", "Mountain Eagle", "Baha Falcon", "Aqiq Eagle", "Desert Storm", "Sand Tiger", "Palm Warrior", "Oasis King", "Falcon Pro", "Hawk Eye", "Eagle One", "Wolf Pack", "Lion Heart", "Early Bird", "Sun Rise", "Star Light", "Snow Storm", "Rain Maker", "Wind Runner", "Wave Rider", "Fast Track", "High Score", "Max Power", "Super Nova", "Mega Mind", "Ultra Brain", "Light Speed", "صقر السروات", "نجم العقيق", "فارس الباحة", "سفير الإنجليزية", "فارس المعرفة", "رحّال المعرفة", "صانع الأمجاد", "حامل الراية", "فخر الثانوية", "بطل الكلمات", "ملك القواعد", "سيد الأزمنة", "مهندس الجمل", "ربّان السفينة", "شعلة الأمل", "نجم الصباح", "ضوء الفجر", "سهم المعرفة", "صقر نجد", "نسر الحجاز", "رعد الجبال", "برق العقيق", "ليث الوادي", "القلم الذهبي", "العقل المبدع", "رائد التحدي", "الطموح", "المثابر", "الواثق", "قمة الطموح", "Word Wizard", "Grammar Guru", "Brave Falcon", "Golden Falcon", "Royal Falcon", "Star Pilot", "Sky Captain", "Mountain Lion", "Bright Mind", "Fast Learner", "Top Speaker", "Quiz Master", "Spelling Star", "Story Hero", "Peak Climber", "Future Leader", "True Champion", "Silver Hawk", "Swift Arrow", "Brave Heart", "Noble Knight", "Ocean Explorer", "Space Pilot", "Thunder Hawk", "Blue Falcon", "Victory Star", "Gold Medal", "Bright Star", "Desert Falcon", "Fluent Hero", "Zero Gravity", "Big Brain", "Mr Genius", "Shark Bite", "القرش", "الأخطبوط"];
-const isSuggested = n => SUGGESTED.includes(n);
+/* Composed nicknames (3 Dec 2026, Ahmed: the club is public now — a ready-made name = first word + second word + ordinal,
+   90 × 90 × 10 for boys and 90 × 90 × 10 for girls). Written once to config/nicks (a, af, b, c, cf) by the teacher page:
+   the rules approve such a name at once, like the old suggested list. */
+export const NICK_A = ["صقر", "نسر", "شاهين", "باز", "عقاب", "أسد", "ليث", "فهد", "نمر", "جواد", "مهر", "فارس", "بطل", "قائد", "رائد", "حارس", "رحّال", "مستكشف", "ملّاح", "قبطان", "نجم", "شهاب", "قمر", "بدر", "هلال", "كوكب", "مذنّب", "سهيل", "برق", "رعد", "غيث", "سحاب", "ضباب", "نسيم", "إعصار", "موج", "بحر", "نهر", "جبل", "طود", "صخر", "وادي", "سهم", "سيف", "رمح", "درع", "حصن", "برج", "قنديل", "مصباح", "فجر", "صباح", "ضياء", "نور", "شعاع", "ألماس", "ياقوت", "مرجان", "لؤلؤ", "ذهب", "كنز", "مفتاح", "كتاب", "قلم", "حكيم", "مبدع", "مخترع", "راصد", "سفير", "دليل", "مرشد", "ربّان", "طيّار", "فلكي", "عدّاء", "سبّاح", "متسلق", "بحّار", "غوّاص", "سنديان", "صنوبر", "نخل", "عرعر", "أرز", "مطر", "وميض", "مدار", "أفق", "سراج", "جناح"];
+export const NICK_AF = ["نجمة", "غزالة", "مهرة", "فرس", "ظبية", "مهاة", "حمامة", "يمامة", "قطاة", "نحلة", "فراشة", "عصفورة", "لبؤة", "زهرة", "فلّة", "نرجسة", "زنبقة", "سوسنة", "خزامى", "أقحوانة", "نخلة", "أرزة", "سروة", "رمّانة", "شجرة", "ياقوتة", "زمرّدة", "فيروزة", "مرجانة", "لؤلؤة", "ماسة", "جوهرة", "درّة", "عقيقة", "سحابة", "مزنة", "ديمة", "نسمة", "قطرة", "ومضة", "بارقة", "إشراقة", "منارة", "مشكاة", "بوصلة", "سفينة", "راية", "ريشة", "روضة", "ربوة", "تلّة", "صخرة", "حديقة", "كوكبة", "قمرية", "رحّالة", "مستكشفة", "رائدة", "قائدة", "فارسة", "بطلة", "حارسة", "ملّاحة", "سفيرة", "مرشدة", "راصدة", "فلكية", "مخترعة", "عدّاءة", "سبّاحة", "متسلقة", "غوّاصة", "بحّارة", "أميرة", "ملكة", "بسمة", "أمنية", "فكرة", "حكاية", "قصيدة", "لوحة", "موهبة", "عبقرية", "نابغة", "قافلة", "عنقاء", "سارية", "دانة", "هالة", "أيكة"];
+export const NICK_B = ["السراة", "الجنوب", "الشمال", "المشرق", "المغرب", "الحجاز", "نجد", "تهامة", "الباحة", "الطائف", "أبها", "العُلا", "الصحراء", "البادية", "الواحة", "الشواهق", "القمم", "الهضاب", "الوديان", "السهول", "الغابة", "المرافئ", "المحيط", "الخليج", "الساحل", "الجزيرة", "الشاطئ", "الأمواج", "السماء", "المدى", "السَّحَر", "الأقاصي", "الضحى", "الأصيل", "الليل", "النجوم", "المجرّة", "الفضاء", "الأنواء", "الثريا", "الشمس", "الشروق", "الغروب", "الغيم", "السيول", "الربيع", "الشتاء", "الخريف", "الصيف", "الرياح", "العاصفة", "الندى", "الأعالي", "البراري", "الثلج", "السنابل", "المرتفعات", "الكثبان", "البساتين", "السدر", "الزيتون", "الورد", "الريحان", "الياسمين", "الكادي", "الحكمة", "المعرفة", "العلم", "الإبداع", "الأمل", "العزم", "الهمّة", "المجد", "الشجاعة", "الوفاء", "النصر", "الفوز", "التحدي", "المغامرة", "الرحلة", "الطريق", "الدروب", "الكلمات", "الحروف", "القصص", "المكتبات", "اللغات", "الأسوار", "القلاع", "الأبطال"];
+export const NICK_C = ["الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن", "التاسع", "العاشر"];
+export const NICK_CF = ["الأولى", "الثانية", "الثالثة", "الرابعة", "الخامسة", "السادسة", "السابعة", "الثامنة", "التاسعة", "العاشرة"];
+const k3 = w => w.replace(/^ال/, '').replace(/[\u064B-\u0652\u0651]/g, '').replace(/[ةى]$/, '').slice(0, 3);
+/** A random composed nickname; fem = for a girl. Pairs whose two words share a root («قمر القمر») are skipped. */
+export function composeNick(fem) {
+  const a = fem ? NICK_AF : NICK_A, c = fem ? NICK_CF : NICK_C, r = l => l[Math.floor(Math.random() * l.length)];
+  for (let i = 0; i < 20; i++) { const x = r(a), y = r(NICK_B); if (k3(x) !== k3(y)) return x + ' ' + y + ' ' + r(c); }
+  return r(a) + ' ' + NICK_B[0] + ' ' + r(c);
+}
+/** Is n a composed nickname (right word in each place, ordinal agreeing with the first word)? */
+export function isComposed(n) {
+  const p = String(n || '').split(' ');
+  return p.length === 3 && NICK_B.includes(p[1]) && ((NICK_A.includes(p[0]) && NICK_C.includes(p[2])) || (NICK_AF.includes(p[0]) && NICK_CF.includes(p[2])));
+}
+const isSuggested = n => SUGGESTED.includes(n) || isComposed(n);
 export function cleanText(s, max) { return String(s || '').replace(/\s+/g, ' ').trim().slice(0, max); }
 
 /** My private record, or null. */
@@ -779,8 +799,9 @@ export async function syncSuggested() {
   const { fs, TD: D } = await load();
   const ref = fs.doc(D, 'config', 'nicks'), snap = await fs.getDoc(ref);
   const cur = snap.exists() ? snap.data().list || [] : [];
-  if (cur.length === SUGGESTED.length && cur.every((x, i) => x === SUGGESTED[i])) return false;
-  await fs.setDoc(ref, { list: SUGGESTED });
+  const d = snap.exists() ? snap.data() : {}, same = (x, y) => (x || []).length === y.length && y.every((v, i) => v === x[i]);
+  if (same(cur, SUGGESTED) && same(d.a, NICK_A) && same(d.af, NICK_AF) && same(d.b, NICK_B) && same(d.c, NICK_C) && same(d.cf, NICK_CF)) return false;
+  await fs.setDoc(ref, { list: SUGGESTED, a: NICK_A, af: NICK_AF, b: NICK_B, c: NICK_C, cf: NICK_CF });
   return true;
 }
 /** Teacher: every student's recovery code, keyed by uid. */
