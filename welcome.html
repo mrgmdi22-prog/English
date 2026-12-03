@@ -51,6 +51,8 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffc94d;outline-offset:2p
 .gg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .gg button{min-height:60px;border:2.5px solid var(--line);border-radius:18px;background:#f7fbff;color:var(--ink);font:800 1.3rem var(--ar);cursor:pointer}
 .gg button[aria-pressed="true"]{border-color:var(--blue);background:#eef5ff;box-shadow:0 4px 0 var(--blue);color:#134a96}
+.kdb{display:flex;align-items:center;gap:12px;background:#FFD23F;border:3px solid #1c2b4a;border-radius:22px;box-shadow:3px 4px 0 #1c2b4a;padding:12px 16px;color:#1c2b4a;text-decoration:none}
+.kdb[hidden]{display:none}.kdb .i{font-size:2.6rem;line-height:1}.kdb b{display:block;font-size:1.3rem}.kdb small{font-size:1.05rem;font-weight:700}
 </style>
 <link rel="stylesheet" href="assets/brand.css?v=5"><script src="assets/brand.js?v=2"></script>
 <link rel="stylesheet" href="assets/vivid.css?v=7">
@@ -58,6 +60,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffc94d;outline-offset:2p
 <body class="b-welcome v-soft">
 <main class="wrap">
   <div class="brand"><span data-bi="chat" data-bs="56"></span><div><b>نادي اللغة الإنجليزية</b><small>English Club</small></div></div>
+  <a class="kdb" id="kdb" href="kids/index.html" hidden><span class="i">🦁</span><span><b id="kdbT">هل أنت من نادي البراعم؟</b><small>اضغط هنا لترجع إلى صفحتك</small></span></a>
   <div class="steps" aria-hidden="true"><span class="on">١ أهلاً بك</span><span>٢ هندسة مساري</span></div>
   <div><h1 data-bunder="coral" data-bw="220" style="display:inline-block" id="h1">أهلاً بك في النادي</h1><p class="lead">تحدٍّ صغير كل يوم، ونقاط ترفعك إلى القمة.</p></div>
   <div class="cp2"><span class="cp on"><span class="i">🎓</span><b>نادي اللغة الإنجليزية</b><small>للشباب والفتيات والكبار</small></span>
@@ -80,6 +83,9 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffc94d;outline-offset:2p
   var next = '';
   try { var n = new URLSearchParams(location.search).get('next') || ''; next = /^\/(?!\/)/.test(n) ? n : ''; } catch (e) {}
   if (next) document.getElementById('skip').href = next;
+  try { var km = JSON.parse(localStorage.getItem('kd-me') || 'null');
+    if (km || localStorage.getItem('kd-jr')) { document.getElementById('kdb').hidden = false;
+      if (km && km.n) document.getElementById('kdbT').textContent = (km.g === 'f' ? 'أنتِ من نادي البراعم يا ' : 'أنت من نادي البراعم يا ') + String(km.n).replace(/[<>]/g, '') + '؟'; } } catch (e) {}
   var nm = document.getElementById('nm'), er = document.getElementById('er'), g = '';
   try { nm.value = localStorage.getItem('club-name') || localStorage.getItem('club-nick-c') || ''; g = localStorage.getItem('club-g') || ''; } catch (e) {}
   var gb = document.querySelectorAll('.gg button');

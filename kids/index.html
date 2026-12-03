@@ -211,7 +211,8 @@ footer{text-align:center;color:var(--muted);font-size:.95rem;margin-top:26px}
 .jlion{font-size:4.4rem;line-height:1;animation:hop 1.8s ease-in-out infinite;filter:drop-shadow(0 6px 0 rgba(42,36,64,.15));flex:none}
 .jsay{position:relative;flex:1;background:#fff;border:3px solid var(--ink);border-radius:22px;padding:8px 12px;font-size:1.05rem;line-height:1.45;margin-bottom:26px;box-shadow:3px 3px 0 var(--ink)}
 .jsay::after{content:"";position:absolute;bottom:14px;right:-13px;width:18px;height:18px;background:#fff;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(-45deg)}
-.jsay b{display:block;font-size:1.2rem}.jsay .nx{display:inline-block;margin-top:4px;background:#FFF3C4;border:2px dashed #D99A00;border-radius:12px;padding:0 10px;font-weight:800}
+.jsay b{display:block;font-size:1.2rem}
+.jsay .jnm{all:unset;cursor:pointer;display:inline-block;margin:2px 0 4px;background:#EAF4FF;border:2px solid var(--ink);border-radius:999px;padding:0 10px;font-weight:800;font-size:.95rem}.jsay .nx{display:inline-block;margin-top:4px;background:#FFF3C4;border:2px dashed #D99A00;border-radius:12px;padding:0 10px;font-weight:800}
 .jtrail{position:relative;background:rgba(255,255,255,.9);border-top:3px solid var(--ink);padding:10px 10px 8px}
 .tls{display:flex;align-items:center;justify-content:center}
 .tl{position:relative;width:46px;height:46px;flex:none;border-radius:50%;border:3px solid var(--ink);background:var(--t);display:grid;place-items:center;font-size:1.55rem;line-height:1}
@@ -1150,7 +1151,7 @@ function journeyMap(){
         <g font-size="18"><text x="300" y="186">🌳</text><text x="40" y="220">🌷</text><text x="340" y="232">🌼</text><text x="208" y="166">🚩</text></g>
       </svg>
       <div class="jttl"><h1>مسيرة البطل</h1><span class="en">Hero Journey</span>${PL?`<span class="pathchip">${PATHS[PL.p].ic} ${PATHS[PL.p].ar}</span>`:''}</div>
-      <div class="jstage"><span class="jlion" aria-hidden="true">🦁</span><div class="jsay"><b>${hi} <span class="nw">${esc(callYa())}! 👋</span></b>${allDone?'أنهيت المسيرة كلها! 🏆':done?'هيا نكمل من حيث توقفنا':'هيا نبدأ مغامرة الإنجليزية'}<span class="nx"><span class="nw">${c.ic} المحطة ${cur+1}:</span> ${esc(c.ar)}</span></div></div>
+      <div class="jstage"><span class="jlion" aria-hidden="true">🦁</span><div class="jsay"><b>${hi} <span class="nw">${esc(callYa())}! 👋</span></b><button type="button" class="jnm" id="jNm">${ME.n?'✏️ غيّر اسمي':'✏️ اكتب اسمك'}</button><br>${allDone?'أنهيت المسيرة كلها! 🏆':done?'هيا نكمل من حيث توقفنا':'هيا نبدأ مغامرة الإنجليزية'}<span class="nx"><span class="nw">${c.ic} المحطة ${cur+1}:</span> ${esc(c.ar)}</span></div></div>
       <div class="jtrail"><div class="tls">${trail}</div><div class="jstat"><span>🚩 ${done} / ${ST.length}</span><span>⭐ ${STARS}</span><span>🎁 ${stk}</span></div></div>
     </div>
     <button class="jgo" data-go="${cur}"><span>${allDone?'🏆 اجمع ⭐⭐⭐ في كل محطة':'خطوتك التالية ▶'}<small><span class="nw">${c.ic} المحطة ${cur+1}: ${esc(c.ar)}</span> <span class="nw">· ${LANDS[curL].ic} ${LANDS[curL].ar}</span></small></span><span class="ic">${c.ic}</span></button>
@@ -1174,6 +1175,7 @@ function journeyMap(){
   $('app').querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{const i=+b.dataset.st;if(jOpen(i))station(i);else jLocked(i);});
   $('app').querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>chest(+b.dataset.ch));
   $('app').querySelector('[data-go]').onclick=()=>station(cur);
+  if($('jNm'))$('jNm').onclick=()=>askName(()=>journeyMap());
   $('app').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.dataset.x==='all'?allSections():b.dataset.x==='bag'?bag():b.dataset.x==='adv'?jAdvanced():b.dataset.x==='crd'?myCards():open('stk'));
   $('app').querySelectorAll('[data-rv]').forEach(b=>b.onclick=()=>{const v=b.dataset.rv;
     if(['spl','spl2','ord','grm','opp'].includes(v))return open(v);
