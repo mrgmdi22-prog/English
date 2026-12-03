@@ -159,7 +159,7 @@ small{color:#625d7d}
 <div class="wrap">
   <a href="index.html">→ الرئيسية</a>
   <h1>سياسة الخصوصية</h1>
-  <small>تطبيق English Club · نادي اللغة الإنجليزية — آخر تحديث: 15 نوفمبر 2026</small>
+  <small>تطبيق English Club · نادي اللغة الإنجليزية — آخر تحديث: 3 ديسمبر 2026</small>
 
   <div class="card">
     <h2>باختصار</h2>
@@ -171,14 +171,14 @@ small{color:#625d7d}
     <h2>الروابط الخارجية والخطوط</h2>
     <p>تُحمَّل الخطوط من خدمة Google Fonts، وقد يفتح التطبيق مواقع خارجية عند ضغطك روابطها (مثل القواميس). لهذه المواقع سياسات خصوصية خاصة بها.</p>
     <h2>الأطفال</h2>
-    <p>التطبيق موجّه للمتعلمين من سن 13 فما فوق، ولا يجمع بيانات من أي مستخدم.</p>
+    <p>التطبيق للمتعلمين من جميع الأعمار، ومنهم الأطفال بإشراف أهلهم. لا يطلب تسجيلاً ولا يجمع أي بيانات من أي مستخدم، صغيراً كان أو كبيراً، ولا يعرض إعلانات.</p>
     <h2>التواصل</h2>
     <p>إعداد: <b>أ. أحمد بن سالم</b> — معلم اللغة الإنجليزية. للاستفسار: <a href="mailto:mr.gmdi22@gmail.com" dir="ltr">mr.gmdi22@gmail.com</a></p>
   </div>
 
   <div class="card en" dir="ltr">
     <h1 style="font-size:1.6rem">Privacy Policy</h1>
-    <small>English Club app — last updated 15 November 2026</small>
+    <small>English Club app — last updated 3 December 2026</small>
     <h2>In short</h2>
     <p><b>The app does not collect, store or share any personal data.</b> There is no sign-up, no account, no ads and no tracking.</p>
     <h2>Your progress</h2>
@@ -188,7 +188,7 @@ small{color:#625d7d}
     <h2>External links and fonts</h2>
     <p>Fonts are loaded from Google Fonts, and links you tap (for example dictionaries) open external websites, which have their own privacy policies.</p>
     <h2>Children</h2>
-    <p>The app is intended for learners aged 13 and over and collects no data from any user.</p>
+    <p>The app is for learners of all ages, including children under their parents' supervision. It needs no sign-up, collects no data from any user, child or adult, and shows no ads.</p>
     <h2>Contact</h2>
     <p>Ahmed Ben Salim, English teacher — <a href="mailto:mr.gmdi22@gmail.com">mr.gmdi22@gmail.com</a></p>
   </div>
