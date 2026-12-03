@@ -12,24 +12,26 @@
    PICTURE: أربعة رموز (عين، أذن، كتاب، يد) في البداية، وبطاقة النتيجة الملوّنة في النهاية
    COLOUR and TYPE: أرضية فاتحة، أزرق هادئ رئيسي، لون لكل أسلوب؛ خط Cairo بأحجام كبيرة
    LAYOUT: عمود واحد مركزي، سؤال في كل شاشة، تبويبات للنتائج المفصّلة */
-:root{color-scheme:light dark;
---bg:light-dark(#fbfdff,#111821);--card:light-dark(#fff,#1a2330);--ink:light-dark(#1c2733,#e9eef5);
---mute:light-dark(#566577,#a7b4c3);--line:light-dark(#d9e3ee,#2b3746);--main:light-dark(#2d6cdf,#82b1ff);
---soft:light-dark(#e9f1fd,#1f2e45);
---V:light-dark(#2d6cdf,#82b1ff);--A:light-dark(#0c8c78,#5cd4bf);--R:light-dark(#c0651c,#f2aa6b);--K:light-dark(#2e9a58,#6fd69a);
---Vs:light-dark(#e8f0fd,#1d2c45);--As:light-dark(#e2f6f2,#173430);--Rs:light-dark(#fcefe3,#3a2a1c);--Ks:light-dark(#e6f6ea,#1b3324)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;
+--bg:#fbfdff;--card:#fff;--ink:#1c2733;
+--mute:#566577;--line:#d9e3ee;--main:#2d6cdf;
+--soft:#e9f1fd;
+--V:#2d6cdf;--A:#0c8c78;--R:#c0651c;--K:#2e9a58;
+--Vs:#e8f0fd;--As:#e2f6f2;--Rs:#fcefe3;--Ks:#e6f6ea}
+:root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.85 Cairo,Tahoma,sans-serif;overflow-x:clip}
 .wc{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 .wc svg{position:absolute;width:100%;height:100%}
-.wc ellipse{opacity:light-dark(.55,.18)}
+.wc ellipse{opacity:.55}
 .brush{display:block;width:min(340px,70%);height:18px;margin:-4px 0 10px}
-.card{background:light-dark(#ffffffe8,#1a2330ee)!important;backdrop-filter:blur(2px)}
+.card{background:#ffffffe8!important;backdrop-filter:blur(2px)}
 .wrap{max-width:860px;margin:0 auto;padding:clamp(18px,4vw,44px) max(4vw,12px) 50px}
 h1{font-size:clamp(28px,5vw,42px);line-height:1.35;margin:0 0 4px;font-weight:800;text-wrap:balance}
-.sub{color:var(--mute);margin:0 0 20px;font-size:19px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,38px);box-shadow:0 12px 34px light-dark(#1d3a6612,#0006)}
+.sub{color:#2b3a4e;margin:0 0 20px;font-size:20px;font-weight:600}
+.head{background:#ffffffd9;border-radius:22px;padding:16px 20px 10px;margin-bottom:16px;box-shadow:0 6px 20px #1d3a6610}
+.head .sub{margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,38px);box-shadow:0 12px 34px #1d3a6612}
 svg.ic{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:4px 0 22px}
 .four div{background:radial-gradient(circle at 40% 35%,color-mix(in srgb,var(--c) 22%,transparent),var(--s) 70%);border-radius:58% 42% 52% 48%/48% 56% 44% 52%!important;color:var(--c);border-radius:18px;padding:16px 8px 10px;text-align:center;font-weight:700;font-size:16px;line-height:1.5}
@@ -43,20 +45,20 @@ input{font:18px Cairo,sans-serif;width:100%;max-width:420px;padding:10px 14px;bo
 .cnt{margin-inline-start:auto;color:var(--mute);font-weight:700}
 .dots{display:flex;gap:5px;margin:0 0 20px}
 .dots i{flex:1;height:8px;border-radius:99px;background:var(--line);transition:background .3s}
-.dots i.d{background:linear-gradient(90deg,#3f7fe8,#2bb3a6)}.dots i.c{background:light-dark(#9dbcf0,#40618f)}
+.dots i.d{background:linear-gradient(90deg,#3f7fe8,#2bb3a6)}.dots i.c{background:#9dbcf0}
 .q{font-size:clamp(22px,3.6vw,27px);font-weight:800;line-height:1.6;margin:0 0 4px;text-wrap:balance}
 .hint{color:var(--mute);font-size:16px;margin:0 0 16px}
 .opt{display:flex;gap:14px;align-items:center;width:100%;text-align:start;font:600 18px/1.7 Cairo,sans-serif;color:inherit;background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 12px;cursor:pointer;min-height:62px;transition:transform .15s,border-color .15s}
 .opt:hover{border-color:var(--main)}.opt:active{transform:scale(.98)}
 .opt .lt{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--soft);color:var(--main);font-weight:800}
-.opt[aria-pressed=true]{border-color:var(--main);background:radial-gradient(ellipse at 90% 50%,light-dark(#cfe2ff,#25406a),var(--soft) 70%)}
-.opt[aria-pressed=true] .lt{background:var(--main);color:light-dark(#fff,#0f1722)}
+.opt[aria-pressed=true]{border-color:var(--main);background:radial-gradient(ellipse at 90% 50%,#cfe2ff,var(--soft) 70%)}
+.opt[aria-pressed=true] .lt{background:var(--main);color:#fff}
 :focus-visible{outline:3px solid var(--main);outline-offset:2px}
 .cheer{min-height:1.9em;color:var(--A);font-weight:700;text-align:center;margin:4px 0 0}
 .nav{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;margin-top:14px}
-.btn{font:700 18px Cairo,sans-serif;border-radius:14px;padding:10px 28px;min-height:52px;cursor:pointer;border:2px solid var(--main);background:var(--main);color:light-dark(#fff,#0f1722)}
+.btn{font:700 18px Cairo,sans-serif;border-radius:14px;padding:10px 28px;min-height:52px;cursor:pointer;border:2px solid var(--main);background:var(--main);color:#fff}
 .btn.ghost{background:transparent;color:var(--main)}
-.hero{background:radial-gradient(ellipse at 85% 20%,color-mix(in srgb,var(--c) 26%,transparent),transparent 55%),radial-gradient(ellipse at 10% 90%,light-dark(#ffe9a8,#3a3218),transparent 50%),var(--s);border-radius:20px;padding:clamp(18px,3vw,28px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.hero{background:radial-gradient(ellipse at 85% 20%,color-mix(in srgb,var(--c) 26%,transparent),transparent 55%),radial-gradient(ellipse at 10% 90%,#ffe9a8,transparent 50%),var(--s);border-radius:20px;padding:clamp(18px,3vw,28px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
 .hero .big{border-radius:56% 44% 50% 50%/50% 58% 42% 50%!important;box-shadow:0 0 0 8px color-mix(in srgb,var(--c) 15%,transparent);width:clamp(70px,12vw,104px);height:clamp(70px,12vw,104px);color:var(--c);background:var(--card);border-radius:50%;padding:16px;animation:pop .6s ease-out}
 @keyframes pop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
 .hero h2{font-size:clamp(24px,4.4vw,34px);line-height:1.4;margin:0;color:var(--c)}
@@ -70,7 +72,7 @@ h3.sec{font-size:24px;margin:30px 0 12px}
 .row .n{text-align:left;font-variant-numeric:tabular-nums}
 .pills{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
 .pill{font:700 17px Cairo,sans-serif;border-radius:99px;padding:6px 18px;min-height:46px;border:2px solid var(--c);background:transparent;color:var(--c);cursor:pointer}
-.pill[aria-selected=true]{background:var(--c);color:light-dark(#fff,#111821)}
+.pill[aria-selected=true]{background:var(--c);color:#fff}
 .box{background:var(--s);border-radius:18px;padding:18px 20px;margin:0 0 14px}
 .box h4{margin:0 0 6px;font-size:20px;color:var(--c)}
 .box p{margin:0}
@@ -98,9 +100,9 @@ ol.plan li{grid-template-columns:minmax(0,1fr);gap:2px}}
 <div class="wc" aria-hidden="true"><svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice"><defs><filter id="wf" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="90"/><feGaussianBlur stdDeviation="14"/></filter></defs><g filter="url(#wf)">
 <ellipse cx="120" cy="90" rx="260" ry="170" fill="#9cc6ff"/><ellipse cx="900" cy="140" rx="230" ry="160" fill="#ffd66b"/><ellipse cx="860" cy="560" rx="200" ry="230" fill="#8fe0cf"/><ellipse cx="90" cy="640" rx="210" ry="180" fill="#ffc08a"/><ellipse cx="520" cy="960" rx="320" ry="150" fill="#b4e6a4"/></g></svg></div>
 <main class="wrap">
-<h1>ما أسلوبك في التعلّم؟</h1>
+<header class="head"><h1>ما أسلوبك في التعلّم؟</h1>
 <svg class="brush" viewBox="0 0 340 18" preserveAspectRatio="none" aria-hidden="true"><path d="M6 11c60-7 130-8 200-5s90 4 128-1" fill="none" stroke="#ffcf4d" stroke-width="9" stroke-linecap="round" opacity=".8"/><path d="M20 13c80-5 170-6 300-3" fill="none" stroke="#ff9a4a" stroke-width="3" stroke-linecap="round" opacity=".55"/></svg>
-<p class="sub">اكتشف نمطك، ثم اعرف كيف تستثمره في تعلّم اللغة الإنجليزية</p>
+<p class="sub">اكتشف نمطك، ثم اعرف كيف تستثمره في تعلّم اللغة الإنجليزية</p></header>
 <div class="card" id="app"></div>
 <p class="foot">أسئلة مؤلفة على نموذج VARK لأساليب التعلم (نيل فلمنغ) · إعداد: أحمد بن سالم</p>
 </main>
