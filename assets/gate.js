@@ -5,22 +5,23 @@
   // Load the site-wide sound effects on every page (assets/sfx.js).
   try { var me0 = document.currentScript && document.currentScript.src;
     if (me0) { var sx = document.createElement('script'); sx.src = new URL('sfx.js?v=12', me0).href; document.head.appendChild(sx); } } catch (e) {}
-  // Kids Club way back (3 Dec 2026, Ahmed: a child who left نادي البراعم by mistake must find his page again):
-  // on a device that has Kids Club progress (kd-me / kd-jr), every main-club page shows a pill «🦁 ارجع إلى نادي البراعم».
+  // Kids Club way back (3 Dec 2026, Ahmed: «ضع أيقونة شبل صغيرة في موقع الكبار لتساعد الطفل للعودة إلى نادي البراعم»):
+  // a small round lion-cub icon (the Kids Club app icon) fixed at the top-left of every main-club page → kids/.
   try {
-    var kid = localStorage.getItem('kd-me') || localStorage.getItem('kd-jr'), me1 = document.currentScript && document.currentScript.src;
-    if (kid && me1 && !sessionStorage.getItem('kd-pill-x')) {
-      var kurl = new URL('../kids/index.html', me1).href;
+    var me1 = document.currentScript && document.currentScript.src;
+    if (me1 && !/teacher/.test(location.pathname)) {
+      var kurl = new URL('../kids/index.html', me1).href, kimg = new URL('icons/kids-192.png?v=2', me1).href;
       var put = function(){
         if (document.getElementById('kdBack')) return;
         var st = document.createElement('style');
-        st.textContent = '#kdBack{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:8px;z-index:9990;display:flex;align-items:center;gap:2px;background:#FFD23F;border:3px solid #1c2b4a;border-radius:999px;box-shadow:2px 3px 0 #1c2b4a;font:800 1.05rem "Tajawal","Segoe UI",Tahoma,sans-serif;direction:rtl}'
-          + '#kdBack a{color:#1c2b4a;text-decoration:none;padding:6px 6px 6px 12px;white-space:nowrap}#kdBack button{all:unset;cursor:pointer;color:#1c2b4a;font-size:.95rem;padding:6px 10px 6px 6px;opacity:.7}'
-          + '@media print{#kdBack{display:none}}';
+        st.textContent = '#kdBack{position:fixed;top:44%;opacity:.95;left:max(4px,env(safe-area-inset-left,0px));z-index:9990;display:flex;flex-direction:column;align-items:center;text-decoration:none;-webkit-tap-highlight-color:transparent}'
+          + '#kdBack img{width:42px;height:42px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 3px 10px rgba(28,43,74,.28);background:#ffd23f;display:block}'
+          + '#kdBack span{margin-top:-7px;background:#FFD23F;border:2px solid #1c2b4a;border-radius:999px;padding:0 7px;font:800 .72rem/1.35 "Tajawal","Segoe UI",Tahoma,sans-serif;color:#1c2b4a;white-space:nowrap}'
+          + '#kdBack:active img{transform:scale(.92)}@media print{#kdBack{display:none}}';
         document.head.appendChild(st);
-        var d = document.createElement('div'); d.id = 'kdBack';
-        d.innerHTML = '<a href="' + kurl + '">🦁 ارجع إلى نادي البراعم</a><button type="button" aria-label="إخفاء">✕</button>';
-        d.querySelector('button').onclick = function(){ try { sessionStorage.setItem('kd-pill-x', '1'); } catch (e) {} d.remove(); };
+        var d = document.createElement('a'); d.id = 'kdBack'; d.href = kurl;
+        d.setAttribute('aria-label', 'نادي البراعم: ارجع إلى صفحة الأطفال'); d.title = 'نادي البراعم';
+        d.innerHTML = '<img src="' + kimg + '" alt=""><span>البراعم</span>';
         document.body.appendChild(d);
       };
       if (document.body) put(); else document.addEventListener('DOMContentLoaded', put);
