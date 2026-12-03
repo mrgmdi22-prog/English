@@ -48,6 +48,9 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffc94d;outline-offset:2p
 .cp .i{font-size:2.2rem;line-height:1}.cp b{font-size:1.1rem}.cp small{font-size:.95rem;color:var(--muted)}
 .cp.on{border-color:var(--blue);background:#eef5ff;box-shadow:0 4px 0 var(--blue)}
 @media (max-width:400px){.cp2{grid-template-columns:1fr}}
+.gg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gg button{min-height:60px;border:2.5px solid var(--line);border-radius:18px;background:#f7fbff;color:var(--ink);font:800 1.3rem var(--ar);cursor:pointer}
+.gg button[aria-pressed="true"]{border-color:var(--blue);background:#eef5ff;box-shadow:0 4px 0 var(--blue);color:#134a96}
 </style>
 <link rel="stylesheet" href="assets/brand.css?v=5"><script src="assets/brand.js?v=2"></script>
 <link rel="stylesheet" href="assets/vivid.css?v=7">
@@ -56,10 +59,12 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffc94d;outline-offset:2p
 <main class="wrap">
   <div class="brand"><span data-bi="chat" data-bs="56"></span><div><b>نادي اللغة الإنجليزية</b><small>English Club</small></div></div>
   <div class="steps" aria-hidden="true"><span class="on">١ أهلاً بك</span><span>٢ هندسة مساري</span></div>
-  <div><h1 data-bunder="coral" data-bw="220" style="display:inline-block">أهلاً بك في النادي</h1><p class="lead">تحدٍّ صغير كل يوم، ونقاط ترفعك إلى القمة.</p></div>
+  <div><h1 data-bunder="coral" data-bw="220" style="display:inline-block" id="h1">أهلاً بك في النادي</h1><p class="lead">تحدٍّ صغير كل يوم، ونقاط ترفعك إلى القمة.</p></div>
   <div class="cp2"><span class="cp on"><span class="i">🎓</span><b>نادي اللغة الإنجليزية</b><small>للشباب والفتيات والكبار</small></span>
     <a class="cp" href="kids/index.html"><span class="i">🦁</span><b>نادي البراعم</b><small>للأطفال حتى الصف الرابع</small></a></div>
-  <form class="who" id="wf"><label for="nm">بماذا نناديك؟</label>
+  <form class="who" id="wf"><b style="font-size:1.25rem">أنا:</b>
+    <div class="gg" role="group" aria-label="أنا"><button type="button" data-g="m" aria-pressed="false">👦 شاب</button><button type="button" data-g="f" aria-pressed="false">👧 فتاة</button></div>
+    <label for="nm" id="nmL">بماذا نناديك؟</label>
     <input id="nm" type="text" maxlength="20" autocomplete="given-name" placeholder="اسمك الأول أو لقبك">
     <p class="hint">لا تسجيل ولا كلمة سر. الاسم للترحيب بك فقط، ويبقى في جهازك.</p><p class="err" id="er" hidden></p></form>
   <section class="card">
@@ -75,12 +80,26 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffc94d;outline-offset:2p
   var next = '';
   try { var n = new URLSearchParams(location.search).get('next') || ''; next = /^\/(?!\/)/.test(n) ? n : ''; } catch (e) {}
   if (next) document.getElementById('skip').href = next;
-  var nm = document.getElementById('nm'), er = document.getElementById('er');
-  try { nm.value = localStorage.getItem('club-name') || localStorage.getItem('club-nick-c') || ''; } catch (e) {}
+  var nm = document.getElementById('nm'), er = document.getElementById('er'), g = '';
+  try { nm.value = localStorage.getItem('club-name') || localStorage.getItem('club-nick-c') || ''; g = localStorage.getItem('club-g') || ''; } catch (e) {}
+  var gb = document.querySelectorAll('.gg button');
+  function setG(v){
+    g = v; er.hidden = true;
+    for (var i = 0; i < gb.length; i++) gb[i].setAttribute('aria-pressed', String(gb[i].getAttribute('data-g') === g));
+    var f = g === 'f';
+    document.getElementById('h1').textContent = f ? 'أهلاً بكِ في النادي' : 'أهلاً بك في النادي';
+    document.getElementById('nmL').textContent = f ? 'بماذا نناديكِ؟' : 'بماذا نناديك؟';
+    nm.placeholder = f ? 'اسمكِ الأول أو لقبكِ' : 'اسمك الأول أو لقبك';
+    document.getElementById('go').textContent = f ? 'هيّا نصمّم مساركِ ←' : 'هيّا نصمّم مسارك ←';
+    document.getElementById('skip').textContent = f ? 'ادخلي الموقع مباشرة' : 'ادخل الموقع مباشرة';
+  }
+  for (var i = 0; i < gb.length; i++) gb[i].onclick = function(){ setG(this.getAttribute('data-g')); };
+  if (g) setG(g);
   function save(){
+    if (g !== 'm' && g !== 'f') { er.textContent = 'اختر أولاً: شاب أو فتاة.'; er.hidden = false; gb[0].focus(); return false; }
     var v = nm.value.replace(/\s+/g, ' ').trim().slice(0, 20);
-    if (v.length < 2) { er.textContent = 'اكتب اسمك أولاً (حرفان على الأقل).'; er.hidden = false; nm.focus(); return false; }
-    try { localStorage.setItem('club-name', v); localStorage.setItem('club-reg', '1'); } catch (e) {}
+    if (v.length < 2) { er.textContent = g === 'f' ? 'اكتبي اسمكِ أولاً (حرفان على الأقل).' : 'اكتب اسمك أولاً (حرفان على الأقل).'; er.hidden = false; nm.focus(); return false; }
+    try { localStorage.setItem('club-name', v); localStorage.setItem('club-g', g); localStorage.setItem('club-reg', '1'); } catch (e) {}
     return true;
   }
   nm.addEventListener('input', function(){ er.hidden = true; });

@@ -6,7 +6,8 @@
   try { var me0 = document.currentScript && document.currentScript.src;
     if (me0) { var sx = document.createElement('script'); sx.src = new URL('sfx.js?v=12', me0).href; document.head.appendChild(sx); } } catch (e) {}
   var ok = true;
-  try { ok = !!(localStorage.getItem('club-name') || localStorage.getItem('club-reg') || localStorage.getItem('club-player')); } catch (e) { ok = true; }
+  // Since 3 Dec 2026 the visitor also says شاب / فتاة (`club-g` 'm'|'f'); visitors without it are asked once.
+  try { ok = !!(localStorage.getItem('club-g') && (localStorage.getItem('club-name') || localStorage.getItem('club-reg') || localStorage.getItem('club-player'))); } catch (e) { ok = true; }
   if (ok || /[?&]demo\b/.test(location.search)) return;
   var me = document.currentScript && document.currentScript.src;
   if (!me) return;

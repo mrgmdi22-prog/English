@@ -88,11 +88,7 @@ function secsHTML(p) {
 
 const name = () => { try { return localStorage.getItem('club-name') || localStorage.getItem('club-nick-c') || ''; } catch (e) { return ''; } };
 function hello() { const n = name(); $('hi').textContent = n ? (/^ال/.test(n) ? 'نقاطك أيها ' : 'نقاطك يا ') + n : 'نقاطي'; }
-$('nmB').onclick = () => {
-  const v = prompt('بماذا نناديك؟', name()); if (v == null) return;
-  const c = v.replace(/\s+/g, ' ').trim().slice(0, 20); if (c.length < 2) return;
-  try { localStorage.setItem('club-name', c); } catch (e) {} hello();
-};
+$('nmB').onclick = () => { location.href = 'welcome.html?next=' + encodeURIComponent(location.pathname); };
 function render() {
   const L = H.computeScore(), p = L.parts;
   $('sT').textContent = fmt(L.total); $('sW').textContent = fmt(L.score);

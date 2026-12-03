@@ -1361,7 +1361,7 @@ function askName(after){
   const box=document.querySelector('#jmodal .box');box.querySelector('p').remove();
   const bt=box.querySelector('.bt');let g=ME.g;
   bt.outerHTML=`<div class="nmform"><input id="nmIn" maxlength="20" autocomplete="off" placeholder="اكتب اسمك هنا" value="${esc(ME.n)}">
-    <div class="gg"><button type="button" data-g="m" aria-pressed="${g==='m'}">👦 أنا بطل</button><button type="button" data-g="f" aria-pressed="${g==='f'}">👧 أنا بطلة</button></div>
+    <div class="gg"><button type="button" data-g="m" aria-pressed="${g==='m'}">👦 ولد</button><button type="button" data-g="f" aria-pressed="${g==='f'}">👧 بنت</button></div>
     <button type="button" id="nmOk">هيا نبدأ 🚀</button><button type="button" class="alt" id="nmNo">لاحقاً</button>
     <small>🔒 اسمك يبقى في جهازك فقط، ولا يُرسل إلى أي مكان.</small></div>`;
   const f=document.querySelector('#jmodal .nmform');
