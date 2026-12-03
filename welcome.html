@@ -56,27 +56,65 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffc94d;outline-offset:2p
 </style>
 <link rel="stylesheet" href="assets/brand.css?v=5"><script src="assets/brand.js?v=2"></script>
 <link rel="stylesheet" href="assets/vivid.css?v=7">
+<style>
+.b-welcome .wrap{max-width:560px;padding:0 0 40px;gap:18px}
+.wh{position:relative;overflow:hidden;background:linear-gradient(165deg,#3f7fe8 0%,#4f9ff0 55%,#6cc3e8 100%);color:#fff;border-radius:0 0 30px 30px;padding:22px 20px 84px;display:flex;flex-direction:column;gap:12px}
+.wh-mt{position:absolute;inset:auto 0 0 0;width:100%;height:80px;pointer-events:none}
+.wh>*:not(svg){position:relative}
+.b-welcome .wh .brand b{color:#fff;font-size:1.25rem}.b-welcome .wh .brand small{color:#e4f1ff}
+.b-welcome .wh .steps span{background:rgba(255,255,255,.2);border:0;color:#fff}
+.b-welcome .wh .steps span.on{background:#fff;color:#2a62c9}
+.wh h1{color:#fff;font-size:2.15rem;margin-top:4px}
+.wh .lead{color:#eaf4ff;font-size:1.2rem}
+.b-welcome .who{margin:-58px 16px 0;position:relative;z-index:2;border:0;border-radius:26px;box-shadow:0 14px 34px rgba(30,80,170,.16);padding:22px 20px;gap:14px}
+.who .q{font-size:1.3rem}
+.b-welcome .gg button{min-height:72px;display:flex;align-items:center;justify-content:center;gap:10px;font-size:1.4rem;border:2.5px solid #d5e6f3;background:#f7fbff;border-radius:20px}
+.gg button span{font-size:1.9rem;line-height:1}
+.b-welcome .gg button[aria-pressed="true"]{border-color:#3f7fe8;background:#eaf2ff;color:#1d4fa8;box-shadow:0 5px 0 #3f7fe8}
+.who label{margin-top:4px}
+.b-welcome .btn{margin-top:4px;min-height:66px;background:#ffcf4d!important;color:#1c2b4a!important;border:0!important;box-shadow:0 6px 0 #d9a400;border-radius:20px;font-size:1.4rem;display:flex;align-items:center;justify-content:center}
+.b-welcome .btn:active{transform:translateY(3px);box-shadow:0 3px 0 #d9a400}
+.skip{margin:0}
+.who .hint{text-align:center;background:#f2f8fc;border-radius:14px;padding:10px 12px}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 16px}
+.ft{background:#fff;border-radius:20px;box-shadow:0 8px 22px rgba(30,80,170,.1);padding:14px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+.ft b{font-size:1.05rem;line-height:1.35}.ft span{font-size:.92rem;color:var(--muted);line-height:1.4}
+.b-welcome .ft .i{background:none;width:auto;height:auto}
+@media (max-width:380px){.feat{grid-template-columns:1fr}.ft{flex-direction:row;text-align:right;gap:12px;padding:12px 14px}.ft span{display:none}}
+.kids{margin:4px 16px 0;display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);background:#fffbea;border:2px dashed #f0cd6a;border-radius:22px;padding:12px 16px}
+.kids .i{font-size:2.3rem;line-height:1}.kids .t{flex:1}.kids b{display:block;font-size:1.15rem}.kids small{font-size:1rem;color:var(--muted)}
+.kids .ar{font-size:1.4rem;color:#b07d00;font-weight:800}
+#kdFloat{position:fixed;top:44%;left:max(6px,env(safe-area-inset-left,0px));z-index:50;display:flex;flex-direction:column;align-items:center;text-decoration:none;animation:kdF 3s ease-in-out infinite}
+#kdFloat img{width:50px;height:50px;border-radius:50%;border:3px solid #fff;box-shadow:0 4px 12px rgba(28,43,74,.3);background:#ffd23f;display:block}
+#kdFloat span{margin-top:-8px;background:#FFD23F;border:2px solid #1c2b4a;border-radius:999px;padding:0 7px;font:800 .75rem/1.35 var(--ar);color:#1c2b4a}
+@keyframes kdF{50%{transform:translateY(-6px)}}@media (prefers-reduced-motion:reduce){#kdFloat{animation:none}}
+</style>
 </head>
 <body class="b-welcome v-soft">
 <main class="wrap">
-  <div class="brand"><span data-bi="chat" data-bs="56"></span><div><b>نادي اللغة الإنجليزية</b><small>English Club</small></div></div>
-  <a class="kdb" id="kdb" href="kids/index.html" hidden><span class="i">🦁</span><span><b id="kdbT">هل أنت من نادي البراعم؟</b><small>اضغط هنا لترجع إلى صفحتك</small></span></a>
-  <div class="steps" aria-hidden="true"><span class="on">١ أهلاً بك</span><span>٢ هندسة مساري</span></div>
-  <div><h1 data-bunder="coral" data-bw="220" style="display:inline-block" id="h1">أهلاً بك في النادي</h1><p class="lead">تحدٍّ صغير كل يوم، ونقاط ترفعك إلى القمة.</p></div>
-  <div class="cp2"><span class="cp on"><span class="i">🎓</span><b>نادي اللغة الإنجليزية</b><small>للشباب والفتيات والكبار</small></span>
-    <a class="cp" href="kids/index.html"><span class="i">🦁</span><b>نادي البراعم</b><small>للأطفال حتى الصف الرابع</small></a></div>
-  <form class="who" id="wf"><b style="font-size:1.25rem">أنا:</b>
-    <div class="gg" role="group" aria-label="أنا"><button type="button" data-g="m" aria-pressed="false">👦 شاب</button><button type="button" data-g="f" aria-pressed="false">👧 فتاة</button></div>
+  <header class="wh">
+    <svg class="wh-mt" viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80 L60 46 L110 64 L175 24 L240 58 L300 36 L400 70 L400 80Z" fill="#fff" opacity=".22"/><path d="M0 80 L90 56 L150 72 L230 44 L320 68 L400 52 L400 80Z" fill="#fff" opacity=".35"/><path d="M175 24 L175 8 L190 12 L175 17" fill="#ffcf4d" stroke="#fff" stroke-width="1.5"/></svg>
+    <div class="brand"><span data-bi="chat" data-bs="50"></span><div><b>نادي اللغة الإنجليزية</b><small>English Club</small></div></div>
+    <div class="steps" aria-hidden="true"><span class="on">١ أهلاً بك</span><span>٢ هندسة مساري</span></div>
+    <h1 id="h1">أهلاً بك في النادي</h1>
+    <p class="lead">تحدٍّ صغير كل يوم، ونقاط ترفعك إلى القمة.</p>
+  </header>
+  <form class="who" id="wf">
+    <b class="q">أنا:</b>
+    <div class="gg" role="group" aria-label="أنا"><button type="button" data-g="m" aria-pressed="false"><span>👦</span>شاب</button><button type="button" data-g="f" aria-pressed="false"><span>👧</span>فتاة</button></div>
     <label for="nm" id="nmL">بماذا نناديك؟</label>
     <input id="nm" type="text" maxlength="20" autocomplete="given-name" placeholder="اسمك الأول أو لقبك">
-    <p class="hint">لا تسجيل ولا كلمة سر. الاسم للترحيب بك فقط، ويبقى في جهازك.</p><p class="err" id="er" hidden></p></form>
-  <section class="card">
-    <div class="f"><div class="i" data-bi="trophy" data-bs="56"></div><div><b>نقاطك وسلسلة حماسك</b><span>كل تمرين تحله يرفع نقاطك، وتقدّمك محفوظ في جهازك.</span></div></div>
-    <div class="f"><div class="i" data-bi="gift" data-bs="56"></div><div><b>مفاجأة يومية</b><span>صندوق أسئلة جديد كل يوم بجوائز نقاط.</span></div></div>
-    <div class="f"><div class="i" data-bi="path" data-bs="56"></div><div><b>مسار يخصّك</b><span>أنت ترسم طريقك فلا تضيع بين الأقسام.</span></div></div>
+    <p class="err" id="er" hidden></p>
+    <a class="btn" id="go" href="path/index.html#q">هيّا نصمّم مسارك ←</a>
+    <p class="skip"><a id="skip" href="index.html">ادخل الموقع مباشرة</a></p>
+    <p class="hint">🔒 لا تسجيل ولا كلمة سر. اسمك للترحيب بك فقط، ويبقى في جهازك.</p>
+  </form>
+  <section class="feat">
+    <div class="ft"><div class="i" data-bi="trophy" data-bs="52"></div><b>نقاط وحماس</b><span>كل تمرين يرفع نقاطك</span></div>
+    <div class="ft"><div class="i" data-bi="gift" data-bs="52"></div><b>مفاجأة يومية</b><span>صندوق أسئلة بجوائز</span></div>
+    <div class="ft"><div class="i" data-bi="path" data-bs="52"></div><b>مسار يخصّك</b><span>فلا تضيع بين الأقسام</span></div>
   </section>
-  <a class="btn" id="go" href="path/index.html#q">هيّا نصمّم مسارك ←</a>
-  <p class="skip"><a id="skip" href="index.html">ادخل الموقع مباشرة</a></p>
+  <a class="kids" id="kdb" href="kids/index.html"><span class="i">🦁</span><span class="t"><b id="kdbT">نادي البراعم</b><small id="kdbS">نسخة ملوّنة خاصة بالصغار</small></span><span class="ar">←</span></a>
 </main>
 <script>
 (function(){
@@ -84,8 +122,9 @@ a:focus-visible,button:focus-visible{outline:3px solid #ffc94d;outline-offset:2p
   try { var n = new URLSearchParams(location.search).get('next') || ''; next = /^\/(?!\/)/.test(n) ? n : ''; } catch (e) {}
   if (next) document.getElementById('skip').href = next;
   try { var km = JSON.parse(localStorage.getItem('kd-me') || 'null');
-    if (km || localStorage.getItem('kd-jr')) { document.getElementById('kdb').hidden = false;
-      if (km && km.n) document.getElementById('kdbT').textContent = (km.g === 'f' ? 'أنتِ من نادي البراعم يا ' : 'أنت من نادي البراعم يا ') + String(km.n).replace(/[<>]/g, '') + '؟'; } } catch (e) {}
+    if (km || localStorage.getItem('kd-jr')) { var fb = document.createElement('a'); fb.id = 'kdFloat'; fb.href = 'kids/index.html';
+      fb.setAttribute('aria-label', 'ارجع إلى نادي البراعم'); fb.title = km && km.n ? 'ارجع إلى نادي البراعم يا ' + String(km.n).replace(/[<>]/g, '') : 'ارجع إلى نادي البراعم';
+      fb.innerHTML = '<img src="assets/icons/kids-192.png" alt=""><span>البراعم</span>'; document.body.appendChild(fb); } } catch (e) {}
   var nm = document.getElementById('nm'), er = document.getElementById('er'), g = '';
   try { nm.value = localStorage.getItem('club-name') || localStorage.getItem('club-nick-c') || ''; g = localStorage.getItem('club-g') || ''; } catch (e) {}
   var gb = document.querySelectorAll('.gg button');
