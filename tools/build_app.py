@@ -208,7 +208,7 @@ def shared_assets():
     # club.js: never sync to the honor board, never show a recovery code (the app shares storage with the site in Chrome)
     sub('assets/club.js', "if(me && localStorage.getItem('club-player') &&", "if(false && me &&")
     # its own service-worker cache, so the app and the site never mix caches
-    sub('sw.js', "const CACHE = 'club-v6';", "const CACHE = 'club-app-v3';")
+    sub('sw.js', "const CACHE = 'club-v8';", "const CACHE = 'club-app-v3';")
 
 
 def inject_every_page():

@@ -6,7 +6,6 @@
 // units; no key = the student ticks it. lv = [min,max] level band (0 beginner, 1 middle, 2 advanced); el = needs B1 by the test.
 var T = {
   lvl:  {n:'قياس المستوى', ic:'📈', h:'../level/index.html', c:[], lv:[0,2], how:'اختياري: اختبار يحدد مستواك بدقة، فيتحدّث مخططك تلقائياً'},
-  core: {n:'Core Quest', en:1, ic:'🧭', h:'../words/core2000.html', key:'cq', t:3, c:['voc'], lv:[0,1], how:'أنهِ 3 مجموعات: تعلّم ← اختر ← اكتب'},
   dict: {n:'قاموس الألف كلمة', ic:'📖', h:'../journey/dictionary.html', c:['voc'], lv:[0,0], how:'تصفّح 20 كلمة وانطقها بصوتك'},
   wq:   {n:'English Word Quest', en:1, ic:'🗺️', h:'../journey/word-quest.html', key:'wq', t:30, c:['voc'], lv:[0,1], how:'أكمل 3 وحدات بدرجة 8 من 10 فأكثر'},
   mg:   {n:'ميدان المفردات (كتابك المدرسي)', ic:'🏟️', h:'../vocab/mega-goal-1.html', key:'mg', t:40, c:['voc'], lv:[0,2], how:'اختر كتاب صفّك وأتقن 40 كلمة'},
@@ -36,7 +35,7 @@ var T = {
 Object.keys(T).forEach(function(id){ T[id].id = id; });
 // Station preference per part (first = most fitting); goal favourites move to the front.
 var ORDER = {
-  voc:['core','wq','mg','ng','dict','aw','im','elite','bf','note'],
+  voc:['wq','mg','ng','dict','aw','im','elite','bf','note'],
   gra:['caps','tn','pv','syn','elite','step','note'],
   lis:['let','caps','tb','st','lab','town','links','step'],
   rea:['let','st','bf','aw','cls','elite','links','step'],

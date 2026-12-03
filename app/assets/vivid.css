@@ -324,8 +324,11 @@ body.tb-hide #clubMB,body.tb-hide #clubSfxBtn{transform:translateY(64px)}
 @media (min-width:900px){
   html,body{overflow-x:clip}
   .v-home .wrap{max-width:960px}
-  .vhero{margin-inline:calc(50% - 50vw);padding:28px calc(50vw - 50% + 22px) 210px;border-radius:0 0 46px 46px}
-  .vhero .vh-mt{height:210px}
+  .vhero{margin-inline:calc(50% - 50vw);padding:28px calc(50vw - 50% + 22px) 262px;border-radius:0 0 46px 46px}
+  .vhero .vh-mt{left:50%;right:auto;bottom:52px;width:640px;height:224px;transform:translateX(-50%);
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
+  .vhero::after{content:"";position:absolute;z-index:0;left:0;right:0;bottom:0;height:46px;pointer-events:none;
+    background:linear-gradient(180deg,rgba(168,227,214,0),rgba(168,227,214,.9))}
   .vhero::before{width:360px;height:360px;top:-170px;left:-110px}
   .vh-logo{width:56px;height:56px;border-radius:17px;font-size:1.3rem}
   .vh-hi b{font-size:1.45rem}
