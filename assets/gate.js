@@ -2,9 +2,12 @@
 // which asks only the name we call him by (localStorage `club-name`), then back to the page he wanted.
 // Visitors who registered under the old honor board (club-reg / club-player) are never asked again.
 (function(){
+  // English accent switch (assets/accent.js): British / American voice for every spoken sentence.
+  try { var meA = document.currentScript && document.currentScript.src;
+    if (meA && !window.ClubAccent) { var sa = document.createElement('script'); sa.src = new URL('accent.js?v=1', meA).href; document.head.appendChild(sa); } } catch (e) {}
   // Load the site-wide sound effects on every page (assets/sfx.js).
   try { var me0 = document.currentScript && document.currentScript.src;
-    if (me0) { var sx = document.createElement('script'); sx.src = new URL('sfx.js?v=13', me0).href; document.head.appendChild(sx); } } catch (e) {}
+    if (me0) { var sx = document.createElement('script'); sx.src = new URL('sfx.js?v=14', me0).href; document.head.appendChild(sx); } } catch (e) {}
   // Visitor statistics (assets/stats.js: inactive until the Cloudflare token is set).
   try { var me00 = document.currentScript && document.currentScript.src;
     if (me00) { var sy = document.createElement('script'); sy.src = new URL('stats.js?v=2', me00).href; document.head.appendChild(sy); } } catch (e) {}

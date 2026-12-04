@@ -2,7 +2,8 @@
 <html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="assets/icons/apple-180.png?v=5"><link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png?v=5"><meta name="apple-mobile-web-app-title" content="English Club"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<script src="assets/gate.js?v=20"></script>
+<script src="assets/accent.js?v=1"></script>
+<script src="assets/gate.js?v=21"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>نادي اللغة الإنجليزية</title>
 <meta name="description" content="ألعاب ومنصات تعلّم ذاتي للغة الإنجليزية: بوابة الكبسولات، ورحلة التعلّم الذاتي، وميدان المفردات.">
@@ -330,6 +331,7 @@ body.new .q-worlds .qn{display:none}
 .today>.go.soft{background:#fff;color:#1d4ed8;border:2px solid #b7d6f5;padding:9px 16px;font-size:1.02rem}
 .hline.help{color:#0f766e;background:#e9f8f2;border-color:#bfe6d6}
 @media (max-width:520px){.tlist li{flex-wrap:wrap}.tlist a.st{width:100%;text-align:center}}
+.vh-acc{position:relative;z-index:3;margin:10px 0 2px}.vh-acc .accLb{color:#fff}@media(max-width:420px){.vh-acc .accLb{width:100%;text-align:center}}
 </style>
 <link rel="stylesheet" href="assets/brand.css?v=5"><script src="assets/brand.js?v=2"></script>
 <link rel="stylesheet" href="assets/vivid.css?v=9">
@@ -342,6 +344,7 @@ body.new .q-worlds .qn{display:none}
       <div class="vh-hi"><span class="vh-logo" aria-hidden="true">EN</span><div><small>English Club</small><b id="vNick">أهلاً يا بطل</b></div></div>
       <a class="vh-fire fire-pill" id="myFire" href="streak.html" title="سلسلة الحماس: أيام متتالية من التعلّم" aria-label="سلسلة الحماس"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 5 6 6 6 12a6 6 0 0 1-12 0c0-3 1.5-4.5 3-6 0 3 1 4 2.5 4 0-4-1.5-6 .5-10z" fill="#ff8a3d"/><path d="M12 11c1 2.5 3.5 3.5 3.5 6a3.5 3.5 0 0 1-7 0c0-1.5.8-2.3 1.6-3 0 1.2.6 1.8 1.4 1.8 0-2-.5-3 .5-4.8z" fill="#ffd25e"/></svg><b>0</b><span class="fl">يوم</span></a>
     </div>
+    <div class="vh-acc" id="accHome"></div>
     <svg class="vh-mt" viewBox="0 0 400 140" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
       <circle cx="318" cy="40" r="18" fill="#ffe08a"/><circle cx="318" cy="40" r="30" fill="#ffe08a" opacity=".25"/>
       <path d="M0 140V96l48-30 34 20 52-46 40 34 30-18 46 40 44-30 50 36 56-40v124z" fill="#dcefff" opacity=".45"/>
@@ -606,5 +609,6 @@ import('./assets/honor.js?v=20261203b').then(async H => {
 window.clubHello = function(n){ n = String(n || '').trim(); return (/^ال/.test(n) ? 'أهلاً أيها ' : 'أهلاً يا ') + n; };
 try { var nk = localStorage.getItem('club-name') || localStorage.getItem('club-nick-c'); if (nk) document.getElementById('vNick').textContent = window.clubHello(nk); } catch (e) {}
 </script>
+<script>if(window.ClubAccent)ClubAccent.mount(document.getElementById("accHome"),{label:"اللغة الإنجليزية"});</script>
 </body>
 </html>

@@ -9,7 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Tajawal:wght@500;700;800&display=swap" media="print" onload="this.media='all'">
-<script src="../assets/sfx.js?v=13"></script>
+<script src="../assets/accent.js?v=1"></script>
+<script src="../assets/sfx.js?v=14"></script>
 <script src="../assets/stats.js?v=2"></script>
 <style>
 /* Kids club: big picture cards, sound on every tap, short "listen and touch" games with stars and stickers. */
@@ -479,7 +480,7 @@ function drawStars(){$('stars').textContent='⭐ '+STARS;}
 drawStars();
 
 /* voice: a little slower for children */
-let ACC=store.get('kd-accent')||'en-US',voices=[],VOICE=null;
+let ACC=(window.ClubAccent?ClubAccent.lang():(store.get('kd-accent')||'en-US')),voices=[],VOICE=null;
 const SYN='speechSynthesis' in window;
 /* Always an English voice: a phone whose main language is Arabic otherwise reads English words with the Arabic voice. */
 function pickVoice(){
@@ -499,7 +500,10 @@ function say(t,rate){
   if(!VOICE&&!waited){waited=true;let d=false;const f=()=>{if(d)return;d=true;pickVoice();go();};try{speechSynthesis.addEventListener('voiceschanged',f,{once:true});}catch(e){}setTimeout(f,800);return;}
   go();
 }
-document.querySelectorAll('.acc button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.a===ACC);b.onclick=()=>{ACC=b.dataset.a;store.set('kd-accent',ACC);pickVoice();document.querySelectorAll('.acc button').forEach(x=>x.setAttribute('aria-pressed',x===b));say('Hello!');};});
+const accPaint=()=>document.querySelectorAll('.acc button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.a===ACC));
+document.querySelectorAll('.acc button').forEach(b=>{b.onclick=()=>{ACC=b.dataset.a;store.set('kd-accent',ACC);if(window.ClubAccent)ClubAccent.set(ACC==='en-GB'?'uk':'us');pickVoice();accPaint();say('Hello!');};});
+accPaint();
+window.addEventListener('club-accent',e=>{ACC=e.detail.lang;pickVoice();accPaint();});
 function pop(el){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');}
 function burst(x,y){for(let i=0;i<10;i++){const s=document.createElement('span');s.className='burst';s.textContent=['⭐','✨','🎉','💛'][i%4];s.style.left=x+'px';s.style.top=y+'px';
   s.style.setProperty('--dx',(Math.random()*240-120)+'px');s.style.setProperty('--dy',(Math.random()*-220-40)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),1000);}}
@@ -1172,6 +1176,7 @@ function journeyMap(){
   });
   html+=instCard()+`<div class="jlinks" style="margin-top:14px"><button data-x="bag">🎒 افتح حقيبتي: كل الأقسام</button></div>`;
   $('app').innerHTML=html;
+  {const ah=document.createElement('div');ah.style.cssText='margin:0 0 12px';$('app').insertBefore(ah,$('app').firstChild);if(window.ClubAccent)ClubAccent.mount(ah,{label:'اللغة الإنجليزية'});}
   LANDS.forEach((L,li)=>{document.querySelectorAll(`.jpath[data-l="${li}"] .jn`).forEach(b=>b.style.setProperty('--t',L.t));});
   $('app').querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{const i=+b.dataset.st;if(jOpen(i))station(i);else jLocked(i);});
   $('app').querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>chest(+b.dataset.ch));
