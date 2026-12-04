@@ -17,7 +17,7 @@
   var cur = get(), voices = [];
   function lang() { return cur === 'uk' ? 'en-GB' : 'en-US'; }
   function lg(v) { return (v.lang || '').replace('_', '-').toLowerCase(); }
-  function loadVoices() { try { voices = speechSynthesis.getVoices() || []; } catch (e) { voices = []; } }
+  function loadVoices() { try { voices = speechSynthesis.getVoices() || []; } catch (e) { voices = []; } try { paintAll(); } catch (e) {} }
   function pick() {
     var want = lang().toLowerCase(), same = voices.filter(function (v) { return lg(v) === want; });
     var good = function (v) { return /google|natural|enhanced|premium|samantha|daniel|serena|karen|arthur|libby|sonia|aria|jenny/i.test(v.name); };
@@ -27,6 +27,7 @@
   // Voice: wrap speak() so English utterances get the chosen accent (other languages are left alone).
   if ('speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined') {
     loadVoices();
+    setTimeout(loadVoices, 600); setTimeout(loadVoices, 2000);
     try { speechSynthesis.addEventListener('voiceschanged', loadVoices); } catch (e) { speechSynthesis.onvoiceschanged = loadVoices; }
     var proto = window.SpeechSynthesis && SpeechSynthesis.prototype, host = proto && proto.speak ? proto : speechSynthesis, orig = host.speak;
     host.speak = function (u) {
@@ -110,11 +111,18 @@
       '.accSw .accBt{display:inline-flex;background:#fff;border:2px solid #cfe0ff;border-radius:999px;padding:4px;direction:ltr;box-shadow:0 6px 16px -10px rgba(30,60,140,.5)}' +
       '.accSw button{border:0;background:transparent;color:#1e3a8a;font:800 1.05rem/1 Cairo,Tajawal,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}' +
       '.accSw button[aria-pressed=true]{background:#1d6fd1;color:#fff}' +
-      '.accSw button:focus-visible{outline:3px solid #ffc21a;outline-offset:2px}';
+      '.accSw button:focus-visible{outline:3px solid #ffc21a;outline-offset:2px}' +
+      '.accSw .accNote{flex-basis:100%;text-align:center;font-weight:700;font-size:.95rem;color:#1e3a8a;direction:rtl}.accSw .accNote.warn{color:#b45309}';
     document.head.appendChild(st);
   }
   function paint(el) {
     el.querySelectorAll('button[data-acc]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.acc === cur)); });
+    var n = el.querySelector('.accNote'); if (!n) return;
+    var v = pick(), name = cur === 'uk' ? 'البريطانية' : 'الأمريكية';
+    if (!('speechSynthesis' in window)) { n.className = 'accNote warn'; n.textContent = 'متصفحك لا يدعم الصوت.'; }
+    else if (!voices.length) { n.className = 'accNote'; n.textContent = 'جارٍ تحميل أصوات الجهاز…'; }
+    else if (!v) { n.className = 'accNote warn'; n.textContent = 'لا يوجد في جهازك صوت باللكنة ' + name + ' — ستُقرأ الجمل بأقرب صوت إنجليزي متوفر.'; }
+    else { n.className = 'accNote'; n.textContent = 'الصوت: ' + v.name; }
   }
   function paintAll() { document.querySelectorAll('.accSw').forEach(paint); }
   function mount(el, opts) {
@@ -123,7 +131,7 @@
     var box = document.createElement('div'); box.className = 'accSw'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'English accent');
     box.innerHTML = '<span class="accLb">' + (opts.label || 'اللغة الإنجليزية') + '</span><span class="accBt">' +
       '<button type="button" data-acc="uk" title="British English"><span aria-hidden="true">🇬🇧</span> British</button>' +
-      '<button type="button" data-acc="us" title="American English"><span aria-hidden="true">🇺🇸</span> American</button></span>';
+      '<button type="button" data-acc="us" title="American English"><span aria-hidden="true">🇺🇸</span> American</button></span><span class="accNote" aria-live="polite"></span>';
     box.querySelectorAll('button').forEach(function (b) {
       b.onclick = function () {
         set(b.dataset.acc);
