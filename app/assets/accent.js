@@ -18,10 +18,36 @@
   function lang() { return cur === 'uk' ? 'en-GB' : 'en-US'; }
   function lg(v) { return (v.lang || '').replace('_', '-').toLowerCase(); }
   function loadVoices() { try { voices = speechSynthesis.getVoices() || []; } catch (e) { voices = []; } try { paintAll(); } catch (e) {} }
+  var GKEY = 'club-vg';
+  function getG() { try { var g = localStorage.getItem(GKEY); return g === 'm' || g === 'f' ? g : ''; } catch (e) { return ''; } }
+  var vg = getG();
+  var FEM = /female|woman|zira|hazel|susan|samantha|karen|moira|tessa|serena|fiona|victoria|libby|sonia|aria|jenny|michelle|emma|amy|joanna|salli|kimberly|kendra|ivy|nicole|olivia|allison|ava|catherine|heather|linda|eva|jane|natasha|clara|mia|kate|tracy|veena|ellen|zoe/i;
+  var MAL = /(^|[^a-z])male|man\b|david|mark|george|daniel|alex|fred|oliver|rishi|guy|ryan|thomas|arthur|brian|matthew|joey|justin|eric|james|richard|ravi|aaron|gordon|lee|liam|christopher|steffan|roger|russell|jorge/i;
+  function genderOf(v) {
+    var n = (v.name || '') + ' ' + (v.voiceURI || '');
+    if (/female/i.test(n) || /#female/i.test(n)) return 'f';
+    if (/(^|[^a-z])male/i.test(n) || /#male/i.test(n)) return 'm';
+    if (FEM.test(n)) return 'f';
+    if (MAL.test(n)) return 'm';
+    return '';
+  }
+  function english() { return voices.filter(function (v) { return lg(v).indexOf('en') === 0; }); }
+  function hasBoth(list) { var m = 0, f = 0; list.forEach(function (v) { var g = genderOf(v); if (g === 'm') m = 1; if (g === 'f') f = 1; }); return !!(m && f); }
+  function best(list) {
+    var good = function (v) { return /google|natural|enhanced|premium|online/i.test(v.name); };
+    return list.find(good) || list.find(function (v) { return v.localService; }) || list[0] || null;
+  }
+  var lastWarn = '';
   function pick() {
-    var want = lang().toLowerCase(), same = voices.filter(function (v) { return lg(v) === want; });
-    var good = function (v) { return /google|natural|enhanced|premium|samantha|daniel|serena|karen|arthur|libby|sonia|aria|jenny/i.test(v.name); };
-    return same.find(good) || same.find(function (v) { return v.localService; }) || same[0] || null;
+    var want = lang().toLowerCase(), en = english(), same = en.filter(function (v) { return lg(v) === want; });
+    lastWarn = '';
+    if (!vg) return best(same);
+    var g1 = same.filter(function (v) { return genderOf(v) === vg; });
+    if (g1.length) return best(g1);
+    var g2 = en.filter(function (v) { return genderOf(v) === vg; });
+    if (g2.length) { lastWarn = 'accent'; return best(g2); }
+    lastWarn = 'gender';
+    return best(same);
   }
 
   // Voice: wrap speak() so English utterances get the chosen accent (other languages are left alone).
@@ -100,6 +126,16 @@
     try { window.dispatchEvent(new CustomEvent('club-accent', { detail: { code: v, lang: lang() } })); } catch (e) {}
   }
 
+  function setG(g) {
+    vg = g === 'm' || g === 'f' ? g : '';
+    try { if (vg) localStorage.setItem(GKEY, vg); else localStorage.removeItem(GKEY); } catch (e) {}
+    paintAll();
+    try { window.dispatchEvent(new CustomEvent('club-accent', { detail: { code: cur, lang: lang(), gender: vg } })); } catch (e) {}
+  }
+  function sample() {
+    try { var u = new SpeechSynthesisUtterance(cur === 'uk' ? 'Hello! This is British English.' : 'Hello! This is American English.'); u.lang = lang(); u.rate = .9; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
+  }
+
   // The two-part switch.
   var css = false;
   function addCss() {
@@ -112,7 +148,7 @@
       '.accSw button{border:0;background:transparent;color:#1e3a8a;font:800 1.05rem/1 Cairo,Tajawal,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}' +
       '.accSw button[aria-pressed=true]{background:#1d6fd1;color:#fff}' +
       '.accSw button:focus-visible{outline:3px solid #ffc21a;outline-offset:2px}' +
-      '.accSw .accNote{flex-basis:100%;text-align:center;font-weight:700;font-size:.95rem;color:#1e3a8a;direction:rtl}.accSw .accNote.warn{color:#b45309}';
+      '.accSw .accGv{display:inline-flex;align-items:center;gap:8px}.accSw .accGv[hidden]{display:none}.accSw .accNote{flex-basis:100%;text-align:center;font-weight:700;font-size:.95rem;color:#1e3a8a;direction:rtl}.accSw .accNote.warn{color:#b45309}';
     document.head.appendChild(st);
   }
   function paint(el) {
@@ -122,7 +158,10 @@
     if (!('speechSynthesis' in window)) { n.className = 'accNote warn'; n.textContent = 'متصفحك لا يدعم الصوت.'; }
     else if (!voices.length) { n.className = 'accNote'; n.textContent = 'جارٍ تحميل أصوات الجهاز…'; }
     else if (!v) { n.className = 'accNote warn'; n.textContent = 'لا يوجد في جهازك صوت باللكنة ' + name + ' — ستُقرأ الجمل بأقرب صوت إنجليزي متوفر.'; }
-    else { n.className = 'accNote'; n.textContent = 'الصوت: ' + v.name; }
+    else if (lastWarn === 'accent') { n.className = 'accNote warn'; n.textContent = 'لا يوجد صوت ' + (vg === 'm' ? 'رجل' : 'امرأة') + ' باللكنة ' + name + ' — استُخدم: ' + v.name; }
+    else if (lastWarn === 'gender') { n.className = 'accNote warn'; n.textContent = 'لا يوجد في جهازك صوت ' + (vg === 'm' ? 'رجل' : 'امرأة') + ' — استُخدم: ' + v.name; }
+    else { n.className = 'accNote'; n.textContent = 'يُقرأ بصوت: ' + v.name; }
+    var gv = el.querySelector('.accGv'); if (gv) { gv.hidden = !hasBoth(english()); gv.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.g === vg)); }); }
   }
   function paintAll() { document.querySelectorAll('.accSw').forEach(paint); }
   function mount(el, opts) {
@@ -131,8 +170,11 @@
     var box = document.createElement('div'); box.className = 'accSw'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'English accent');
     box.innerHTML = '<span class="accLb">' + (opts.label || 'اللغة الإنجليزية') + '</span><span class="accBt">' +
       '<button type="button" data-acc="uk" title="British English"><span aria-hidden="true">🇬🇧</span> British</button>' +
-      '<button type="button" data-acc="us" title="American English"><span aria-hidden="true">🇺🇸</span> American</button></span><span class="accNote" aria-live="polite"></span>';
-    box.querySelectorAll('button').forEach(function (b) {
+      '<button type="button" data-acc="us" title="American English"><span aria-hidden="true">🇺🇸</span> American</button></span><span class="accGv" hidden><span class="accLb">الصوت</span><span class="accBt"><button type="button" data-g="m" title="Male voice"><span aria-hidden="true">👨</span> رجل</button><button type="button" data-g="f" title="Female voice"><span aria-hidden="true">👩</span> امرأة</button></span></span><span class="accNote" aria-live="polite"></span>';
+    box.querySelectorAll('button[data-g]').forEach(function (b) {
+      b.onclick = function () { setG(vg === b.dataset.g ? '' : b.dataset.g); sample(); };
+    });
+    box.querySelectorAll('button[data-acc]').forEach(function (b) {
       b.onclick = function () {
         set(b.dataset.acc);
         try { var u = new SpeechSynthesisUtterance(cur === 'uk' ? 'Hello! This is British English.' : 'Hello! This is American English.'); u.lang = lang(); u.rate = .9; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
@@ -142,6 +184,6 @@
     return box;
   }
 
-  window.ClubAccent = { get: get, set: set, lang: function () { return lang(); }, mount: mount, spell: spell };
+  window.ClubAccent = { get: get, set: set, gender: function () { return vg; }, setGender: setG, lang: function () { return lang(); }, mount: mount, spell: spell };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watch); else watch();
 })();

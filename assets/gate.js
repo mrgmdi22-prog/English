@@ -4,7 +4,7 @@
 (function(){
   // English accent switch (assets/accent.js): British / American voice for every spoken sentence.
   try { var meA = document.currentScript && document.currentScript.src;
-    if (meA && !window.ClubAccent) { var sa = document.createElement('script'); sa.src = new URL('accent.js?v=2', meA).href; document.head.appendChild(sa); } } catch (e) {}
+    if (meA && !window.ClubAccent) { var sa = document.createElement('script'); sa.src = new URL('accent.js?v=4', meA).href; document.head.appendChild(sa); } } catch (e) {}
   // Load the site-wide sound effects on every page (assets/sfx.js).
   try { var me0 = document.currentScript && document.currentScript.src;
     if (me0) { var sx = document.createElement('script'); sx.src = new URL('sfx.js?v=14', me0).href; document.head.appendChild(sx); } } catch (e) {}
