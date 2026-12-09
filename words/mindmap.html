@@ -1,0 +1,491 @@
+<!doctype html><html data-theme="light" lang="ar" dir="rtl"><head><meta charset="utf-8"><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../assets/icons/apple-180.png?v=5"><link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png?v=5"><meta name="apple-mobile-web-app-title" content="English Club"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<script src="../assets/gate.js?v=24"></script><script src="../assets/accent.js?v=4"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>خريطة الكلمة · Word Mind Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&family=Tajawal:wght@400;500;700;800&family=Figtree:wght@400;600;700;800&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="../assets/vivid-ex.css?v=4">
+<style>
+/* خريطة الكلمة (9 Dec 2026): one word in the centre, seven branches around it; data = Word Quest units (words/mindmap-data.js). */
+:root{--ink:#1c2b4a;--sub:#5b6b8c;--blue:#3f7fe8;--sky:#4fb0ea;--teal:#2bb3a6;--green:#34b77e;--sun:#ffcf4d;--orange:#ff9a4a;
+  --card:#fff;--line:#e3ecfb;--shadow:0 14px 34px rgba(42,92,180,.12),0 2px 6px rgba(42,92,180,.06)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:500 18px/1.6 Tajawal,'Segoe UI',Tahoma,sans-serif;background:#f5f9ff}
+.en,input.en{font-family:Figtree,'Segoe UI',Arial,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:12px 14px 40px;position:relative}
+.club-home{display:inline-block;margin:4px 0 10px;padding:7px 16px;border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;font-weight:700;box-shadow:var(--shadow)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-radius:30px;padding:26px 24px 22px;color:#fff;
+  background:radial-gradient(120% 140% at 100% 0%,#6cc3e8 0%,#4f97ee 45%,#3f7fe8 100%);box-shadow:0 20px 44px rgba(63,127,232,.28)}
+.hero::after{content:"";position:absolute;inset:auto -40px -60px auto;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.25),rgba(255,255,255,0) 70%)}
+.hero .row{display:flex;gap:18px;align-items:center;flex-wrap:wrap;position:relative;z-index:1}
+.logo{width:74px;height:74px;flex:none;border-radius:22px;background:rgba(255,255,255,.18);display:grid;place-items:center;
+  border:2px solid rgba(255,255,255,.45);backdrop-filter:blur(4px)}
+.hero h1{margin:0;font:800 34px/1.2 'Baloo Bhaijaan 2',Tajawal,sans-serif}
+.hero h1 .en{display:block;font:700 19px/1.4 Figtree,sans-serif;opacity:.92;letter-spacing:.5px}
+.hero p{margin:6px 0 0;font-size:18px;opacity:.95}
+.prog{margin-inline-start:auto;min-width:220px;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.4);border-radius:20px;padding:10px 16px}
+.prog b{font:800 26px/1 Figtree,sans-serif}
+.bar{height:10px;border-radius:9px;background:rgba(255,255,255,.3);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#ffe58a,#ffcf4d);transition:width .6s}
+
+/* finder */
+.finder{position:relative;z-index:2;margin:-18px 14px 0;background:#fff;border-radius:24px;padding:14px;box-shadow:var(--shadow);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.finder .search{flex:1 1 280px;min-width:0;display:flex;align-items:center;gap:8px;background:#f2f7ff;border:2px solid var(--line);border-radius:18px;padding:0 14px;min-height:58px}
+.finder .search:focus-within{border-color:var(--sky);background:#fff}
+.finder input{flex:1;border:0;background:transparent;font-size:21px;outline:0;color:var(--ink);min-width:0;direction:ltr;text-align:left}
+.finder input::placeholder{color:#93a1bd;direction:rtl;text-align:right}
+.btn{font:700 18px/1.2 Tajawal,sans-serif;min-height:52px;padding:6px 16px;border-radius:16px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:transform .12s,box-shadow .2s}
+.btn:hover{box-shadow:0 6px 16px rgba(42,92,180,.12)}
+.btn:active{transform:scale(.96)}
+.btn.go{background:linear-gradient(135deg,#ffd968,#ffc23d);border-color:#f0b42c;color:#3b2a00}
+.btn.on{background:#e8fbf3;border-color:var(--green);color:#11714a}
+.btn svg{width:22px;height:22px}
+.sug{position:absolute;top:100%;right:14px;left:14px;margin-top:6px;background:#fff;border-radius:18px;box-shadow:var(--shadow);overflow:hidden;display:none;z-index:5}
+.sug button{display:flex;width:100%;justify-content:space-between;gap:12px;padding:11px 16px;border:0;border-bottom:1px solid var(--line);background:#fff;font:600 19px Tajawal,sans-serif;color:var(--ink);cursor:pointer;text-align:right}
+.sug button:hover,.sug button.act{background:#f2f7ff}
+.sug .en{font-weight:700}
+
+/* units + bank */
+.shelf{margin-top:18px;background:#fff;border-radius:24px;padding:14px 14px 12px;box-shadow:var(--shadow)}
+.shelf h2{margin:0 4px 8px;font:800 20px Tajawal,sans-serif;display:flex;align-items:center;gap:8px}
+.shelf h2 small{font:600 15px Figtree,sans-serif;color:var(--sub)}
+.units{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin;direction:ltr}
+.unit{flex:none;border:2px solid var(--line);background:#f7faff;border-radius:16px;padding:7px 14px;cursor:pointer;text-align:left;font:600 16px/1.3 Figtree,sans-serif;color:var(--ink);min-width:150px}
+.unit b{display:block;font-size:14px;color:var(--blue)}
+.unit.cur{background:linear-gradient(135deg,#3f7fe8,#4fb0ea);border-color:transparent;color:#fff;box-shadow:0 8px 18px rgba(63,127,232,.3)}
+.unit.cur b{color:#dff1ff}
+.bank{display:flex;flex-wrap:wrap;gap:8px;direction:ltr;padding:4px 2px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:5px 15px;font:600 18px Figtree,sans-serif;color:var(--ink);cursor:pointer;transition:all .15s}
+.chip:hover{border-color:var(--sky)}
+.chip.seen{background:#eefaf4;border-color:#bfe9d3}
+.chip.seen::after{content:" ✓";color:var(--green)}
+.chip.cur{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip.cur::after{content:""}
+
+/* tools row + map */
+.tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 10px}
+#accSlot{display:flex;justify-content:center;margin-top:18px}#accSlot:empty{display:none}
+.tools{margin-top:12px}
+.mapcard{position:relative;background:#fff;border-radius:30px;box-shadow:var(--shadow);padding:10px;overflow:hidden;
+  background-image:radial-gradient(#dfe9fa 1.2px,transparent 1.3px);background-size:22px 22px}
+#status{min-height:28px;text-align:center;color:var(--sub);font-size:17px;padding:2px 10px}
+svg#map{display:block;width:100%;height:auto;direction:ltr}
+#map text{fill:var(--ink)}
+.node,.leaf{cursor:pointer}
+.leaf{animation:pop .45s cubic-bezier(.2,1.3,.4,1) both}
+.leaf:hover .lb{filter:drop-shadow(0 6px 10px rgba(42,92,180,.18))}
+.node{animation:pop .4s ease-out both}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.94)}to{opacity:1;transform:none}}
+.core{animation:pulse 3.5s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:.6}}
+path.wire{stroke-dasharray:900;stroke-dashoffset:900;animation:draw .9s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hint{text-align:center;color:var(--sub);font-size:16px;margin:10px 0 0}
+
+/* notes */
+.notes{margin-top:16px;background:#fff;border-radius:24px;padding:14px;box-shadow:var(--shadow);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.notes label{font:800 19px Tajawal,sans-serif;flex-basis:100%}
+.notes input{flex:1 1 260px;min-height:54px;border:2px solid var(--line);border-radius:16px;padding:6px 14px;font:500 19px Figtree,Tajawal,sans-serif;background:#f7faff;outline:0}
+.notes input:focus{border-color:var(--sky);background:#fff}
+footer{text-align:center;color:var(--sub);font-size:15px;margin-top:22px}
+@media (max-width:640px){
+  .hero{padding:20px 18px 34px;border-radius:26px}
+  .hero h1{font-size:28px}
+  .logo{width:58px;height:58px;border-radius:18px}
+  .prog{min-width:0;flex-basis:100%;margin:6px 0 0}
+  .finder{margin:-22px 6px 0}
+  .finder .search{flex-basis:100%}
+  .finder .btn{flex:1;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}path.wire{stroke-dashoffset:0}}
+@media print{.club-home,.finder,.shelf,.tools,.notes,.hint,#status,footer,.hero .prog{display:none!important}
+  body{background:#fff}.hero{box-shadow:none;background:#3f7fe8;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .mapcard{box-shadow:none;background-image:none}.leaf,.node,path.wire{animation:none;stroke-dashoffset:0}}
+</style>
+</head><body class="v-ex" data-xs="f2">
+<div class="wrap">
+  <a class="club-home" href="../index.html">🏠 الرئيسية</a>
+
+  <header class="hero">
+    <div class="row">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="46" height="46" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round">
+          <circle cx="24" cy="24" r="7" fill="#ffcf4d" stroke="#fff"/><circle cx="8" cy="10" r="4"/><circle cx="40" cy="10" r="4"/>
+          <circle cx="8" cy="38" r="4"/><circle cx="40" cy="38" r="4"/><path d="M11 13l7 6M37 13l-7 6M11 35l7-6M37 35l-7-6"/></svg>
+      </div>
+      <div>
+        <h1>خريطة الكلمة <span class="en">Word Mind Map</span></h1>
+        <p>كل كلمة شجرة: معناها، مرادفاتها، أضدادها، عائلتها، وأمثلتها في خريطة واحدة.</p>
+      </div>
+      <div class="prog" aria-live="polite">
+        <div>استكشفت <b id="pSeen">0</b> من <span id="pAll">1000</span> كلمة</div>
+        <div class="bar"><i id="pBar"></i></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="finder">
+    <div class="search">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#7d8db0" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" class="en" placeholder="اكتب الكلمة بالإنجليزية أو معناها بالعربية" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Search">
+    </div>
+    <button class="btn go" id="go">ابحث</button>
+    <button class="btn" id="rand" title="Random"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.3" fill="currentColor"/></svg>كلمة مفاجئة</button>
+    <div class="sug" id="sug" role="listbox"></div>
+  </div>
+
+  <section class="shelf">
+    <h2>الوحدات <small>Units</small></h2>
+    <div class="units" id="units"></div>
+    <h2 id="bankT">كلمات الوحدة</h2>
+    <div class="bank" id="bank"></div>
+  </section>
+
+  <div class="acc" id="accSlot"></div>
+  <div class="tools">
+    <button class="btn" id="back" title="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>الكلمة السابقة</button>
+    <button class="btn" id="say"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg>انطق الكلمة</button>
+    <button class="btn" id="chal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>وضع التحدي</button>
+    <button class="btn" id="print"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3"/><rect x="7" y="14" width="10" height="7"/></svg>اطبع الخريطة</button>
+  </div>
+
+  <div class="mapcard">
+    <div id="status" aria-live="polite"></div>
+    <svg id="map" role="img" aria-label="Word mind map"></svg>
+  </div>
+  <p class="hint">اضغط أي كلمة في الخريطة لتصبح مركزها، واضغط اسم الفرع لطيّه أو فتحه.<br>في وضع التحدي فكّر في الإجابة ثم اضغط البطاقة لتكشفها.</p>
+
+  <div class="notes">
+    <label for="note">✍️ ملاحظاتي على هذه الكلمة</label>
+    <input id="note" placeholder="Write your own sentence…" dir="auto">
+    <button class="btn go" id="addnote">أضف</button>
+    <button class="btn" id="clrnote">امسح ملاحظات الكلمة</button>
+  </div>
+  <footer>نادي اللغة الإنجليزية · إعداد: أ. أحمد بن سالم</footer>
+</div>
+
+<script src="mindmap-data.js?v=1"></script>
+<script>
+(function(){
+/* ---------- data ---------- */
+const POS = {n:'noun',v:'verb',adj:'adjective',adv:'adverb',prep:'preposition',pron:'pronoun',conj:'conjunction'};
+const W = {}, ORDER = [];
+MM_UNITS.forEach(([n,title,list])=>list.forEach(([w,pos,def,ar,ex])=>{
+  const k = w.toLowerCase(); if(W[k]) return;
+  W[k] = {w, pos, def, ar, ex, unit:n, title}; ORDER.push(k);
+}));
+const L = s => s ? s.split(',').map(x=>x.trim()).filter(Boolean) : [];
+Object.entries(MM_EXTRA).forEach(([k,v])=>{ const e = W[k]; if(!e) return;
+  const [s,a,f,r] = v.split('|'); e.syn=L(s); e.ant=L(a); e.fam=L(f); e.rel=L(r); e.rich=true; });
+const stem = w => { w = w.toLowerCase();
+  for(const s of ['fulness','lessly','ically','ation','ness','ment','ful','less','ity','ive','ous','ally','ly','ing','ed','er','est','al','ic','y','e','s'])
+    if(w.length - s.length >= 4 && w.endsWith(s)) return w.slice(0, -s.length);
+  return w; };
+const STEMS = {}; ORDER.forEach(k=>{ const s = stem(k); (STEMS[s] = STEMS[s] || []).push(k); });
+const normAr = s => String(s||'').replace(/[ً-ْـ]/g,'').replace(/[إأآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
+
+/* ---------- storage ---------- */
+function st(k, v){ try{ if(v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); }catch(e){ return null; } }
+const seen = st('mm-seen') || {}, notes = st('mm-notes') || {}, webCache = st('mm-web') || {};
+
+/* ---------- state ---------- */
+const $ = id => document.getElementById(id);
+let cur = null, hist = [], folded = new Set(), shown = new Set(), challenge = false, unitN = 1;
+
+const BR = [
+  {id:'meaning', en:'Meaning',     ar:'المعنى',          c:'#f2b52a', t:'#fff6d9', icon:'book'},
+  {id:'syn',     en:'Synonyms',    ar:'المرادفات',       c:'#34b77e', t:'#e6f8ef', icon:'eq'},
+  {id:'ant',     en:'Opposites',   ar:'الأضداد',         c:'#ff8a3d', t:'#fff0e4', icon:'swap'},
+  {id:'fam',     en:'Word Family', ar:'عائلة الكلمة',    c:'#3f7fe8', t:'#e8f0ff', icon:'tree'},
+  {id:'ex',      en:'Example',     ar:'مثال',            c:'#2bb3a6', t:'#e2f6f3', icon:'quote'},
+  {id:'story',   en:'Same Story',  ar:'من القصة نفسها',  c:'#4fb0ea', t:'#e5f4fd', icon:'map'},
+  {id:'notes',   en:'My Notes',    ar:'ملاحظاتي',        c:'#7f8db0', t:'#eef1f8', icon:'pen'}
+];
+const ICON = {
+  book:'M4 5.5C6.5 4 9.5 4 12 5.5v13C9.5 17 6.5 17 4 18.5zM20 5.5C17.5 4 14.5 4 12 5.5v13c2.5-1.5 5.5-1.5 8 0z',
+  eq:'M5 9h14M5 15h14',
+  swap:'M7 7h12l-3-3M17 17H5l3 3',
+  tree:'M12 4v6M6 14v-2h12v2M12 10v4M4 14h4v5H4zM10 14h4v5h-4zM16 14h4v5h-4z',
+  quote:'M9 7c-2.5 1-4 3-4 6v4h5v-5H7c0-2 1-3 2.5-3.5zM18 7c-2.5 1-4 3-4 6v4h5v-5h-3c0-2 1-3 2.5-3.5z',
+  map:'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14',
+  pen:'M4 20l4-1 11-11-3-3L5 16zM14 6l3 3'
+};
+const HIDE = new Set(['meaning','syn','ant','fam','story']);
+
+function family(e){
+  const auto = (STEMS[stem(e.w)] || []).filter(k=>k !== e.w.toLowerCase()).map(k=>W[k].w+' ('+(W[k].pos||'')+')');
+  const own = e.fam || [];
+  const ownBare = new Set(own.map(x=>x.replace(/\s*\(.*$/,'').toLowerCase()));
+  return own.concat(auto.filter(x=>!ownBare.has(x.replace(/\s*\(.*$/,'').toLowerCase()))).slice(0,5);
+}
+function sameStory(e){
+  const u = MM_UNITS.find(x=>x[0] === e.unit); const ws = u[2].map(x=>x[0]);
+  const i = ws.findIndex(x=>x.toLowerCase() === e.w.toLowerCase());
+  const pick = []; for(let d=1; pick.length<3 && d<ws.length; d++){ const j = (i+d*7) % ws.length; if(j!==i && !pick.includes(ws[j])) pick.push(ws[j]); }
+  return pick;
+}
+function leaves(e){
+  const web = webCache[e.w.toLowerCase()];
+  const syn = e.syn || (web && web.syn) || [], ant = e.ant || (web && web.ant) || [];
+  const waiting = !e.rich && !web && navigator.onLine;
+  const dash = waiting ? [{t:'…', quiet:true}] : [{t:'—', quiet:true}];
+  const nav = a => a.length ? a.slice(0,4).map(t=>({t, nav:true})) : dash;
+  const fam = family(e);
+  const my = notes[e.w] || [];
+  const rel = (e.rel || []).slice(0,2);
+  return {
+    meaning:[{t:e.ar, ar:true, big:true}, {t:(POS[e.pos]||e.pos)+' · '+e.def}],
+    syn:nav(syn), ant:nav(ant),
+    fam: fam.length ? fam.map(t=>({t, nav:true})) : [{t:'—', quiet:true}],
+    ex:[{t:e.ex, ex:true, say:true}],
+    story:[{t:'Unit '+e.unit+' · '+e.title, unit:true}].concat(sameStory(e).concat(rel).filter((x,i,a)=>a.indexOf(x)===i).slice(0,4).map(t=>({t, nav:true}))),
+    notes: my.length ? my.map(t=>({t:'✍ '+t, mine:true, say:true})) : [{t:'اكتب جملتك في الأسفل', ar:true, quiet:true}]
+  };
+}
+
+/* ---------- svg helpers ---------- */
+const NS = 'http://www.w3.org/2000/svg';
+function el(n, a, p, txt){ const e = document.createElementNS(NS, n); for(const k in a) e.setAttribute(k, a[k]); if(txt !== undefined) e.textContent = txt; if(p) p.appendChild(e); return e; }
+const meas = (()=>{ const c = document.createElement('canvas').getContext('2d');
+  return (t, fs, wt, fam) => { c.font = (wt||500)+' '+fs+'px '+(fam||'Figtree, "Segoe UI", Arial, sans-serif'); return c.measureText(t).width; }; })();
+function wrap(t, maxW, fs, wt, fam){
+  const out = []; let l = '';
+  for(const w of String(t).split(' ')){ const tryL = l ? l+' '+w : w;
+    if(l && meas(tryL, fs, wt, fam) > maxW){ out.push(l); l = w; } else l = tryL; }
+  if(l) out.push(l); return out;
+}
+function curve(g, x1, y1, x2, y2, c, w, v){
+  const d = v ? `M${x1},${y1} C${x1},${(y1+y2)/2} ${x2},${(y1+y2)/2} ${x2},${y2}`
+              : `M${x1},${y1} C${(x1+x2)/2},${y1} ${(x1+x2)/2},${y2} ${x2},${y2}`;
+  el('path', {d, fill:'none', stroke:c, 'stroke-width':w, 'stroke-linecap':'round', class:'wire', opacity:.85}, g);
+}
+
+/* ---------- render ---------- */
+function render(){
+  const svg = $('map'); svg.innerHTML = ''; if(!cur) return;
+  const narrow = svg.parentNode.clientWidth < 860;
+  const data = leaves(cur);
+  const defs = el('defs', {}, svg);
+  const gr = el('radialGradient', {id:'gC', cx:'35%', cy:'30%', r:'80%'}, defs);
+  el('stop', {offset:'0', 'stop-color':'#6cc3e8'}, gr); el('stop', {offset:'.55', 'stop-color':'#4f97ee'}, gr); el('stop', {offset:'1', 'stop-color':'#3f7fe8'}, gr);
+  const sh = el('filter', {id:'sh', x:'-20%', y:'-30%', width:'140%', height:'170%'}, defs);
+  el('feDropShadow', {dx:0, dy:5, stdDeviation:6, 'flood-color':'#2a5cb4', 'flood-opacity':.14}, sh);
+
+  const MAXW = narrow ? 270 : 272, GAP = 12, NH = 64, NW = narrow ? 178 : 196;
+  let delay = 0;
+  const prep = (b) => (folded.has(b.id) ? [] : data[b.id]).map((lf, i) => {
+    const key = cur.w+'|'+b.id+'|'+i;
+    const hidden = challenge && HIDE.has(b.id) && !shown.has(key) && !lf.quiet && !lf.unit;
+    const fs = lf.big ? 28 : (lf.ex ? 19 : 19), wt = lf.big ? 800 : (lf.nav ? 700 : 500);
+    const fam = lf.ar ? 'Tajawal, "Segoe UI", Tahoma, sans-serif' : null;
+    const text = hidden ? '?' : lf.t;
+    const lines = wrap(text, MAXW - 40, fs, wt, fam);
+    const lh = Math.round(fs*1.42);
+    const w = Math.min(MAXW, Math.max(78, Math.max(...lines.map(s=>meas(s, fs, wt, fam))) + 40));
+    return {lf, key, hidden, lines, fs, wt, lh, w, h: lines.length*lh + 20};
+  });
+  const G = BR.map(b => ({b, ls: prep(b)}));
+  const hgt = g => { const t = g.ls.reduce((a,l)=>a+l.h, 0) + Math.max(0, g.ls.length-1)*GAP; return {t, h: Math.max(NH, t)}; };
+  const wires = el('g', {}, svg), nodes = el('g', {}, svg);
+
+  function leaf(l, x, y, b){
+    const g = el('g', {class:'leaf', style:`animation-delay:${(delay += 25)}ms`}, nodes);
+    const fill = l.hidden ? b.t : (l.lf.unit ? b.t : '#fff');
+    el('rect', {x, y, width:l.w, height:l.h, rx:Math.min(22, l.h/2), fill, stroke: l.lf.quiet ? '#dfe6f3' : b.c, 'stroke-width': l.lf.nav ? 2.5 : 2, class:'lb', filter:'url(#sh)'}, g);
+    const cx = x + l.w/2; let ty = y + 10 + l.lh*0.74;
+    const stemW = stem(cur.w);
+    l.lines.forEach(line => {
+      const t = el('text', {x:cx, y:ty, 'text-anchor':'middle', 'font-size':l.fs, 'font-weight':l.wt,
+        'font-family': l.lf.ar ? 'Tajawal,"Segoe UI",Tahoma,sans-serif' : 'Figtree,"Segoe UI",Arial,sans-serif',
+        direction: l.lf.ar ? 'rtl' : 'ltr', fill: l.lf.quiet ? '#93a1bd' : (l.hidden ? b.c : '#1c2b4a')}, g);
+      if(l.lf.ex && !l.hidden){ line.split(' ').forEach((wd, i) => {
+          const hit = wd.toLowerCase().replace(/[^a-z']/g,'').startsWith(stemW);
+          el('tspan', hit ? {'font-weight':800, fill:b.c} : {}, t, (i ? ' ' : '')+wd); });
+      } else t.textContent = line;
+      ty += l.lh;
+    });
+    g.addEventListener('click', () => {
+      if(l.hidden){ shown.add(l.key); render(); return; }
+      if(l.lf.unit){ location.href = '../journey/word-quest.html#u'+cur.unit; return; }
+      if(l.lf.nav && !l.lf.quiet){ const k = l.lf.t.replace(/\s*\(.*$/,'').toLowerCase(); if(W[k]) go(k, true); else lookupOnline(k); return; }
+      if(l.lf.say) say(l.lf.t.replace('✍ ',''));
+    });
+  }
+  function node(b, cx, cy, isFold){
+    const g = el('g', {class:'node'}, nodes);
+    el('rect', {x:cx-NW/2, y:cy-NH/2, width:NW, height:NH, rx:22, fill:b.t, stroke:b.c, 'stroke-width':2.5, filter:'url(#sh)'}, g);
+    el('circle', {cx:cx-NW/2+31, cy, r:19, fill:b.c}, g);
+    const ig = el('g', {transform:`translate(${cx-NW/2+19},${cy-12})`}, g);
+    el('path', {d:ICON[b.icon], fill:'none', stroke:'#fff', 'stroke-width':2.2, 'stroke-linecap':'round', 'stroke-linejoin':'round'}, ig);
+    const tx = cx - NW/2 + 58;
+    el('text', {x:tx, y:cy-5, 'font-size':18, 'font-weight':800, 'font-family':'Figtree,"Segoe UI",Arial,sans-serif'}, g, b.en + (isFold ? '  +' : ''));
+    el('text', {x:tx, y:cy+19, 'font-size':16, 'font-weight':700, 'font-family':'Tajawal,"Segoe UI",Tahoma,sans-serif', fill:'#5b6b8c', direction:'ltr'}, g, b.ar);
+    g.addEventListener('click', () => { folded.has(b.id) ? folded.delete(b.id) : folded.add(b.id); render(); });
+  }
+  function center(cx, cy, rx, ry){
+    const g = el('g', {class:'node', style:'cursor:pointer'}, nodes);
+    el('ellipse', {cx, cy, rx:rx+16, ry:ry+16, fill:'#ffcf4d', class:'core'}, g);
+    el('ellipse', {cx, cy, rx, ry, fill:'url(#gC)', stroke:'#fff', 'stroke-width':5, filter:'url(#sh)'}, g);
+    const fs = cur.w.length > 11 ? 32 : (cur.w.length > 8 ? 38 : 44);
+    el('text', {x:cx, y:cy+fs*0.3, 'text-anchor':'middle', 'font-size':fs, 'font-weight':800, fill:'#fff', style:'fill:#fff', 'font-family':'Figtree,"Segoe UI",Arial,sans-serif'}, g, cur.w);
+    el('text', {x:cx, y:cy+ry-14, 'text-anchor':'middle', 'font-size':14, 'font-weight':700, fill:'#e6f4ff', style:'fill:#e6f4ff', 'font-family':'Figtree,sans-serif'}, g, '🔊 '+(POS[cur.pos]||cur.pos));
+    g.addEventListener('click', () => say(cur.w));
+  }
+
+  if(!narrow){
+    const Wd = 1320, cx = Wd/2, RX = 132, RY = 70, OFF = 228, GG = 26;
+    const R = ['meaning','syn','ant','fam'], Lf = ['ex','story','notes'];
+    const side = ids => ids.map(id => G.find(g=>g.b.id===id));
+    const tot = s => s.reduce((a,g)=>a+hgt(g).h, 0) + (s.length-1)*GG;
+    const SR = side(R), SL = side(Lf);
+    const H = Math.max(560, Math.max(tot(SR), tot(SL)) + 60), cy = H/2;
+    svg.setAttribute('viewBox', `0 0 ${Wd} ${H}`);
+    [[SR, 1], [SL, -1]].forEach(([s, d]) => {
+      let y = (H - tot(s))/2;
+      s.forEach(g => {
+        const {t, h} = hgt(g), by = y + h/2, ncx = cx + d*OFF, outer = ncx + d*NW/2;
+        curve(wires, cx + d*(RX-6), cy, ncx - d*NW/2, by, g.b.c, 6);
+        let ly = y + (h - t)/2;
+        g.ls.forEach(l => {
+          const lx = d > 0 ? outer + 36 : outer - 36 - l.w;
+          curve(wires, outer, by, d > 0 ? lx : lx + l.w, ly + l.h/2, g.b.c, 3.5);
+          leaf(l, lx, ly, g.b); ly += l.h + GAP;
+        });
+        node(g.b, ncx, by, folded.has(g.b.id)); y += h + GG;
+      });
+    });
+    center(cx, cy, RX, RY);
+  } else {
+    const Wd = 480, cx = Wd/2, RX = 118, RY = 60, NCX = 96, GG = 24, LX = 202;
+    const cy = 16 + RY + 16; let y = cy + RY + 56, prev = null;
+    G.forEach((g, i) => {
+      const {t, h} = hgt(g), by = y + h/2;
+      curve(wires, i ? NCX : cx, i ? prev : cy + RY, NCX, by - NH/2, g.b.c, 6, true);
+      let ly = y + (h - t)/2;
+      g.ls.forEach(l => { const w = Math.min(l.w, Wd - LX - 8); l.w = w;
+        curve(wires, NCX + NW/2, by, LX, ly + l.h/2, g.b.c, 3.5); leaf(l, LX, ly, g.b); ly += l.h + GAP; });
+      node(g.b, NCX, by, folded.has(g.b.id)); prev = by + NH/2; y += h + GG;
+    });
+    svg.setAttribute('viewBox', `0 0 ${Wd} ${y + 6}`);
+    center(cx, cy, RX, RY);
+  }
+}
+
+/* ---------- speech ---------- */
+function say(t){
+  try{ speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t);
+    u.lang = window.ClubAccent ? ClubAccent.lang() : 'en-US'; u.rate = .9; speechSynthesis.speak(u); }catch(e){}
+}
+
+/* ---------- online synonyms for words without hand-written ones ---------- */
+async function fetchWeb(k){
+  const ctl = new AbortController(); const to = setTimeout(()=>ctl.abort(), 8000);
+  try{
+    const r = await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(k), {signal:ctl.signal});
+    if(!r.ok) return {syn:[], ant:[]};
+    const d = await r.json(); const s = new Set(), a = new Set();
+    d.forEach(x=>(x.meanings||[]).forEach(m=>{ (m.synonyms||[]).forEach(v=>s.add(v)); (m.antonyms||[]).forEach(v=>a.add(v));
+      (m.definitions||[]).forEach(df=>{ (df.synonyms||[]).forEach(v=>s.add(v)); (df.antonyms||[]).forEach(v=>a.add(v)); }); }));
+    const clean = v => [...v].filter(x=>!/\s{2,}/.test(x) && x.toLowerCase() !== k).slice(0,4);
+    return {syn:clean(s), ant:clean(a)};
+  }catch(e){ return null; } finally{ clearTimeout(to); }
+}
+async function enrichLater(e){
+  const k = e.w.toLowerCase();
+  if(e.rich || webCache[k] || !navigator.onLine) return;
+  const r = await fetchWeb(k);
+  webCache[k] = r || {syn:[], ant:[]}; if(r) st('mm-web', webCache);
+  if(cur === e) render();
+}
+function lookupOnline(k){ status('«'+k+'» ليست من كلمات الوحدات · Not in the units yet', true); }
+
+/* ---------- navigation ---------- */
+let stT;
+function status(t, keep){ $('status').textContent = t || ''; clearTimeout(stT); if(t && !keep) stT = setTimeout(()=>status(''), 4000); else if(t) stT = setTimeout(()=>status(''), 4500); }
+function go(k, push){
+  const e = W[k]; if(!e) return;
+  if(push && cur && cur !== e) hist.push(cur.w.toLowerCase());
+  cur = e; folded = new Set(); status('');
+  seen[k] = 1; st('mm-seen', seen); st('mm-last', k);
+  if(unitN !== e.unit){ unitN = e.unit; drawUnits(); }
+  drawBank(); progress(); render(); enrichLater(e);
+}
+function find(q){
+  q = q.trim(); if(!q) return [];
+  const lo = q.toLowerCase();
+  if(/[a-z]/i.test(q)) return ORDER.filter(k=>k.startsWith(lo)).concat(ORDER.filter(k=>!k.startsWith(lo) && k.includes(lo))).slice(0,8);
+  const a = normAr(q); return ORDER.filter(k=>normAr(W[k].ar).includes(a)).slice(0,8);
+}
+function search(){
+  const q = $('q').value; const r = find(q); hideSug();
+  if(!r.length){ status('لم أجد هذه الكلمة في الوحدات · Word not found'); return; }
+  go(r[0], true); $('q').value = ''; scrollToMap();
+}
+function scrollToMap(){ const m = document.querySelector('.tools'); if(m && window.innerWidth < 860) m.scrollIntoView({behavior:'smooth'}); }
+
+/* suggestions */
+let act = -1;
+function hideSug(){ $('sug').style.display = 'none'; act = -1; }
+$('q').addEventListener('input', () => {
+  const r = find($('q').value);
+  if(!r.length){ hideSug(); return; }
+  $('sug').innerHTML = r.map(k=>`<button data-k="${k}"><span class="en">${W[k].w}</span><span>${W[k].ar}</span></button>`).join('');
+  $('sug').style.display = 'block'; act = -1;
+});
+$('sug').addEventListener('click', ev => { const b = ev.target.closest('button'); if(b){ go(b.dataset.k, true); $('q').value=''; hideSug(); scrollToMap(); } });
+$('q').addEventListener('keydown', ev => {
+  const bs = [...$('sug').querySelectorAll('button')];
+  if(ev.key === 'ArrowDown' || ev.key === 'ArrowUp'){ if(!bs.length) return; ev.preventDefault();
+    act = (act + (ev.key === 'ArrowDown' ? 1 : -1) + bs.length) % bs.length; bs.forEach((b,i)=>b.classList.toggle('act', i===act)); }
+  else if(ev.key === 'Enter'){ if(act >= 0 && bs[act]){ bs[act].click(); } else search(); }
+  else if(ev.key === 'Escape') hideSug();
+});
+document.addEventListener('click', ev => { if(!ev.target.closest('.finder')) hideSug(); });
+
+/* units + bank */
+function drawUnits(){
+  $('units').innerHTML = MM_UNITS.map(([n,t]) => `<button class="unit${n===unitN?' cur':''}" data-n="${n}"><b>Unit ${n}</b>${t}</button>`).join('');
+  const c = $('units').querySelector('.cur'); if(c) c.scrollIntoView({block:'nearest', inline:'center'});
+}
+function drawBank(){
+  const u = MM_UNITS.find(x=>x[0]===unitN);
+  $('bankT').innerHTML = 'كلمات الوحدة '+unitN+' <small>'+u[1]+'</small>';
+  $('bank').innerHTML = u[2].map(([w]) => { const k = w.toLowerCase();
+    return `<button class="chip${seen[k]?' seen':''}${cur && cur.w.toLowerCase()===k?' cur':''}" data-k="${k}">${w}</button>`; }).join('');
+}
+$('units').addEventListener('click', ev => { const b = ev.target.closest('.unit'); if(!b) return;
+  unitN = +b.dataset.n; drawUnits(); drawBank(); });
+$('bank').addEventListener('click', ev => { const b = ev.target.closest('.chip'); if(b){ go(b.dataset.k, true); scrollToMap(); } });
+function progress(){
+  const n = Object.keys(seen).filter(k=>W[k]).length;
+  $('pSeen').textContent = n; $('pAll').textContent = ORDER.length;
+  $('pBar').style.width = (100*n/ORDER.length).toFixed(1)+'%';
+}
+
+/* tools */
+$('go').onclick = search;
+$('rand').onclick = () => { const pool = ORDER.filter(k=>!seen[k]); const p = pool.length ? pool : ORDER; go(p[Math.floor(Math.random()*p.length)], true); scrollToMap(); };
+$('back').onclick = () => { const p = hist.pop(); if(p) go(p, false); else status('لا توجد كلمة سابقة'); };
+$('say').onclick = () => cur && say(cur.w);
+$('chal').onclick = () => { challenge = !challenge; shown = new Set(); $('chal').classList.toggle('on', challenge);
+  $('chal').lastChild.textContent = challenge ? 'التحدي: مفعّل' : 'وضع التحدي'; render(); };
+$('print').onclick = () => window.print();
+function addNote(){ const v = $('note').value.trim(); if(!v || !cur) return;
+  (notes[cur.w] = notes[cur.w] || []).push(v); st('mm-notes', notes); $('note').value = ''; folded.delete('notes'); render(); }
+$('addnote').onclick = addNote;
+$('note').addEventListener('keydown', ev => { if(ev.key === 'Enter') addNote(); });
+$('clrnote').onclick = () => { if(cur && notes[cur.w]){ delete notes[cur.w]; st('mm-notes', notes); render(); } };
+try{ if(window.ClubAccent) ClubAccent.mount($('accSlot')); }catch(e){}
+let rt, lastW = 0; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { const w = $('map').parentNode.clientWidth; if(Math.abs(w-lastW) > 40){ lastW = w; render(); } }, 160); });
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => render());
+
+/* start: hash #w-word, else last word, else success-ish first word */
+const h = decodeURIComponent((location.hash.match(/^#w-(.+)/)||[])[1] || '').toLowerCase();
+const start = W[h] ? h : (W[st('mm-last')] ? st('mm-last') : ORDER[0]);
+unitN = W[start].unit; drawUnits(); lastW = $('map').parentNode.clientWidth; go(start, false);
+})();
+</script>
+</body></html>
