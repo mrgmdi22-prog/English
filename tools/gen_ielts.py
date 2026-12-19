@@ -164,6 +164,7 @@ footer a{color:var(--blue);font-weight:800}
 @media (max-width:520px){.day{grid-template-columns:70px 1fr}.day .h{grid-column:2}.scale span{font-size:1rem;padding:6px 0}}
 @media (prefers-reduced-motion:reduce){.site{transition:none}html{scroll-behavior:auto}}
 </style>
+<script src="https://ahmedchoices.com/assets/fx3d.js" defer></script>
 </head>
 <body>
 <a class="club-home" href="index.html">🏠 الرئيسية</a>
